@@ -1,0 +1,107 @@
+# Area 3 manual screenshot register
+
+All four original PNGs were captured by the student and embedded once each in the 6-page Word report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`. The commands below retain the reproduction protocol for this checkpoint. The 29 November manual records and the 28 November automated run are distinct evidence.
+
+## Start the manual reproduction
+
+Use three PowerShell windows named **Backend**, **Frontend**, and **Verification**. Begin with both ports free, the restored Phase 1.3 helpers present, and the verified local Node, Angular and Maven caches retained. Finish any automated run first.
+
+1. In **Backend**, run the following. The port check must show no listeners before you start. Leave the backend running and wait for `Started PetClinicApplication`.
+
+   ```powershell
+   Set-Location 'D:\SQE-Project\sqe-petclinic-project'
+   git rev-parse HEAD
+   git -C '../spring-petclinic-angular-22.3.0' rev-parse HEAD
+   netstat.exe -ano -p TCP | Select-String '^\s*TCP\s+\S+:(9966|4200)\s+\S+\s+LISTENING'
+   $env:MAVEN_USER_HOME = Join-Path $env:TEMP 'sqe-area3-phase12-maven'
+   $repo = (Resolve-Path 'target/member-c-phase13/maven-repository').Path
+   .\mvnw.cmd -B -ntp --offline "-Dmaven.repo.local=$repo" spring-boot:run '-Dspring-boot.run.profiles=h2,spring-data-jpa' '-Dspring-boot.run.arguments=--server.address=127.0.0.1'
+   ```
+
+   Expected revisions are `36ad46317225db739b085d6af8e7e4d98140327a` for the backend and `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe` for Angular. Record both SHAs and the local date and time for the manual session.
+
+2. In **Verification**, create the photo directory and confirm the synthetic seed before entering any browser data. Use the two local seeded accounts described in the [team browser README](../../e2e/README.md). Enter passwords only into the credential prompt.
+
+   ```powershell
+   Set-Location 'D:\SQE-Project\sqe-petclinic-project'
+   New-Item -ItemType Directory -Force 'D:\SQE-Project\Area3-Manual-Screenshots\' | Out-Null
+   $admin = Get-Credential -UserName admin -Message 'Synthetic local Owner administrator'
+   $vet = Get-Credential -UserName vet -Message 'Synthetic local veterinarian'
+   .\scripts\team\verify-secured-h2.ps1 -Stage Seed -AdminCredential $admin -VetCredential $vet
+   Get-Date -Format 'yyyy/MM/dd'
+   ```
+
+   The four core responses should be 401, 200, 200 and 403. George Franklin (Owner 1) must have only Leo (Pet 1), with an empty Visit list. Write down the date printed by the last command for A3-F03. If the seed differs, stop the backend and start a fresh one before proceeding.
+
+3. In **Frontend**, run both commands after activating Node. Keep this window open when the second command starts the server. Wait until it prints `http://127.0.0.1:4200/`.
+
+   ```powershell
+   Set-Location 'D:\SQE-Project\sqe-petclinic-project'
+   $node = (Resolve-Path 'target/member-c-phase13/node24-verified/node-v24.22.3-win-x64').Path
+   $env:Path = "$node;$env:Path"
+   $angularTemp = (New-Item -ItemType Directory -Path "target/member-c-phase13-manual-overlay-$([guid]::NewGuid().ToString('N'))").FullName
+   $env:TEMP = $angularTemp
+   $env:TMP = $angularTemp
+   powershell.exe -NoProfile -File scripts/team/setup-angular.ps1 -Profile Common -VerifyOnly
+   powershell.exe -NoProfile -File scripts/team/start-angular-runtime.ps1 -Mode Proxy -Profile Common
+   ```
+
+4. Use an InPrivate or Incognito browser window. Open `http://localhost:4200/petclinic/owners`. In the browser’s Basic authentication prompt, sign in as the synthetic local Owner administrator. Close any open credential prompt, password manager popup, DevTools and terminals before capture. Use **Win+Shift+S**, choose rectangular snip, select only the visible application or report overview, open the Snipping Tool notification and save with **Ctrl+S** into the specified directory. If a saved PNG contains credentials, exclude it and capture the screen again after closing the sensitive UI.
+
+## A3-F01 Owner detail and seeded Pet
+
+1. On `http://localhost:4200/petclinic/owners`, leave Last name blank and click **Find Owner**. Click **George Franklin**.
+2. At `http://localhost:4200/petclinic/owners/1`, wait until **Owner Information** shows **George Franklin** and **Pets and Visits** lists **Leo**. Capture now, before opening Add Pet. Include both the Owner name and seeded Pet in the crop.
+3. Save `A3-F01-owner-detail.png`. Use the caption “Owner Information displays George Franklin and the seeded Pet Leo through the secured Angular proxy.” Place it in report §2 after the setup paragraph. Associate it with E-UC-01 and the manual fresh-seed reproduction.
+
+## A3-F02 Ready Add Pet form
+
+1. On George’s detail page, click **Add New Pet**. Confirm the **Add Pet** form appears under `http://localhost:4200/petclinic/owners/1/pets/add` and wait for the **Owner** field to show **George Franklin**.
+2. Capture before editing Pet name, birth date or type. Keep the heading and populated Owner field visible. Save `A3-F02-add-pet-owner-ready.png`.
+3. Use the caption “The Add Pet form displays the selected Owner before any Pet fields are edited.” Place it at the A3-F02 position in report §3. Associate it with E-UC-01 and the manual reproduction, with the prior neutral readiness probe as supporting technical evidence.
+
+## A3-F03 Synthetic Pet and Visit
+
+1. Continue in the same **Add Pet** form. Enter name `Area3-Manual-01`, birth date `2024/06/15` and type **dog**. Press **Tab** after the date, choose the type, and click **Save Pet**. Wait for the return to `http://localhost:4200/petclinic/owners/1` and for `Area3-Manual-01` to appear.
+2. Click **Add Visit** beside that Pet. The address is `http://localhost:4200/petclinic/pets/<assigned-pet-id>/visits/add`. Wait for **New Visit** to show both `Area3-Manual-01` and **George Franklin**. Type the date printed in **Verification** in `YYYY/MM/DD` format, press **Tab**, and enter `Area 3 manual checkup` as the description. Click **Add Visit**.
+3. Wait for Owner Information at `http://localhost:4200/petclinic/owners/1` to show the Pet and its Visit row. Scroll so `Area3-Manual-01` and `Area 3 manual checkup` are visible together, then capture. Save `A3-F03-pet-visit-detail.png`.
+4. Use the caption “Owner Information displays the synthetic Pet and its newly booked Visit after W1 and W2.” Place it at the A3-F03 position in report §3. Associate it with E-UC-01 and the separate manual run. Record the manual date and time, role and revision pair for A3-F01–F03.
+5. Close the private browser window. Press **Ctrl+C** in **Frontend**, then in **Backend**. If the terminal asks `Terminate batch job (Y/N)?`, enter `Y`. Close **Frontend** to discard its temporary environment settings. In **Verification**, use the following. The listener check should be empty.
+
+   ```powershell
+   Remove-Variable -Name admin,vet -ErrorAction SilentlyContinue
+   netstat.exe -ano -p TCP | Select-String '^\s*TCP\s+\S+:(9966|4200)\s+\S+\s+LISTENING'
+   ```
+
+## A3-F04 Latest independent Playwright report
+
+The backend and frontend can stay stopped. Use one PowerShell window named **Report**. The HTML report contains restricted attachments. Capture the overview with the execution totals and Chromium project visible. Keep individual test details, screenshots, videos and traces closed.
+
+```powershell
+Set-Location 'D:\SQE-Project\sqe-petclinic-project'
+$node = (Resolve-Path 'target/member-c-phase13/node24-verified/node-v24.22.3-win-x64').Path
+$env:Path = "$node;$env:Path"
+$report = (Resolve-Path 'target/member-c-phase13-pr16-20261128-223732/suite-report').Path
+netstat.exe -ano -p TCP | Select-String '^\s*TCP\s+\S+:9323\s+\S+\s+LISTENING'
+Set-Location e2e
+node.exe ./node_modules/@playwright/test/cli.js show-report "$report" --host 127.0.0.1 --port 9323
+```
+
+1. Start `show-report` only when the 9323 check is empty. Open `http://127.0.0.1:9323/` and wait for the overview to load. Keep the **All** filter active. Capture after the totals and test list are visible.
+2. Save `A3-F04-playwright-overview.png`. Use the caption “Chromium execution results for the 12 selected cases following PR #16 integration.” Place it at the A3-F04 position in report §3. Associate it with E-UC-01 and the independent PR #16 regression. The overview covers 12 selected cases. The inventory was 13, including the excluded UC-2 E3 case for defect #9.
+3. Close the browser tab, press **Ctrl+C** in **Report**, and confirm the same port check is empty. Keep the original PNG with the other student captures. Keep the initial failed-run report separately in the existing private evidence tree.
+
+## Verified original PNGs
+
+The student captured A3-F01 to A3-F03 during one separate manual session on 29 November 2026 (Asia/Karachi). The paired revisions are backend `36ad46317225db739b085d6af8e7e4d98140327a` and frontend `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe`. A3-F01 shows George Franklin and seeded Pet Leo (cat, born 2010-09-07), with no visits. A3-F02 shows the selected Owner, empty Pet fields and disabled Save Pet at the captured moment. A3-F03 shows Pet `Area3-Manual-01` (dog, born 2024-06-15) and its Visit of 2026-11-29, “Area 3 manual checkup.” Leo remains visible. Precise capture times, manual API responses and new record IDs were unspecified.
+
+A3-F04 was captured by the student on 29 November from the existing independent Chromium report executed on 28 November. The display shows 12 passed and zero failed, flaky or skipped, with about 33.7 seconds reported. UC-2 E3 was excluded from the 13-case inventory.
+
+| Original filename | Bytes | Pixels | SHA-256 |
+| --- | ---: | --- | --- |
+| `A3-F01-owner-detail.png` | 125,609 | 1917 × 1140 | `3682f7de96b434d26d95b06fb9c873c6364c31367a79f3ddb79f53d60eb80df9` |
+| `A3-F02-add-pet-owner-ready.png` | 96,178 | 1917 × 1140 | `26c91948f242cc21311787727f2530ca3dac2848958222cf272a78e17017327c` |
+| `A3-F03-pet-visit-detail.png` | 152,658 | 1917 × 1140 | `1ea5ed6fd634cea370543996d6cb6fd6b033dcec2b766b153a039139d747006b` |
+| `A3-F04-playwright-overview.png` | 225,596 | 1917 × 1137 | `bbb3d0c48f5f8f9772c5c65a8d467ac651896b29e4c6c5962ff73ca29ab9d074` |
+
+Codex decoded every original, verified the unchanged source directory inventory and hashes after generation, and checked a byte-identical private copy under `D:\SQE-Project\Private-Evidence-Backup\phase-1.3-closeout-20261129\Area3-Manual-Screenshots`. The four embedded Word media hashes match. All 6 rendered pages were visually inspected, including figure order, full-image fit and captions. Figure A3-F01 is in §2. Figures A3-F02 through A3-F04 are in §3.

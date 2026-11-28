@@ -12,7 +12,7 @@ Every continuation session reads these files before making changes:
 6. [Shared test plan](../test-management/TEST_PLAN.md), [GQM definitions](../test-management/GQM_METRICS.md) and [weekly reporting](../test-management/WEEKLY_PROGRESS_TEMPLATE.md) for the proposed management foundation.
 7. [Commit log](COMMIT_LOG.md) and [AI-use record](AI_USE_RECORD.md) for actual commits, assistance disclosures and student verification.
 
-Checkpoints 0.1–0.3 and both Phase 1.1 commits were pushed. The student integrated the reviewed master revision locally. Phase 1.2 records the secured runtime checks in four local commits and awaits a separate publication decision. [Current handover](HANDOVER.md).
+Phase 1 closeout finalized the cumulative reports, preserved the original figures and PR #16 evidence, and covers the four authorized local contributions. Phase 1.2 remains the latest published checkpoint at `c300c4c`. Student review of the final layout and manual publication are pending. Phase 2 is unstarted. [Handover](HANDOVER.md) · [Results](PHASE_1_3_RESULTS.md) · [Cumulative report](AREA_3_REPORT.md) · [Figure register](SCREENSHOT_REGISTER.md).
 
 ## Fresh-chat continuation
 

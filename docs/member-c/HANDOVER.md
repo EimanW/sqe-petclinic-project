@@ -1,103 +1,84 @@
 # Member C handover
 
-## Continuation point
+## Phase 1 closeout
 
-| Item | Verified or reported state on 2026-11-28 (Asia/Karachi) |
+| Item | State as of 29 November 2026 (Asia/Karachi) |
 | --- | --- |
-| Current boundary | Phase 1.2 met local technical acceptance. The student reported personal review and authorized the four local development commits. The locally committed checkpoint awaits a separate publication decision. Phase 1.3 is unstarted. [Actual results](PHASE_1_2_RESULTS.md) · [Commit log](COMMIT_LOG.md). |
-| Workspace and identity | `D:\SQE-Project\sqe-petclinic-project` on `feat/area3-24i-3014`, tracking `origin/feat/area3-24i-3014`. Origin is `https://github.com/EimanW/sqe-petclinic-project.git`. Configured author is Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`). |
-| Published feature history | Phase 0.1–0.3 and Phase 1.1's `e5fd284aa83bf4751cb739703bb807da47216cbe` and `5306226dbe002a842e013c55a7b2eac776f3332c` were published. The student supplied successful push/fetch, matching HEAD and tracking refs, and a clean prior worktree. The local feature tracking ref still points to `5306226dbe002a842e013c55a7b2eac776f3332c`. [Commit log](COMMIT_LOG.md). |
-| Student synchronization | Merge `668a371cf4a180b2b6f9c868e14935df477177b2` has first parent `5306226dbe002a842e013c55a7b2eac776f3332c` and second parent `73ccbf1257f927c6b35b22c02c5eb8cd28678883`. It was HEAD at commit-review entry, three commits ahead by expected merge ancestry. The merge preserved all five published Member C commits and tagged baseline `220f4ba8e92cec9ad1faa03324723a3e9da63d95`. |
-| Local and hosted master | Local `master` remains `9e318fa35ec0917dec5be8009095bae44278b9c0`. The local `origin/master` snapshot remains `73ccbf1257f927c6b35b22c02c5eb8cd28678883`. Read-only GitHub verification found hosted master at `5c74a9b60f26290e2496ec7b891b1d6d111edbd0`, two commits ahead through `63f0e27` and PR #12. The hosted diff adds `e2e/tests/uc1-uc2.spec.ts` and removes `e2e/tests/w1-w2-pet-visit.spec.ts`. The historical pairing and local integration history are preserved. |
-| Angular checkout | `D:\SQE-Project\spring-petclinic-angular`, upstream `https://github.com/spring-petclinic/spring-petclinic-angular.git`, clean detached HEAD at `f497b8fd61ec9cb896aa09447263b8872fb233be`. Angular core and CLI 22.1.0, TypeScript 6.0.3, portable Node 24.22.3/npm 11.19.1. The workspace helper created a disposable proxy overlay and preserved the sibling checkout and both lockfiles. [Runbook](ENVIRONMENT.md). |
-| Historical suite | Eiman's `e2e/` is the provisional browser entry point. The reviewed revision ran five tests from a fresh H2 seed with Playwright 1.65.1 and Chromium 1255. The vet smoke passed, W1 failed on a blank Owner field after HTTP 200, and three serial cases did not run. The Phase 1.2 run did not include the later hosted spec. [Inventory and results](PHASE_1_2_RESULTS.md#team-browser-suite). |
-| Verified commit scope | Four local commits cover the approved 37 paths below. The original synchronization and teammate source are preserved. The checkpoint listener processes were stopped during runtime execution. The commit review started none. [Evidence register](EVIDENCE_REGISTER.md#phase-12-evidence). |
-| Private inputs and originals | The PDF and prompts are Git-ignored. The full Playwright report, traces, screens, video and original logs are under `target/member-c-phase12/`. Restricted hashes were verified. Private backup confirmation remains pending before any Maven clean. [Report locations](PHASE_1_2_RESULTS.md#restricted-originals) · [AI-use record](AI_USE_RECORD.md). |
+| Scope | Phase 1 technical and report closeout. Phase 2 is unstarted. The student personally reviewed the Phase 1.3 materials, captured all figures and authorized the four local contributions. The reported independent ChatGPT review covered supplied artifacts and the four images. Codex verified the final six-page layout. Student review of the new layout and manual publication are pending. [AI-use record](AI_USE_RECORD.md). |
+| Branch and identity | `D:\SQE-Project\sqe-petclinic-project` on `feat/area3-24i-3014`, tracking its matching origin branch. Origin is `https://github.com/EimanW/sqe-petclinic-project.git`. Git author and committer are Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`). Git Credential Manager’s repository HTTPS credential authenticated to GitHub as `huzaimamalik`. Reconfirm it before the student’s manual push. |
+| Local integration and prior publication | Pre-closeout `36ad46317225db739b085d6af8e7e4d98140327a` has parents `5d8f3298aa408128b6959ab48cb1a1933dd38143` and `6767f19cb04bbe04dcc06942c9c7b9209d7d0f02`. Hosted feature and tracking at `c300c4cb2f1a0f85d7619c8ec55576eea6019eb5`. Nine published original contributions and four synchronization merges are preserved, including local integration of PRs #15 and #16. [Commit log](COMMIT_LOG.md). |
+| Recovery | Preserve stashes `657f7d81f422f5c64f87528996238cd5f15af8e7` and `37aa721162eab784e45ad200a51805f8ed5de118`. The worktree was restored before this closeout. |
+| Environment | Historical frontend `f497b8fd61ec9cb896aa09447263b8872fb233be` and common `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe` are clean detached external sibling checkouts. Use portable Node 24.22.3/npm 11.19.1, secured Maven wrapper with `h2,spring-data-jpa`, fresh seed verification and `start-angular-runtime.ps1 -Mode Proxy -Profile Common`. Ports 4200, 9966 and 9323 were free at closeout. [Startup and runner](ENVIRONMENT.md#phase-13-common-frontend-and-browser-run). |
+| Browser results and release | Phase 1.2 returned 1 pass, 1 failure and 3 skips. Initial Phase 1.3 returned 10 passes, 1 unexpected failure and 1 serial skip. Both PR #15 runs passed all 12 selected cases (33.012 s and 30.824 s). PR #16 passed all 12 selected in 33.712 s with exit 0, including the new vetted browser rejection checks. UC-2 E3 was excluded from the 13-case inventory and its later assertions remain unverified. Member A’s separate 15.4 s run reports one expected failure alongside 12 ordinary passes. Defects #9/#10 remain open and Member A’s canonical EC3 keeps release on HOLD. [PR #16 results](PHASE_1_3_RESULTS.md#pr-16-targeted-regression). |
+| Area 2 dependency | Hamza’s final Word report and completion note were received. [PR #17](https://github.com/EimanW/sqe-petclinic-project/pull/17) merged to hosted master `0adb83254f73649d5359216683ef5ab38e4531e8` with successful CI. The merge is outside this local feature history. His ten executed browser flows and source-based UC-3 E3 are distinct. [Area 2 results and paths](PHASE_1_3_RESULTS.md#member-b-area-2-completion). |
+| Private evidence | Phase 1.2, initial 1.3 and PR #15 backups retain 60, 147 and 190 scoped originals. PR #16 source at `target/member-c-phase13-pr16-20261128-223732/`. The separate backup at `D:\SQE-Project\Private-Evidence-Backup\phase-1.3-closeout-20261129` verifies 100 PR #16 files, excluding the 187-file reproducible Angular cache. [Evidence register](EVIDENCE_REGISTER.md#phase-1-closeout-preservation). |
+| Cumulative report | [Area 3 Markdown](AREA_3_REPORT.md) and six-page Word report `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`. The four originals remain under `D:\SQE-Project\Area3-Manual-Screenshots` with matching backup and embedded-media hashes. [Figure register](SCREENSHOT_REGISTER.md#verified-original-pngs). |
 
-## Executed checks
+## Local commit continuation
 
-- Maven Wrapper 3.3.4 bootstrapped Maven 3.10.0 with Microsoft OpenJDK 21.0.12.1. The backend started on loopback TCP 9966 with secured H2 and the expected 401/200/200/403 direct role statuses. Invalid credentials also returned 401. The H2 seed and live OpenAPI were verified.
-- A synthetic Pet marker returned 201, was read via two independent GETs, and returned 404 after the verified backend JVM was replaced and the seed restored.
-- Chromium observed direct-origin GET and preflight 401 responses with no allowed-origin header. The existing proxy routed secured same-origin JSON GETs and both POSTs. The independent probe created Pet 15 and Visit 5 and verified the Owner 1 → Pet 15 → Visit 5 chain via direct readback. Owner Search and the real Previous Visits form displayed the records. The Owner detail rendering limitation required opening the Visit form by its Pet-specific URL.
-- The npm installation used the integrated E2E lockfile. Playwright installed its matching Chromium. The Angular dependencies were reused. Sandbox attempts and the failed dependency junction are retained with the runtime originals. [Run details](PHASE_1_2_RESULTS.md).
+| Order | Authorized subject | Local SHA or continuation |
+| ---: | --- | --- |
+| 1 | `build(area3): pin the common Angular setup and proxy` | `68cdf908263e311b8a3eb1edf4974eb500dee7f3` |
+| 2 | `test(area3): compare secured browser readiness` | `71217791e98205bf4a8caa8ed5a0e51209b2782f` |
+| 3 | `docs(area3): record the verified environment and team test basis` | `745637aaec7a4572ae166ed7e28e340c4478eca9` |
+| 4 | `docs(area3): initialize the report and checkpoint handover` | Commit identifies itself as the checkpoint HEAD. Record its SHA at the next authorized checkpoint. |
 
-## Next authorized action
+Use `git log -4` and `git rev-parse HEAD` for the actual result after the four commits. After closeout the expected feature is 17 commits ahead of the previously published tip, with 13 original Member C contributions and a clean index and worktree. Record the final checkpoint SHA in the next authorized update without rewriting history. The student controls the push after reviewing both reports and the commit evidence.
 
-The next decision is whether to publish the four local Phase 1.2 commits and the existing student merge to `origin/feat/area3-24i-3014`. Publication and any further synchronization, pull request or Phase 1.3 work need separate authorization. Recheck hosted refs before publishing. The original Phase 1.2 PERT estimate of 8.67 person-hours remains proposed. The student's specific personal checks and attended hours remain unspecified.
+## Phase 2 starting point
 
-The student reports receiving Eiman's combined Area 1 report with UC1/UC2, 12 flows, ten product and four project risks, exit criteria and reported browser, static, mutation and CI results. Eiman's exact Angular revision and the context for the reported defect #9 expected failure need confirmation. Her report's EC1/EC2 and severity proposals differ from earlier input. Eiman and Hamza need to settle those discrepancies and confirm canonical `e2e/` ownership and case assignments. Hamza's finalized requirements, rules and approved test oracles remain pending. The instructor's durability expectation and approval for a separate PostgreSQL demonstration also remain pending. [Manual actions](MANUAL_ACTIONS.md#copy-ready-team-message).
+Start in a fresh authorized session after Phase 1 publication. Verify the hosted feature and review latest master, then synchronize only with separate authorization. Inspect actual UC-3 and UC-4 implementations and reconcile Member B’s canonical requirements, rules and RTM with Member A’s Appendix B and the assignment. Resolve documented retry and no-duplicate expectations. Specify distinct UC-5 and UC-6 cases within W1/W2 with browser-visible and persisted postconditions.
 
-## Commit strategy for future checkpoints
+Phases 3–9 cover UC-5/UC-6 Playwright, automated usability, accessibility improvement and matched reruns, defensive security and passive ZAP/dependencies, k6 performance, controlled recovery and final integration/submission. Durable-storage interpretation, complete team browser evidence and shared management actuals are open. Follow the [roadmap](IMPLEMENTATION_PLAN.md) and the [environment](ENVIRONMENT.md). Publication is manual. Any further runtime executions, synchronization or Phase 2 work requires the next authorization.
 
-Plan the commit breakdown before implementation. Prefer small, coherent commits for tooling and environment setup, shared infrastructure and reusable fixtures, functional implementation, automated tests, verified defect fixes, genuine execution evidence and analysis, and documentation and reporting. Keep trivial changes together where they serve one purpose. Make each commit understandable on its own and preserve a usable repository state where practical.
+## Authorized staging list
 
-Stage explicit paths and verify every staged diff. Avoid `git add .` and `git add -A`. Preserve published history and obtain separate authorization for any rewrite, squash or backdating. Preserve genuine contribution history. Commit and push require separate authorization.
+These are the four exact authorized chunks. Private originals, overlays, frontend checkouts, private prompts, caches and the external Word report stay outside Git.
 
-## Proposed staging list
-
-These lists preserve the exact scopes from the approval. The first three actual commit SHAs are in the [commit log](COMMIT_LOG.md). The fourth is the commit containing this handover.
-
-### 1. feat(area3): add secured local runtime setup helper
-
-Makes the direct and proxied pinned Angular startup reproducible. Verified both loopback starts, successful overlay lock check and reuse of installed dependencies. Requires the published Phase 1.1 setup script and the merged team proxy.
+### 1 `build(area3): pin the common Angular setup and proxy`
 
 ```text
+scripts/team/setup-angular.ps1
 scripts/team/start-angular-runtime.ps1
 ```
 
-### 2. test(area3): add secured runtime and H2 reset probes
-
-Supplies the reusable API/H2 checker and the independent browser diagnostic. Verified direct authentication and reset, both real UI writes, independent readbacks and the separate vet context. Browser reproduction uses commit 1 and the integrated `e2e/` lock. The H2 verifier runs against the existing backend.
+### 2 `test(area3): compare secured browser readiness`
 
 ```text
 scripts/team/probe-secured-browser.cjs
-scripts/team/verify-secured-h2.ps1
 ```
 
-### 3. docs(area3): record secured workflow integration evidence
-
-Records the actual execution, compatibility failure, restricted artifact inventory and durability plan. Verified original status/readback records, report counts and digests, and absence of credential-bearing report artifacts from the proposed paths. Depends on the runtime and probes from commits 1–2.
+### 3 `docs(area3): record the verified environment and team test basis`
 
 ```text
-docs/member-c/PHASE_1_2_RESULTS.md
-docs/member-c/evidence/environment/E-ENV-03/2026-11-28-01/api-seed.log
-docs/member-c/evidence/environment/E-ENV-03/2026-11-28-01/java.stderr.log
-docs/member-c/evidence/environment/E-ENV-03/2026-11-28-01/startup-observed.log
-docs/member-c/evidence/environment/E-ENV-03/2026-11-28-01/wrapper.log
-docs/member-c/evidence/environment/E-ENV-04/2026-11-28-01/marker-after.log
-docs/member-c/evidence/environment/E-ENV-04/2026-11-28-01/marker-before.log
-docs/member-c/evidence/environment/E-ENV-04/2026-11-28-01/restart-listener.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/angular-direct-approved.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/angular-proxy-copy.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/browser-direct-approved.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/browser-workflows.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/e2e-toolchain.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/npm-ci-approved.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/playwright-list.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/playwright-toolchain.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/proxy-routing.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/runtime-originals.log
-docs/member-c/evidence/environment/E-ENV-05/2026-11-28-01/team-suite-review.log
-```
-
-### 4. docs(area3): update runtime handover and team integration plan
-
-Updates the publication and merge record, reproducible runbook, evidence register, requirements, team dependencies, estimates and AI disclosure. Verified checklist and evidence ID preservation, local references and exact unstaged scope. Depends on commits 1–3.
-
-```text
-docs/member-c/AI_USE_RECORD.md
 docs/member-c/COMMIT_LOG.md
+docs/member-c/evidence/browser/E-UC-01/2026-11-28-pr15-01/execution-summary.md
+docs/member-c/evidence/browser/E-UC-01/2026-11-28-pr15-02/execution-summary.md
+docs/member-c/evidence/browser/E-UC-01/2026-11-28-pr16-01/execution-summary.md
 docs/member-c/DECISIONS.md
 docs/member-c/EFFORT_LOG.md
 docs/member-c/ENVIRONMENT.md
+docs/member-c/IMPLEMENTATION_PLAN.md
+docs/member-c/PHASE_1_3_RESULTS.md
+docs/member-c/PROJECT_CONTRACT.md
+docs/test-management/TEST_PLAN.md
+```
+
+The three derived summaries record commands, counts, seed conditions and private-source hashes. The PR #16 summary adds assertion and network proof for the two vet exceptions.
+
+### 4 `docs(area3): initialize the report and checkpoint handover`
+
+```text
+docs/member-c/AI_USE_RECORD.md
+docs/member-c/AREA_3_REPORT.md
 docs/member-c/EVIDENCE_REGISTER.md
 docs/member-c/HANDOVER.md
-docs/member-c/IMPLEMENTATION_PLAN.md
 docs/member-c/MANUAL_ACTIONS.md
 docs/member-c/PROGRESS.md
-docs/member-c/PROJECT_CONTRACT.md
 docs/member-c/README.md
-docs/member-c/REPOSITORY_AUDIT.md
 docs/member-c/REQUIREMENTS_CHECKLIST.md
+docs/member-c/SCREENSHOT_REGISTER.md
 docs/member-c/VIVA_PREPARATION.md
 ```
+
+See the published `c300c4c` version of this handover for the historical Phase 1.2 staging paths.
