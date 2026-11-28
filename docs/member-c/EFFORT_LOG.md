@@ -78,3 +78,9 @@ Hamza supplied the manual-versus-AI-assisted comparison. PERT = (10 + 4 × 15 + 
 ## Phase 2 checkpoint
 
 On 29 November 2026, the authorized scope integrated the approved revision, reconciled team artifacts and produced the C specifications, planned traceability, reports and assessment design. The original 3/5/9 proposal, PERT 5.33 person-hours, remains a planning input. The student's attended hours, estimate approval and variance are pending. Codex time and Git timestamps supply no student effort. A's retrospective PERT is 30.83 h with unknown actual. B's date remains unspecified and the 15.67 h manual baseline compares with 5.0 h reported AI-assisted actual effort. [Weekly progress and controls](../test-management/WEEKLY_PROGRESS_TEMPLATE.md#phase-2-progress-snapshot).
+
+## Phase 3 and Phase 4 checkpoint
+
+The scoped implementation, test execution and record updates took place on 29 November 2026. Playwright reported 46.481 s for the final Phase 3 run and 11.546 s for Phase 4. These are machine-run timings. Actual attended student effort and variance against the existing estimates remain pending for both phases. [Execution journal](PHASE_3_4_EXECUTION_JOURNAL.md).
+
+The student confirmed personal review during the consolidated closeout on 29 November 2026. The approval contains no attended-hour figures. Git timestamps and static validation duration are not student effort.

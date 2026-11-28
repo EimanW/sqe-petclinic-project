@@ -46,4 +46,90 @@ The student confirmed personal review and authorized the three exact contributio
 | 2 | `1d6f48da3ca5d467bce054f090a2980c60376e51` | `6b395cc22cda4de5a38cf3296e45aee103975b29` | `docs(test-management): map planned Area 3 coverage and update controls` | 5 |
 | 3 | The commit containing this closeout record | `1d6f48da3ca5d467bce054f090a2980c60376e51` | `docs(area3): update the cumulative report and Phase 2 handover` | 17 |
 
-Record the full SHA of the final closeout commit at the next authorized checkpoint. Check the local series with `git log --first-parent --reverse 6b99e9d..HEAD`. The three commits bring the original Member C contributions to 16, with seven commits ahead of the published Phase 1 ref and zero behind. Synchronization and incoming teammate commits are outside that contribution count. Publication is pending. [Handover and exact paths](HANDOVER.md#proposed-contribution-commits).
+The student manually published the Phase 2 series on 29 November 2026. The full closeout SHA is `c895f22e69b25a8a0bfd209fd1f7dcaae0481028`. HEAD, tracking and the independently queried GitHub branch tip match it, zero ahead and behind. `git rev-list --count --no-merges --author='i243014@isb.nu.edu.pk' 9e318fa..HEAD` returned sixteen. The original four earlier synchronization commits and the Phase 2 PR #17 integration retain their ancestry. [Handover and exact paths](HANDOVER.md#proposed-contribution-commits).
+
+## Authorized Phase 3 and Phase 4 contributions
+
+On 29 November 2026 (Asia/Karachi), the student confirmed personal review after the passing independent supplied-artifact review and authorized these seven local contributions. This list supersedes the four proposed groups. The published base is `c895f22e69b25a8a0bfd209fd1f7dcaae0481028`. Manual publication is pending.
+
+### 1 test(area3): implement Owner and Pet verification browser flows
+
+```text
+e2e/tests/member-c-fixtures.ts
+e2e/tests/uc5-uc6.spec.ts
+```
+
+### 2 docs(area3): record UC-5 and UC-6 execution results
+
+```text
+docs/member-c/PHASE_3_RESULTS.md
+docs/member-c/UC5_UC6_SPECIFICATIONS.md
+```
+
+### 3 test(area3): automate error correction and keyboard usability
+
+```text
+e2e/tests/area3-usability.spec.ts
+```
+
+### 4 docs(area3): record automated usability assessment results
+
+```text
+docs/member-c/PHASE_4_RESULTS.md
+```
+
+### 5 docs(area3): consolidate assessment evidence and deferred figures
+
+```text
+docs/member-c/AREA_3_ASSESSMENT_PLAN.md
+docs/member-c/AREA_3_REPORT.md
+docs/member-c/EVIDENCE_REGISTER.md
+docs/member-c/SCREENSHOT_REGISTER.md
+```
+
+### 6 docs(test-management): reconcile executed Area 3 coverage
+
+```text
+docs/test-management/GQM_METRICS.md
+docs/test-management/TEST_PLAN.md
+docs/test-management/WEEKLY_PROGRESS_TEMPLATE.md
+docs/test-management/traceability_matrix.csv
+docs/test-management/traceability_matrix.md
+```
+
+### 7 docs(area3): finalize browser and usability checkpoint handover
+
+```text
+docs/member-c/AI_USE_RECORD.md
+docs/member-c/COMMIT_LOG.md
+docs/member-c/DECISIONS.md
+docs/member-c/EFFORT_LOG.md
+docs/member-c/ENVIRONMENT.md
+docs/member-c/HANDOVER.md
+docs/member-c/IMPLEMENTATION_PLAN.md
+docs/member-c/MANUAL_ACTIONS.md
+docs/member-c/PHASE_3_4_EXECUTION_JOURNAL.md
+docs/member-c/PROGRESS.md
+docs/member-c/PROJECT_CONTRACT.md
+docs/member-c/README.md
+docs/member-c/REQUIREMENTS_CHECKLIST.md
+docs/member-c/VIVA_PREPARATION.md
+```
+
+Each of the 29 paths occurs once. Commit 3 uses the shared fixture from commit 1. The private Word report, prompts, screenshots, traces and generated helpers remain outside Git.
+
+## Local Phase 3 and Phase 4 commit chain
+
+The published Phase 2 ref is the first parent of this seven-commit series. The configured and effective author and committer for each contribution are Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`). The selected HTTPS credential authenticated as `huzaimamalik` through GitHub's user API. Following Codex's usage-limit interruption prior to committing, Antigravity resumed and executed the authorized seven-commit sequence using the student's existing Git identity. Manual publication is pending.
+
+| Order | Local commit | Parent | Subject | Paths |
+| --- | --- | --- | --- | ---: |
+| 1 | `8775ffae5e4ab63ae857e852175785b9f71b69f2` | `c895f22e69b25a8a0bfd209fd1f7dcaae0481028` | `test(area3): implement Owner and Pet verification browser flows` | 2 |
+| 2 | `0649779ea2b7749d259e95d593555fda981c22da` | `8775ffae5e4ab63ae857e852175785b9f71b69f2` | `docs(area3): record UC-5 and UC-6 execution results` | 2 |
+| 3 | `24b796fd66162d969084a8246cb41b33cf532357` | `0649779ea2b7749d259e95d593555fda981c22da` | `test(area3): automate error correction and keyboard usability` | 1 |
+| 4 | `7e57732582658e235f8af4bc14c8fb7e4f55f327` | `24b796fd66162d969084a8246cb41b33cf532357` | `docs(area3): record automated usability assessment results` | 1 |
+| 5 | `bab03906d2ce1a78c884145904770facd8c342f4` | `7e57732582658e235f8af4bc14c8fb7e4f55f327` | `docs(area3): consolidate assessment evidence and deferred figures` | 4 |
+| 6 | `bb7b46bd07c33830bc9b6bda71676d55803895f9` | `bab03906d2ce1a78c884145904770facd8c342f4` | `docs(test-management): reconcile executed Area 3 coverage` | 5 |
+| 7 | The commit containing this closeout record | `bb7b46bd07c33830bc9b6bda71676d55803895f9` | `docs(area3): finalize browser and usability checkpoint handover` | 14 |
+
+Resolve the seventh commit's SHA using `git log --first-parent -1 --format=%H feat/area3-24i-3014 -- docs/member-c/COMMIT_LOG.md`. At local closeout the branch contains 23 original Member C contributions and is seven ahead and zero behind the verified published tip. [Manual publication checks](MANUAL_ACTIONS.md#manual-publication-preflight-for-phases-3-and-4).

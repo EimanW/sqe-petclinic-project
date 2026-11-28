@@ -94,4 +94,4 @@ The shared basis contains 10 FRs and four BRs, including the Owner → Pet → V
 
 Update estimates before work, log actual person-hours as incurred, and maintain weekly GQM and control actions throughout Phases 1–9. [Effort log](EFFORT_LOG.md) · [Weekly reporting](../test-management/WEEKLY_PROGRESS_TEMPLATE.md).
 
-Resume from the Phase 2 local closeout and confirm the student's manual publication. Start Phase 3 after its separate authorization and the reviewed fixture and runner prerequisites. [Handover](HANDOVER.md) · [Phase 3–8 details](AREA_3_ASSESSMENT_PLAN.md).
+The authorized Phase 3 and Phase 4 implementation and local acceptance are complete. See the [current handover](HANDOVER.md) and [execution journal](PHASE_3_4_EXECUTION_JOURNAL.md) for the completed review, evidence and manual publication boundary. Phase 5 remains unstarted and requires separate authorization before Lighthouse or axe-core setup.

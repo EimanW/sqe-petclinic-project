@@ -74,3 +74,7 @@ The student personally captures necessary report screenshots. Preserve original 
 ## Phase 2 closeout and publication boundary
 
 The student confirmed Phase 2 personal review on 29 November 2026 (Asia/Karachi), alongside a passing independent supplied-artifact review, and authorized exactly three local contribution commits. Record those as original work and keep the prior synchronization distinct. The Git Credential Manager HTTPS account was independently checked as `huzaimamalik` without exposing credentials. The student repeats that check immediately before manual publication. Begin Phase 3 in a fresh authorized session and preserve the original screenshot policy. [Closeout and prerequisites](HANDOVER.md).
+
+## Phase 3 and Phase 4 authorization and closeout
+
+On 29 November 2026 the student confirmed Phase 2 publication and authorized Phase 3 browser automation and Phase 4 automated usability in one session. The supported baseline is the published Phase 2 tip `c895f22e69b25a8a0bfd209fd1f7dcaae0481028`. All twelve C cases met their scoped claims. The student reported a passing independent supplied-artifact review, separately confirmed personal review and authorized exactly seven local contribution commits. Git authorship uses Muhammad Huzaima Malik (i243014@isb.nu.edu.pk). The student controls publication and repeats the authenticated GitHub HTTPS account check before pushing. Phase 5 awaits separate authorization. [Current handover](HANDOVER.md) · [Execution journal](PHASE_3_4_EXECUTION_JOURNAL.md).

@@ -12,7 +12,7 @@ Every continuation session reads these files before making changes:
 6. [Shared test plan](../test-management/TEST_PLAN.md), [GQM definitions](../test-management/GQM_METRICS.md) and [weekly reporting](../test-management/WEEKLY_PROGRESS_TEMPLATE.md) for the current management baseline.
 7. [Commit log](COMMIT_LOG.md) and [AI-use record](AI_USE_RECORD.md) for actual commits, assistance disclosures and student verification.
 
-Phase 1 was published at `9840ba6c29f04a01b18457ebc3f34b76db17d9ff`. Phase 2 integrated the approved PR #17 at `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8`, reconciled the team basis and specified ten C flows. The reported independent review passed and the student confirmed personal review. The three approved Phase 2 contributions are local, with manual publication pending. Phase 3 awaits separate authorization. [Handover](HANDOVER.md) · [Results](PHASE_1_3_RESULTS.md) · [Cumulative report](AREA_3_REPORT.md) · [Figure register](SCREENSHOT_REGISTER.md).
+Phase 1 was published at `9840ba6c29f04a01b18457ebc3f34b76db17d9ff`. Phase 2 was published at `c895f22e69b25a8a0bfd209fd1f7dcaae0481028`, including the PR #17 integration, the reviewed test basis and ten C flow designs. Phase 3 passed all ten C browser flows and Phase 4 passed both usability tasks. The independent review passed within the supplied-artifact scope and the student confirmed personal review. Seven local contributions close the combined checkpoint. Manual publication and three deferred student figures remain pending. Phase 5 awaits separate authorization. [Handover](HANDOVER.md) · [Phase 3](PHASE_3_RESULTS.md) · [Phase 4](PHASE_4_RESULTS.md) · [Cumulative report](AREA_3_REPORT.md).
 
 ## Fresh-chat continuation
 

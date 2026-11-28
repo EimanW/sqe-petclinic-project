@@ -1,6 +1,6 @@
 # Member C manual actions
 
-Phase 1 is published. Phase 2 passed consolidated independent review and the student confirmed personal review and authorized the local contributions. The student controls manual publication and records attended effort.
+Phases 1 and 2 are published. Phases 3 and 4 have passed the reported independent review, and the student confirmed personal review. Seven authorized local contributions are ready for manual publication. The student controls later publication and records attended effort.
 
 | ID and checkpoint | Purpose and prerequisite | Instructions and expected result | Evidence to return | Impact and status |
 | --- | --- | --- | --- | --- |
@@ -43,3 +43,93 @@ Hi Eiman, the separate vet browser checks and the existing API/state checks for 
 Hi Hamza, your Word report records ten browser-runner passes in 26.0 s and the integrated records show ten in 28.1 s. Please identify the original report or run for each timing and which result should anchor final consolidation. Let's confirm the exactly-one recovered record oracle and retain your observed duplicate POST result.
 
 Phase 2 requires zero new manual screenshots. The completed review covered the reports and ten planned flows. Outstanding inputs are actual attended effort, registration proof, teammate timing and trace corroboration, and instructor clarification of durability or rule eligibility if disputed. The student captures any necessary later report figures personally.
+
+## Phase 3 and Phase 4 deferred work
+
+Keep the completed independent and personal review records. Capture any later personal changes and actual attended effort when supplied. Capture and insert A3-F05–F07 from the saved report and trace views following the exact register steps. Any later Git operations are separate authorizations. [Handover](HANDOVER.md) · [Screenshot register](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-deferred-figures).
+
+## Manual publication preflight for Phases 3 and 4
+
+Run this in PowerShell immediately before the student-controlled push. The Git helper response stays in memory and only the authenticated login is printed. Stop if any prerequisite fails.
+
+```powershell
+Set-Location -LiteralPath 'D:\SQE-Project\sqe-petclinic-project'
+$feature = 'feat/area3-24i-3014'
+$url = 'https://github.com/EimanW/sqe-petclinic-project.git'
+$published = 'c895f22e69b25a8a0bfd209fd1f7dcaae0481028'
+$identity = 'Muhammad Huzaima Malik <i243014@isb.nu.edu.pk>'
+if ((git branch --show-current) -cne $feature -or
+    (git remote get-url origin) -cne $url -or
+    (git remote get-url --push origin) -cne $url -or
+    (git config --get user.name) -cne 'Muhammad Huzaima Malik' -or
+    (git config --get user.email) -cne 'i243014@isb.nu.edu.pk' -or
+    (git var GIT_AUTHOR_IDENT) -cnotlike "$identity *" -or
+    (git var GIT_COMMITTER_IDENT) -cnotlike "$identity *" -or
+    @(git status --porcelain=v1 --untracked-files=all).Count -ne 0) {
+    throw 'Unexpected branch, origin, identity or worktree state.'
+}
+if ((git rev-parse "refs/remotes/origin/$feature") -cne $published -or
+    (git rev-list --left-right --count "HEAD...origin/$feature") -cne "7`t0") {
+    throw 'The local branch or tracking baseline differs from the reviewed checkpoint.'
+}
+$head = git rev-parse HEAD
+git log --reverse --format='%H %an <%ae> %cn <%ce> %s' "$published..$head"
+# Compare the seven commits with the verified closeout chain before continuing.
+
+& {
+    $stored = @{}
+    $previousPrompt = $env:GIT_TERMINAL_PROMPT
+    $previousInteractive = $env:GCM_INTERACTIVE
+    try {
+        $env:GIT_TERMINAL_PROMPT = '0'
+        $env:GCM_INTERACTIVE = 'never'
+        $reply = "url=$url`n`n" | git credential fill 2>$null
+        if ($LASTEXITCODE -ne 0) { throw 'Git could not select a stored credential.' }
+        foreach ($line in $reply) {
+            if ($line -match '^([^=]+)=(.*)$') { $stored[$Matches[1]] = $Matches[2] }
+        }
+        if (!$stored['password']) { throw 'No stored HTTPS credential selected.' }
+        try {
+            $user = Invoke-RestMethod -Uri 'https://api.github.com/user' -TimeoutSec 20 -ErrorAction Stop -Headers @{
+                Authorization = 'Bearer ' + $stored['password']
+                Accept = 'application/vnd.github+json'
+                'User-Agent' = 'SQE-Publication-Preflight'
+            }
+        } catch { throw 'GitHub account verification failed.' }
+        if ($user.login -cne 'huzaimamalik') { throw 'Unexpected GitHub account.' }
+        $user.login
+    } finally {
+        $stored.Clear()
+        Remove-Variable reply,line,Matches -ErrorAction SilentlyContinue
+        $env:GIT_TERMINAL_PROMPT = $previousPrompt
+        $env:GCM_INTERACTIVE = $previousInteractive
+    }
+}
+$hosted = git ls-remote --exit-code origin "refs/heads/$feature"
+if ($LASTEXITCODE -ne 0 -or ($hosted -split '\s+')[0] -cne $published) {
+    throw 'The hosted feature tip changed or could not be verified.'
+}
+if ((git rev-parse HEAD) -cne $head) { throw 'Local HEAD moved during preflight.' }
+```
+
+After the preflight succeeds and the student chooses to publish, push the feature ref without force.
+
+```powershell
+git push origin refs/heads/feat/area3-24i-3014:refs/heads/feat/area3-24i-3014
+if ($LASTEXITCODE -ne 0) { throw 'The manual push failed.' }
+```
+
+After the push, verify all three refs.
+
+```powershell
+git fetch --no-tags origin "refs/heads/${feature}:refs/remotes/origin/${feature}"
+if ($LASTEXITCODE -ne 0) { throw 'Feature fetch failed.' }
+$local = git rev-parse HEAD
+$tracking = git rev-parse "refs/remotes/origin/$feature"
+$hosted = git ls-remote --exit-code origin "refs/heads/$feature"
+if ($LASTEXITCODE -ne 0 -or ($hosted -split '\s+')[0] -cne $local -or
+    $tracking -cne $local -or $local -cne $head) { throw 'Local, tracking and hosted refs differ.' }
+git status --short --branch
+git rev-list --left-right --count "HEAD...origin/$feature"
+"Verified feature SHA $local"
+```

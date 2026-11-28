@@ -183,3 +183,12 @@ The student authorized one implementation session per full numbered phase beginn
 ## D-19 — Select Owner lookup and pre-booking verification
 
 UC-5 tests Owner selection behavior. UC-6 tests Pet identity and existing history before booking. Both address P5/P6/P7 and use independent stored-state checks. B's two-record identical request observation is a retry hazard. The assignment's exactly-once recovery oracle remains the required outcome. [Design selection](PHASE_2_TEST_BASIS.md#selected-coverage) · [Flow design](UC5_UC6_SPECIFICATIONS.md) · [Recovery](AREA_3_ASSESSMENT_PLAN.md#phase-8-controlled-write-failure-and-recovery).
+
+## Phase 3 and Phase 4 execution decisions
+
+- Use separate C-specific test files and one fixture because both phases require the same authenticated browser, isolated direct API contexts, normalized snapshots and form readiness. Leave A/B suites and runner configuration intact.
+- Retain the first measured Phase 3 run. The four failures traced to one nested history locator. The fresh-H2 retest changed the selector and preserved exact description/date and state assertions.
+- Reuse the final Phase 3 runtime for Phase 4. The two tasks each use a verified new Pet. Preflight sorted returned Pets and Visits by stored ID after a harmless result-order difference was observed, keeping all field checks.
+- Use preserved report or trace views for the three deferred figures. Authenticated raw artifacts stay private. EC3 keeps the HOLD recommendation for the existing association defects. [Results](PHASE_3_RESULTS.md) · [Usability](PHASE_4_RESULTS.md).
+
+The consolidated closeout uses the student's seven authorized commit groups across the same 29 paths. Only review-status text changed in the cumulative Word report. Preserve the independently reviewed Word version separately and maintain EC3 HOLD. [Commit chain](COMMIT_LOG.md#local-phase-3-and-phase-4-commit-chain) · [Word versions](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-review-closeout).

@@ -1,6 +1,22 @@
 # Member C handover
 
-## Phase 2 local closeout
+## Current checkpoint
+
+The student manually published Phase 2 from `9840ba6c29f04a01b18457ebc3f34b76db17d9ff` to `c895f22e69b25a8a0bfd209fd1f7dcaae0481028`. On entry to this closeout, HEAD, tracking and the verified hosted feature tip matched, with zero ahead and behind and an empty index. The seven authorized local contributions bring the original total to 23. The tracking and hosted feature refs remain at the published Phase 2 tip until the student manually publishes. The Phase 2 local closeout below is historical.
+
+| Current scope | Result on 29 November 2026 (Asia/Karachi) |
+| --- | --- |
+| Phase 3 | Ten Chromium cases discovered and executed, 10 ordinary passes in 46.481 s. Team discovery listed 33. Earlier failed locator run preserved. [Phase 3 results](PHASE_3_RESULTS.md) |
+| Phase 4 | Two Chromium usability cases discovered and executed, 2 ordinary passes in 11.546 s. Final team inventory listed 35. Measured focus path and persisted IDs are retained. [Phase 4 results](PHASE_4_RESULTS.md) |
+| Runtime and raw evidence | Backend and Angular stopped, with no listeners on 9966, 4200 or 9323. Logs, reports and state evidence are retained locally and externally with verified manifests. [Journal](PHASE_3_4_EXECUTION_JOURNAL.md) · [Evidence register](EVIDENCE_REGISTER.md#phase-3-and-phase-4-private-preservation) |
+| Review and next action | The independent ChatGPT review passed within the supplied-artifact scope. The student separately confirmed personal review and authorized seven local contributions. After Codex reached its usage limit prior to installing the closeout Word update and committing, Antigravity resumed and completed the verified closeout and seven-commit local series without altering the reviewed implementation or rerunning tests. Manual publication is pending. A3-F05 through A3-F07 await student capture and insertion. [Commit record](COMMIT_LOG.md#authorized-phase-3-and-phase-4-contributions) · [Publication preflight](MANUAL_ACTIONS.md#manual-publication-preflight-for-phases-3-and-4) · [Screenshot instructions](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-deferred-figures) |
+| Team limits | EC3 remains HOLD for #9/#10. E-UC-04 retains A/B browser reachability and scope issues, teammate timing discrepancy, complete CI coverage and storage interpretation. Student attended effort remains to be supplied. |
+
+## Phase 5 continuation
+
+Phase 5 is unstarted. In a fresh Codex or Antigravity session, read the current handover, execution journal, authorization and existing [accessibility assessment plan](AREA_3_ASSESSMENT_PLAN.md#phase-5-accessibility). Resolve the manual publication status and obtain explicit Phase 5 authorization before setup or execution. The secured H2 runtime, pinned Angular proxy and Chromium baseline are documented in [ENVIRONMENT.md](ENVIRONMENT.md#phase-3-and-phase-4-measured-runtime). After authorization, select and verify Lighthouse and axe-core versions and authenticated screen states, then retain raw results privately. The seven-page Word and original figures are already preserved. Use the deferred capture instructions without a suite rerun. Record any actual Antigravity work separately.
+
+## Historical Phase 2 local closeout
 
 | Item | State on 29 November 2026 (Asia/Karachi) |
 | --- | --- |
@@ -13,7 +29,7 @@
 | Preservation | Both recovery stashes `657f7d81f422f5c64f87528996238cd5f15af8e7` and `37aa721162eab784e45ad200a51805f8ed5de118` remain. The four historical evidence scopes total 497 previously verified files. The Phase 1 Word backup and exact Phase 2 prompt are retained privately. [Evidence and backup](EVIDENCE_REGISTER.md#phase-2-private-preservation) · [Prompt and AI provenance](AI_USE_RECORD.md#phase-1-publication-and-phase-2-design-review). |
 | Open inputs | Genuine attended effort and BSE-5A registration/date evidence. A's actual effort and PR #16 UC-2 E3 trace reachability, B's original browser run timing, and the instructor's durability interpretation or disputed rule eligibility if applicable remain open. [Manual actions](MANUAL_ACTIONS.md) · [Effort](EFFORT_LOG.md). |
 
-## Execution and Phase 3 continuation
+## Historical Phase 2 plan for Phase 3
 
 Complete each authorized numbered phase from Phase 2 onward in one session and consolidate findings at the phase boundary. Routine implementation decisions can proceed in scope. Continue independent work if an issue affects only one deliverable. Verify the exact workspace, author and committer identity, ancestry, state and authority in the next fresh session. Read the [README](README.md), [contract](PROJECT_CONTRACT.md), [plan](IMPLEMENTATION_PLAN.md) and [checklist](REQUIREMENTS_CHECKLIST.md).
 
@@ -69,6 +85,6 @@ docs/member-c/SCREENSHOT_REGISTER.md
 docs/member-c/VIVA_PREPARATION.md
 ```
 
-## Manual publication
+## Historical Phase 2 publication instructions
 
 The student performs a non-force push of `feat/area3-24i-3014` after checking the origin push URL, final HEAD and three commits' identity, the HTTPS GitHub account, and the known hosted feature tip. Verify hosted, tracking and local refs after push. Record the outcome and obtain explicit Phase 3 authorization for a fresh session. [Manual actions](MANUAL_ACTIONS.md) · [Completed review scope](AI_USE_RECORD.md#phase-1-publication-and-phase-2-design-review).
