@@ -1,6 +1,50 @@
 # Member C local environment runbook
 
+## Phase 1.3 common frontend and browser run
+
+Use PowerShell on Windows x64. The common and historical frontend pins occupy separate external sibling directories. Activate the complete, checksum-verified Node 24.22.3/npm 11.19.1 bundle on the PATH of every participating shell, using the [portable download and verification steps](#reproduce-the-phase-11-setup-on-windows-x64). The Phase 1.3 session's verified extraction is `target/member-c-phase13/node24-verified/node-v24.22.3-win-x64`. Member A's reported Node 26.13.1 meets Angular's framework range, while the root upstream application's engine requires Node 24.x.
+
+```powershell
+# From the team worktree with the verified Node and npm active.
+powershell.exe -NoProfile -File scripts/team/setup-angular.ps1
+powershell.exe -NoProfile -File scripts/team/setup-angular.ps1 -VerifyOnly
+Push-Location ../spring-petclinic-angular-22.3.0
+npm.cmd run build
+Pop-Location
+```
+
+Setup fetches the exact common revision when the sibling directory is absent. It checks the origin, detached HEAD, clean tracked files, installed package versions and SHA-256 of both package files. It refuses to switch an existing checkout at a different revision. If the network stops the first acquisition before checkout, inspect that exact separate directory, preserve it by moving it aside and rerun. The `-Profile Historical` switch checks the original sibling pin and can keep Phase 1.1/1.2 reproduction separate.
+
+In the backend window, confirm port 9966 is free and start the existing secured wrapper. For the captured run, Maven used a dedicated `maven-repository` below the private Phase 1.3 evidence directory. No Maven clean is needed.
+
+```powershell
+netstat.exe -ano -p TCP | Select-String '^\s*TCP\s+\S+:9966\s+\S+\s+LISTENING'
+.\mvnw.cmd -B -ntp spring-boot:run '-Dspring-boot.run.profiles=h2,spring-data-jpa' '-Dspring-boot.run.arguments=--server.address=127.0.0.1'
+```
+
+From a separate shell, run `verify-secured-h2.ps1 -Stage Seed -AdminCredential $admin -VetCredential $vet` from `scripts/team/` or invoke its full relative path. Create the two `PSCredential` values using `Get-Credential -UserName admin` and `Get-Credential -UserName vet` with the local test credentials. Check Owner 1's only Pet is Leo. Stop and restart the backend before a clean-seed runner execution if a prior smoke or manual session wrote records.
+
+In the frontend window, run `powershell.exe -NoProfile -File scripts/team/start-angular-runtime.ps1 -Mode Proxy`. This checks 4200 is free and 9966 is a single loopback listener, applies the existing proxy to both relative REST API URL overlays, and starts Angular in the foreground on 127.0.0.1. Stop it with Ctrl+C. The script owns only its new source overlay and attempts cleanup on exit. Keep runtime logs outside that overlay. If the process was force-stopped, identify the exact printed overlay and verify that the launcher and listener have exited before manual removal.
+
+Use the locked team package from `e2e/`. On a new machine run `npm.cmd ci` and `node ./node_modules/@playwright/test/cli.js install chromium`. The captured run verified the previously installed Playwright 1.65.1 and reused build 1255 from `%TEMP%\sqe-area3-phase12-chromium`. On this machine set `PLAYWRIGHT_BROWSERS_PATH` to that path in the runner shell. Keep JSON and HTML destinations in ignored directories.
+
+```powershell
+Push-Location e2e
+node ./node_modules/@playwright/test/cli.js test --list --reporter=list
+$privateRun = (New-Item -ItemType Directory -Path "../target/member-c-phase13-rerun-$((Get-Date).ToString('yyyyMMdd-HHmmss'))").FullName
+$env:PLAYWRIGHT_HTML_OUTPUT_DIR = Join-Path $privateRun 'suite-report'
+$env:PLAYWRIGHT_JSON_OUTPUT_FILE = Join-Path $privateRun 'suite-report.json'
+node ./node_modules/@playwright/test/cli.js test tests/rbac-vet.spec.ts tests/uc1-uc2.spec.ts --grep-invert 'known defect #9' --reporter=list,json,html --output (Join-Path $privateRun 'suite-test-results')
+Pop-Location
+```
+
+Use a new private run directory on reruns to preserve prior originals. Start a separate PowerShell for the probe, set `PETCLINIC_LOCAL_ADMIN_PASSWORD` and `PETCLINIC_LOCAL_VET_PASSWORD` from the seeded accounts in that process only, and run `node scripts/team/probe-secured-browser.cjs readiness` for read-only Owner checks and `node scripts/team/probe-secured-browser.cjs proxy` for normal W1/W2 and direct readbacks. Clear the session variables or close that shell afterward. Run the neutral historical comparison after resetting the backend and switching the Angular foreground invocation to `-Mode Proxy -Profile Historical`. See the [execution results](PHASE_1_3_RESULTS.md) and [manual capture sequence](SCREENSHOT_REGISTER.md).
+
 Primary shell is Windows PowerShell 5.1 or newer. The 0.2 inventory is a historical snapshot. Phase 1.1 installed and compiled the pinned frontend. Phase 1.2 exercised the secured backend, H2 reset and Angular/browser pairing. Scanning and durability are separate work. [Phase 1.2 results](PHASE_1_2_RESULTS.md).
+
+The command above preserves the initial selection. The final PR #15 reruns used the same locked runner, pins and filter with fresh backend JVMs and separate report destinations. Each run verified both the secured direct and proxy reads and clean seed before launching Playwright. The exact offline Maven and Angular foreground commands, synthetic seed verification and private report reopening are in the [manual register](SCREENSHOT_REGISTER.md). The execution commands and private output paths are in the [final results](PHASE_1_3_RESULTS.md#final-integration-and-reruns).
+
+The PR #16 regression verified the pinned stack and ran once against a fresh secured H2 database. The [PR #16 execution summary](evidence/browser/E-UC-01/2026-11-28-pr16-01/execution-summary.md) records the exact selected command and private directories. The [screenshot register](SCREENSHOT_REGISTER.md) gives the startup, seed and latest report reopening commands.
 
 ## Toolchain on 2026-11-28
 
@@ -145,7 +189,7 @@ $env:Path = "$nodeHome;$env:Path"
 node.exe --version
 npm.cmd --version
 
-powershell.exe -NoProfile -File .\scripts\team\setup-angular.ps1
+powershell.exe -NoProfile -File .\scripts\team\setup-angular.ps1 -Profile Historical
 if ($LASTEXITCODE -ne 0) { throw 'Angular setup failed' }
 Push-Location -LiteralPath ..\spring-petclinic-angular
 try {
@@ -169,8 +213,8 @@ The original pin uses the absolute API base on port 9966. Chromium observed an u
 Use a PowerShell session with the same verified portable Node/npm activated on PATH as in [Phase 1.1 reproduction](#reproduce-the-phase-11-setup-on-windows-x64). Keep the backend running with the secured H2 profile. From the team worktree use the startup helper in its own window. Use the same browser origin, `http://localhost:4200`, for both modes. Stop the foreground Angular process before switching modes.
 
 ```powershell
-powershell.exe -NoProfile -File .\scripts\team\start-angular-runtime.ps1 -Mode Direct
-powershell.exe -NoProfile -File .\scripts\team\start-angular-runtime.ps1 -Mode Proxy
+powershell.exe -NoProfile -File .\scripts\team\start-angular-runtime.ps1 -Mode Direct -Profile Historical
+powershell.exe -NoProfile -File .\scripts\team\start-angular-runtime.ps1 -Mode Proxy -Profile Historical
 ```
 
 Direct serves the verified sibling checkout. Proxy archives the exact pin to a uniquely named temporary working directory, checks the copied lockfile, reuses the installed packages by copying `node_modules`, and changes the development API base to `/petclinic/api/` in that directory. It passes the merged `e2e/ui-setup/proxy.conf.json` directly to Angular. The source checkout, production environment, shared proxy and lockfiles are preserved. The localhost origin matches the team suite. Angular binds to IPv4 loopback, including when serving a URL addressed as localhost.
@@ -247,3 +291,5 @@ git ls-remote origin refs/heads/master refs/heads/feat/area3-24i-3014
 ```
 
 For frontend reference investigation when authorized, use `git ls-remote https://github.com/spring-petclinic/spring-petclinic-angular.git HEAD refs/heads/master 'refs/tags/*'`. Treat its output as reference evidence. Validate manifests, lockfile and workflow behavior before accepting a pin.
+
+At Phase 1 closeout, the historical and common sibling checkouts retained their pinned revisions and clean tracked state. No listeners were found on ports 4200, 9966 or 9323. The retained startup and seed protocol is above. [Manual session provenance](SCREENSHOT_REGISTER.md#verified-original-pngs).

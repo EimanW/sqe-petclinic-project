@@ -1,12 +1,12 @@
 # PetClinic test plan
 
-**Revision 0.3 · 2026-11-28 · Proposed for team review.** Member C maintains this draft. Local history contains Member A's CFG, mutation notes and existing CI. No canonical plan, risk register, release criteria, traceability matrix, defect log or weekly report was found in the available local refs. A and B should supply any canonical material before the team adopts this path. Link existing team artifacts in the sections below as they become available. [Member C handover](../member-c/HANDOVER.md).
+**Phase 1 closeout revision · 2026-11-29 · Proposed for team review.** Member C maintains this draft. Member A’s combined Area 1 report, Appendix B, remains the canonical risk and exit criteria source. Member B’s PR #17 published his traceability matrix and defect management records to master. Phase 2 will reconcile those sources on the feature branch. [Member C handover](../member-c/HANDOVER.md).
 
 ## Objectives, scope and test basis
 
 Evaluate the reliability of the Owners/Pets module on the local secured Spring PetClinic REST backend and a pinned upstream Angular client, with synthetic records. W1 adds a Pet to an existing Owner. W2 books a Visit for that Pet. Verify success in the UI and independently verify the stored data and associations. Record initial state, user action, feedback, stored outcome and scope limits per flow. In-scope support includes owner and pet reads, visit readback, seeded roles, data validation, repeated requests, and a source-grounded recovery fault. Out of scope are unrelated modules, production or external systems, active attacks and human usability studies. Vet directory reads may serve as a local authorization control.
 
-The test basis is the seven-page SE3002 brief, versioned backend code/config and OpenAPI, exact frontend revision, secured observed behavior and approved justified assumptions. Approve at least eight requirements with at least three per workflow and four business rules including a boundary, a compound Boolean rule and a state transition. Confirm Owner–Pet association, missing/mismatched identifiers and duplicate/retry expectations. Use Member B's traceability matrix once available and retain revision, requirement/rule, case/flow, test level and evidence links. Explicitly record discrepancies between the source, observed behavior and approved expectation. [Checklist](../member-c/REQUIREMENTS_CHECKLIST.md) · [Source audit](../member-c/REPOSITORY_AUDIT.md).
+The test basis is the seven-page SE3002 brief, versioned backend code/config and OpenAPI, exact frontend revision, secured observed behavior and approved justified assumptions. Approve at least eight requirements with at least three per workflow and four business rules including a boundary, a compound Boolean rule and a state transition. Confirm Owner–Pet association, missing/mismatched identifiers and duplicate/retry expectations. Adopt Member B’s canonical traceability matrix during Phase 2 and retain revision, requirement/rule, case/flow, test level and evidence links. Explicitly record discrepancies between the source, observed behavior and approved expectation. [Checklist](../member-c/REQUIREMENTS_CHECKLIST.md) · [Source audit](../member-c/REPOSITORY_AUDIT.md).
 
 ## Approach and risk-based test depth
 
@@ -19,11 +19,11 @@ The test basis is the seven-page SE3002 brief, versioned backend code/config and
 | Performance and recovery | C predeclares workload limits, uses four comparable k6 runs and compares results. A and C coordinate an isolated controlled write failure and exactly-once final state proof. |
 | CI | A coordinates integration with B/C. PR CI is to run all required test levels, Sonar and mutation with explicit nonempty selections and enforce agreed thresholds. Capture genuine failed/fixed and blocked PR evidence. Preserve the configured gates. |
 
-A leads the canonical risk register and 5 × 5 likelihood-by-impact method (1–5 each), with at least eight product and two project risks. Team review will set risk IDs, scores and risk-level cutoffs. Pending that review, examine wrong Owner/Pet/Visit associations, unauthorized writes, partial/duplicate writes, rejected input changing state and unconfirmed workflow feedback as product risk candidates. Project risk candidates include external frontend/tool access, dependency on the late test basis and CI integration delays. Treat these as prompts for A's scoring. For approved highest risks, require cross-level success/rejection cases, relevant boundaries or role checks, independent state readback and regression evidence. Medium risk gets representative valid/invalid and boundary cases where applicable. Lower risk gets smoke and relevant regression. Required assignment coverage applies at all risk levels. Canonical risk link and highest-risk IDs are pending A. [Decision and dependencies](../member-c/DECISIONS.md).
+A maintains the canonical 5 × 5 register of ten product and four project risks in Appendix B of `i243081_EimanWasim_sqe-project.docx`. High risks (15–25) receive cross-level checks, relevant boundaries or role decisions, independent readback and regression evidence. Medium risks (6–12) receive applicable valid/invalid and boundary cases, including critical error paths. Low risks (1–5) receive smoke and relevant regression. Required assignment coverage applies at all risk levels. [Team inputs and risk links](../member-c/PHASE_1_3_RESULTS.md#team-test-basis).
 
 ## Roles, environment and test data
 
-Eiman owns Area 1 and leads risk/exit criteria and CI. Hamza owns Area 2 and leads traceability, defects, RCA and Pareto. Huzaima owns Area 3 and leads the plan, weekly reporting, completion and the shared browser setup. A, B and C each own two browser use cases and supply their own evidence and effort. Team agreement and student approvals govern shared changes and publication.
+Eiman owns Area 1 and UC-1/UC-2, and leads risk/exit criteria and CI. Hamza owns Area 2 and UC-3/UC-4, and leads traceability, defects, RCA and Pareto. Huzaima owns Area 3 and UC-5/UC-6, and leads the plan, weekly reporting, completion and shared browser setup. UC-5/UC-6 specifications remain proposed. Both teammates confirmed `e2e/` as the shared Playwright package. Each member supplies their own evidence and effort.
 
 Use Java 21 and the existing Maven wrapper, secured backend on loopback port 9966 with `/petclinic/`, separately pinned Angular and supported Node/npm. Use H2 for proposed repeatable browser/API runs. Existing Java tests use HSQLDB. Preserve separate account contexts and verify seed/reset before dependent tests. Document an approved PostgreSQL durability demonstration if required. Use seeded synthetic owners/types plus unique fixtures, pass W1's actual Pet ID into W2, reread outside the operation, and reset via verified seed restart or isolation. Serialize shared writes or provision per-worker instances. Record identical starting data and environment per measured performance run. [Environment and test data](../member-c/ENVIRONMENT.md).
 
@@ -40,17 +40,19 @@ Use Java 21 and the existing Maven wrapper, secured backend on loopback port 996
 
 Each checkpoint requires current authorization, known revisions, approved scope and applicable fixtures. Suspend affected tests for incorrect target/auth/profile, compromised isolation, unavailable data, broken environment, unresolved oracle or lost evidence. Record the trigger, affected scope and evidence. Resume after the owner verifies contained scope, restored inputs and seed/reset, relevant smoke or failure-point check, approval where needed and a recorded new execution plan. Other independent work may continue within its authorized scope. Calendar dates and weekly cadence start when the team approves its first reporting period.
 
-## Draft measurable exit criteria
+## Canonical exit criteria
 
-These are proposed release thresholds. Actual results are pending. A and C will align at least two criteria with confirmed highest product risk IDs in A's canonical register before approving the plan. The first two rows are candidate mappings. Review the thresholds and publish the criterion revision before dependent execution.
+Source is Appendix B of Member A's combined Area 1 report, `i243081_EimanWasim_sqe-project.docx`. EC1–EC3 are release gates. The reported results belong to Member A.
 
-| Draft criterion | Proposed target and measure | Candidate risk link | Evidence |
+| ID | Criterion and target | Risks | Member A reported result |
 | --- | --- | --- | --- |
-| W1/W2 persisted integrity | 100% of approved critical W1/W2 flow cases must execute and pass the visible and applicable persistence assertions. Zero unexpected association, partial or duplicate writes in those cases. | Wrong association/partial or duplicate writes. Highest-risk ID pending A. | E-UC-03, E-UC-04, E-REC-01 and B's API readback |
-| Access control | 100% of approved access matrix decisions observed as expected, at least four across two roles including allow and deny. Zero persisted writes in tested denied write cases if selected by the approved matrix. | Unauthorized workflow access/write. Highest-risk ID pending A. | E-SEC-01 and server-side corroboration |
-| Performance | Four valid measured runs with at least 60 seconds at target in each. All four meet their respective predeclared p95 and unexpected failure limits. Record p95 ms, completed req/s and unexpected failure %. Numeric limits and release adoption are pending Phase 7 protocol approval. | Slow or unreliable workflow operation. Risk ID pending A. | E-PERF-01 through E-PERF-05 |
+| EC1 | VET_ADMIN receives 403 on the applicable W1/W2 endpoints with no internal exception name in the body. Cover 100% of W1/W2 write endpoints and have zero open role defects. | P1 | Met. Add Pet, Add Visit and GET Owner returned 403 across the reported checks. #7 is closed. |
+| EC2 | Verify the birth-date rule at 100% statement and branch coverage, complete MC/DC pairs, achieve PIT ≥90%, and kill all custom mutants. | P2 | Met. 100% statement and branch, MC/DC complete, PIT 99%, five of five custom mutants killed. |
+| EC3 | Zero open High-severity data-integrity defects on the shared Pet record. | P3, P4 | Unmet. #9 and #10 are open in the report. |
+| EC4 | Automate all 12 UC-1/UC-2 flows and check their postconditions. All must pass or have a documented expected failure. | P6, P7 | Met with deviation in Member A's report. Of 13 Playwright tests, 12 passed ordinarily and UC-2 E3 was an expected failure linked to #9. |
+| EC5 | 100% of master merges pass tests, JaCoCo 100%, PIT 90% and the Sonar gate. | P8, P9 | Met in Member A's report. Ruleset enforced, PRs #5 and #11 merged green, and PR #6 was blocked. |
 
-Complete assignment-required evidence and check active CI and triage outcomes as supporting release inputs. Report actuals, tested/untested scope, deviations, open defects and residual risk per risk, then recommend release or hold from the agreed criteria.
+The current recommendation is **HOLD** because EC3 is unmet. Member C's independently observed environment results and source-review gaps are recorded with the checkpoint evidence. The completion report will cite measured actuals, untested scope, deviations, open defects and residual risk. [Phase 1.3 results](../member-c/PHASE_1_3_RESULTS.md).
 
 ## Defects, deliverables and reporting
 
@@ -60,4 +62,8 @@ C updates the plan and reports weekly using actual tests, risks, defects, effort
 
 ## Approval and open decisions
 
-Team approval is pending for this plan, its shared path, test basis, six-case split, risk ranking and exit targets, traceability/defect sources, storage proof and shared suite location. Confirm frontend approval and tool access before acquisition. Resolve C's publication process at the 0.3 review boundary. Thereafter test-basis, final risk thresholds and A/B runtime reports can be obtained in parallel with authorized independent environment work. [Dependencies and response template](../member-c/MANUAL_ACTIONS.md).
+Team approval remains pending for the plan as a whole, reconciliation of the test basis, traceability/defect sources and the storage proof. The owners, shared suite path and canonical exit-criteria source are confirmed. [Dependencies and response template](../member-c/MANUAL_ACTIONS.md).
+
+## Area 2 coordination
+
+Member B’s Word report and completion note were received. GitHub verifies that [PR #17](https://github.com/EimanW/sqe-petclinic-project/pull/17) merged into master with a successful quality gate. His reported results, test-basis paths and independent verification limits are in the [Area 2 handover](../member-c/PHASE_1_3_RESULTS.md#member-b-area-2-completion). Source reconciliation and local integration remain pending. The published Area 2 suite adds evidence for UC-3/UC-4. UC-3 E3 remains source-based evidence and EC3 remains unmet.

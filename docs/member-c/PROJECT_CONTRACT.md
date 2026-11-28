@@ -17,12 +17,12 @@ Capture the upstream baseline, integrated team revision, frontend pin and Member
 
 | Owner | Responsibilities |
 | --- | --- |
-| Member A | Area 1, including static analysis, white-box tests, mutation and CI quality gates. Leads the risk register and exit criteria. Owns two browser use cases and their flows. |
-| Member B | Area 2, including OpenAPI test basis, generated data, API and integration testing. Leads traceability, defect records, root cause and Pareto analysis. Owns two browser use cases and their flows. |
-| Member C | Area 3, including two owned use cases, shared Playwright conventions, usability, accessibility, defensive security, performance and recovery. Leads the shared test plan, weekly reporting and completion report. |
+| Member A | Area 1, including static analysis, white-box tests, mutation and CI quality gates. Leads the risk register and exit criteria. Owns UC-1 and UC-2. |
+| Member B | Area 2, including OpenAPI test basis, generated data, API and integration testing. Leads traceability, defect records, root cause and Pareto analysis. Owns UC-3 and UC-4. |
+| Member C | Area 3, including proposed UC-5 and UC-6, shared Playwright conventions, usability, accessibility, defensive security, performance and recovery. Leads the shared test plan, weekly reporting and completion report. |
 | All members | Coordinate shared scope, risks, release criteria and documentation. Supply individual estimates, actual effort, commits and AI-use verification. Each member must be able to explain the evidence in the viva. |
 
-Keep original tests apart from upstream tests. Current team Java tests are under `src/test/java/org/springframework/samples/petclinic/team/`. The integrated `e2e/` package is the provisional shared browser entry point. Confirm maintainers, contribution conventions and case ownership before changing it. Reuse shared documents that exist. If the team has no shared location, propose `docs/test-management/` for a single shared copy.
+Keep original tests apart from upstream tests. Current team Java tests are under `src/test/java/org/springframework/samples/petclinic/team/`. Both teammates confirmed the integrated `e2e/` package as the canonical browser entry point. Use the existing shared drafts under `docs/test-management/`. Member A's combined Area 1 report Appendix B is the canonical risk register and exit criteria. [Team test basis](PHASE_1_3_RESULTS.md#team-test-basis).
 
 ## Authority and Git checkpoints
 
@@ -60,3 +60,7 @@ Establish the initial shared test plan during checkpoint 0.3 or before technical
 Use synthetic records and local test accounts. Keep real credentials, tokens, personal information, dependencies and caches out of commits. Preserve original evidence and record the generating command, tool version, environment, commit and date. Never fabricate or edit evidence, including screenshots, tool reports, pipeline runs and test results. Count each executable case once within its level.
 
 Follow the assignment's prohibitions on plagiarism, unauthorized sharing and outside help. Never copy another group's work or pass off upstream tests, online material or previously reported team results as your own. Preserve individual authorship and commit history. For permitted AI assistance, keep the exact prompts, disclose the tool, purpose and output, and record the student's personal verification and changes after they occur in the [AI-use record](AI_USE_RECORD.md).
+
+## Phase 1 closeout ownership
+
+The student authorized the four explicit local commits on `feat/area3-24i-3014` on 29 November 2026. Each commit uses the configured and effective author and committer Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`), with teammate authorship and history preserved. The student verifies the GitHub account used by HTTPS credentials and controls publication. Synchronization, Phase 2 implementation, rebase and pull request creation require subsequent direction. [Handover](HANDOVER.md).

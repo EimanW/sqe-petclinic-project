@@ -10,8 +10,8 @@ Choose optimistic, most likely and pessimistic values for the same named scope b
 
 | Area | Owner | Work scope | Optimistic | Most likely | Pessimistic | Expected | Estimate date | Basis | Actual effort | Variance | Variance explanation | Status |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |
-| 1 | Eiman | Static/white-box, mutation and CI, own browser work | Pending | Pending | Pending | Pending | Pending | Owner input, including any earlier genuine estimates | Pending owner input | Pending | Pending | Earlier prospective values and actuals unavailable in local evidence |
-| 2 | Hamza | OpenAPI, generated data, API/integration, own browser work | Pending | Pending | Pending | Pending | Pending | Owner input, including any earlier genuine estimates | Pending owner input | Pending | Pending | Earlier prospective values and actuals unavailable in local evidence |
+| 1 | Eiman | Area 1 and own browser work | 20 | 30 | 45 | 30.83 | Supplied 2026-11-28 | Retrospective owner estimate | Unknown | Pending | Comparison needs actuals | Prospective estimate and actuals unavailable |
+| 2 | Hamza | OpenAPI, generated data, API/integration, own browser work and defect management | 10 | 15 | 24 | 15.6667 | Unspecified | Owner-supplied manual-work baseline | 5.0 h owner-reported | 10.67 h below baseline | Area 2 completion note and report | Comparison of estimated manual work and reported actual AI-assisted effort. |
 | 3 | Huzaima | Remaining Phases 1–9, including C-led shared foundation and reporting | 44 | 79 | 144 | 84.00 | 2026-11-28 | Proposed future task breakdown below | Pending owner input | Pending | Pending | Draft planning values awaiting student baseline approval |
 
 Checkpoint 0.1–0.3 personal effort and any original estimates remain unknown in this log. For Area 3, the draft row covers future work only. Retain any genuine earlier owner estimates if found. If an owner later reconstructs an estimate, label it retrospective, date it when made and report its limits separately from the prospective baseline. Use the same treatment for A/B’s completed work. Record any separately approved durability run as a scope addition before execution if required.
@@ -55,5 +55,22 @@ Add a row per work session, with one entry per contributor when multiple people 
 | --- | --- | --- | ---: | ---: | --- | --- |
 | 2026-11-28 | C | Phase 1.1 local Angular setup | Unknown · student input pending | `npm ci` 217.09 s, `npm ls --depth=0` 4.05 s, `npm run build` 15.17 s | Automated command durations only. See [E-ENV-02](EVIDENCE_REGISTER.md#existing-documentation-evidence). | Pending approved baseline and attended effort |
 | 2026-11-28 | C | Phase 1.2 secured runtime, reset and browser compatibility | Unknown · student input pending | Backend startup 8.596 s initially and 7.605 s after the fully captured reset. Angular bundles 19.997 s direct and 16.978 s proxied. Team runner 9.012 s. | Automated tool times only. The student performed the synchronization merge. Their attended hours and approval of the proposed Phase 1.2 estimate of 8.67 person-hours remain pending. [Runtime results](PHASE_1_2_RESULTS.md). | Pending approved baseline and attended effort |
+| 2026-11-28 | C | Phase 1.3 common build, secured pairing, browser comparison and reporting | Unknown · student input pending | Locked install about 4 min, bundle generation 13.245 s, selected runner 40.175 s | Automatic elapsed times only. The proposed 9.50 person-hours remain unchanged. [Results](PHASE_1_3_RESULTS.md). | Pending approved baseline and attended effort |
+
+The PR #15 runner wall times were 34.262 s and 32.337 s. The PR #16 runner wall time was 35.256 s. These are automatic elapsed times. C’s actual attended person-hours remain unreported. [Execution results](PHASE_1_3_RESULTS.md#final-integration-and-reruns).
+
+PR #16 reported 33.712 s within the runner. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression).
+
+### Weekly progress update for the 28 November checkpoint
+
+| Planned | Actual and variance | Control action and owner |
+| --- | --- | --- |
+| Verify common setup, locked tools and secured H2/proxy | Common setup, seed, role checks and W1/W2 passed. Historical readiness comparison retained. | C preserves revision and runtime fingerprints and confirms clean-seed setup on later runs. |
+| Execute integrated teammate workflows | 13 listed, 12 selected, 10 ordinary passes, one unexpected failure, one serial skip. One expected-defect case excluded. | A reviews UC-2 E1 readiness and exception flow coverage. B to supply versioned traceability and retry rationale. |
+| Establish the rolling report and capture policy | Phase 1 reports and four original figures finalized. Student confirmed Phase 1.3 review and capture. Final layout review is pending. | C records personal checks and actual effort before submission and maintains private evidence. |
+
+GQM defect density, requirements coverage and reopen rate remain unmeasured for this reporting period. The defect/LOC baseline, approved requirements mapping and complete triage event history needed for the denominators are pending. The 12-case selection is an execution count.
 
 Aggregate these rows weekly and compare approved estimates with actual effort at completion. [Weekly template](../test-management/WEEKLY_PROGRESS_TEMPLATE.md) · [Manual action MA-08](MANUAL_ACTIONS.md).
+
+Hamza supplied the manual-versus-AI-assisted comparison. PERT = (10 + 4 × 15 + 24) / 6 = 15.6667 person-hours, approximately 15.7. The reported 5.0 h is his own actual effort. The date and timing of estimate preparation were unspecified.

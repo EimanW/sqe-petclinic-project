@@ -1,5 +1,7 @@
 # Member C decision register
 
+On 28 November 2026, Phase 1.3 final review retained both the recovery stash and the initial failed execution originals. A separately verified runtime-evidence backup precedes the independent reruns. The same pinned Node 24 environment, security, timeouts and suite configuration apply to each run. A fresh JVM separates the runs. EC3 continues to drive HOLD. [Verification and scope](PHASE_1_3_RESULTS.md#final-integration-and-reruns).
+
 Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project boundary or an assignment requirement. Technical choices awaiting evidence or agreement are `PROPOSED` or `BLOCKED`. When a decision is replaced, mark it `SUPERSEDED` and link the replacement. Dates below reflect entry creation.
 
 ## D-01 — Reuse the team REST repository
@@ -30,6 +32,7 @@ Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project
 - **Selected option and rationale.** Keep this immutable checkout for the next separately authorized compatibility checks. The source review identifies payload, authentication and CORS questions.
 - **Evidence.** [Candidate, build and limitations](ENVIRONMENT.md#angular-acquisition-and-compatibility).
 - **Responsibility and approval.** C with A. Team adoption remains pending secured runtime evidence and team agreement.
+- **Phase 1.3.** Adopt `9b5c39c` as the common exact environment after locked install, build, proxy and normal workflow verification. Preserve `f497b8f` as the historical control in a separate sibling. The runner failure remains open. [Comparison](PHASE_1_3_RESULTS.md#secured-runtime-and-readiness).
 - **Reconsideration trigger.** Reopen on lock, licence, payload or secured browser incompatibility.
 
 ## D-04 — Select Node and npm from the pinned inputs
@@ -40,6 +43,7 @@ Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project
 - **Selected option and rationale.** Node 24.22.3 and bundled npm 11.19.1 from the official x64 ZIP satisfy the pinned engines and completed the locked install and build. Activation uses a session-local PATH and the portable runtime lives outside the team worktree.
 - **Evidence.** [Pinned toolchain and build](ENVIRONMENT.md#phase-11-pinned-checkout).
 - **Responsibility and approval.** C verified the portable pairing under the student's Phase 1.1 authorization. System-level changes require separate approval.
+- **Phase 1.3.** Keep Node 24.22.3/npm 11.19.1 after checking the new lock. Official Node 26.13.1/npm 11.20.0 ran and was incompatible with the root `24.x` constraint. [Toolchain evidence](PHASE_1_3_RESULTS.md#frontend-and-toolchain).
 - **Reconsideration trigger.** Revisit after an engine mismatch or changed frontend pin.
 
 ## D-05 — Keep security enabled for assessed workflows
@@ -84,8 +88,8 @@ Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project
 **2026-11-28 · PROPOSED**
 
 - Reviewed master already provides `e2e/` with locked runner, Chromium config and teammate specs.
-- Use that package as the provisional shared entry point. C coordinates confirmation of maintainers, contribution conventions and separate role/fixture behavior with A and B.
-- A and B must confirm the assessed use-case split and review how the spec merged on hosted master through PR #12 fits the pinned environment. [Phase 1.3](IMPLEMENTATION_PLAN.md#13--adopt-the-shared-browser-framework).
+- A and B confirmed `e2e/` as the shared entry point. C used the same lock, config, Chromium and teammate source. Use fresh H2 seeds and scoped role credentials.
+- A owns UC-1/UC-2, B owns UC-3/UC-4 and C owns UC-5/UC-6. Phase 1.3 recorded both normal workflows and the actual suite navigation failure. [Phase 1.3](IMPLEMENTATION_PLAN.md#13--adopt-the-shared-browser-framework).
 - **Reconsideration trigger.** Revisit if a canonical suite or different CI entry point is discovered.
 
 ## D-10 — Isolate the recovery test
@@ -163,7 +167,11 @@ Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project
 **2026-11-28 · BLOCKED**
 
 - **Context and alternatives.** Four business rules and at least eight requirements must support six use cases. Use source-grounded rules with justified assumptions where needed. Evaluate different eligible transitions and compound decisions.
-- **Selected option and rationale.** Pending association and duplicate semantics, state-transition and MCC eligibility, and a two-case split per member. Locks dependent flow oracles. Environment setup can proceed once separately authorized.
+- **Selected option and rationale.** The two-case split is confirmed. Meet the assignment no-duplicate oracle while documenting the reported repeated-POST behavior. Reconcile A/B rule IDs and approve association and state-transition semantics before dependent flow approval. [Team inputs](PHASE_1_3_RESULTS.md#team-test-basis).
 - **Evidence.** [Phase 2](IMPLEMENTATION_PLAN.md#phase-2--use-cases-and-coordination).
 - **Responsibility and approval.** A/B/C. instructor confirms disputed eligibility if needed.
 - **Reconsideration trigger.** Close once the versioned test basis and split are agreed.
+
+The PR #16 regression and the final closeout preserved both recovery stashes, earlier backups and the separately scoped PR #16 evidence. The selected regression remains distinct from Member A’s expected failure. The canonical EC3 HOLD decision and assessed use-case boundaries remain in force. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression).
+
+The student supplied Hamza’s final Word report and completion note. GitHub confirmed [PR #17](https://github.com/EimanW/sqe-petclinic-project/pull/17) merged into `master` at `0adb83254f73649d5359216683ef5ab38e4531e8`, with successful quality-gate and SonarCloud checks. The feature branch does not yet include the merge. Phase 2 will reconcile the actual Area 2 sources and RTM. The checkpoint retains Member A’s canonical risks and exit criteria. Member B’s FR/BR, use cases, RTM and RCA are the inputs to Phase 2 source reconciliation.
