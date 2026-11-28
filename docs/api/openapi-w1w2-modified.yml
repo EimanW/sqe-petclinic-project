@@ -1,0 +1,585 @@
+openapi: 3.0.1
+info:
+  title: PetClinic W1 and W2
+  version: 1.0.0
+servers:
+- url: http://localhost:9966/petclinic/api
+security:
+- basicAuth: []
+paths:
+  /owners/{ownerId}:
+    get:
+      tags:
+      - owners
+      operationId: getOwner
+      summary: Get a pet owner by ID
+      description: Returns the pet owner or a 404 error.
+      parameters:
+      - name: ownerId
+        in: path
+        description: The ID of the pet owner.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      responses:
+        '200':
+          description: Owner details found and returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Owner'
+        '400':
+          description: Bad request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Owner not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owner administration role required.
+  /owners/{ownerId}/pets:
+    post:
+      tags:
+      - owners
+      operationId: addPetToOwner
+      summary: Adds a pet to an owner
+      description: Records the details of a new pet.
+      parameters:
+      - name: ownerId
+        in: path
+        description: The ID of the pet owner.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      requestBody:
+        description: The details of the new pet.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetFields'
+        required: true
+      responses:
+        '201':
+          description: The pet was successfully added.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri-reference
+        '400':
+          description: Bad request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Pet or Owner not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owner administration role required.
+  /owners/{ownerId}/pets/{petId}:
+    get:
+      tags:
+      - owners
+      operationId: getOwnersPet
+      summary: Get a pet by ID
+      description: Returns the pet or a 404 error.
+      parameters:
+      - name: ownerId
+        in: path
+        description: The ID of the pet owner.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      - name: petId
+        in: path
+        description: The ID of the pet.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      responses:
+        '200':
+          description: Pet details found and returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+        '400':
+          description: Bad request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Owner or pet not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owner administration role required.
+    put:
+      tags:
+      - owners
+      operationId: updateOwnersPet
+      summary: Update a pet's details
+      description: Updates the pet record with the specified details.
+      parameters:
+      - name: ownerId
+        in: path
+        description: The ID of the pet owner.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      - name: petId
+        in: path
+        description: The ID of the pet.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      requestBody:
+        description: The pet details to use for the update.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PetFields'
+        required: true
+      responses:
+        '204':
+          description: Update successful.
+        '400':
+          description: Bad request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Pet not found for this owner.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owner administration role required.
+  /owners/{ownerId}/pets/{petId}/visits:
+    post:
+      tags:
+      - owners
+      operationId: addVisitToOwner
+      summary: Adds a vet visit
+      description: Records the details of a new vet visit.
+      parameters:
+      - name: ownerId
+        in: path
+        description: The ID of the pet owner.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      - name: petId
+        in: path
+        description: The ID of the pet.
+        required: true
+        schema:
+          type: integer
+          format: int32
+          minimum: 0
+          example: 1
+      requestBody:
+        description: The details of the new vet visit.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VisitFields'
+        required: true
+      responses:
+        '201':
+          description: The vet visit was successfully added.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visit'
+          headers:
+            Location:
+              schema:
+                type: string
+                format: uri-reference
+        '400':
+          description: Bad request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '404':
+          description: Pet not found for this owner.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '500':
+          description: Server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetail'
+        '401':
+          description: Authentication required.
+        '403':
+          description: Owner administration role required.
+components:
+  schemas:
+    ProblemDetail:
+      title: Problem Detail
+      description: The schema for all error responses.
+      type: object
+      properties:
+        type:
+          title: Type
+          description: Full URL that originated the error response.
+          type: string
+          format: uri
+          example: http://localhost:9966/petclinic/api/owner
+          readOnly: true
+        title:
+          title: Title
+          description: The short error title.
+          type: string
+          example: NoResourceFoundException
+          readOnly: true
+        status:
+          title: Status
+          description: HTTP status code
+          type: integer
+          format: int32
+          minimum: 400
+          maximum: 600
+          exclusiveMaximum: true
+          example: 500
+          readOnly: true
+        detail:
+          title: Detail
+          description: The long error message.
+          type: string
+          example: No static resource api/owner.
+          readOnly: true
+        timestamp:
+          title: Timestamp
+          description: The time the error occurred.
+          type: string
+          format: date-time
+          example: '2024-11-23T13:59:21.3820407Z'
+          readOnly: true
+        schemaValidationErrors:
+          title: Schema validation errors
+          description: Validation errors against the OpenAPI schema.
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationMessage'
+      required:
+      - type
+      - title
+      - status
+      - detail
+      - timestamp
+      - schemaValidationErrors
+    ValidationMessage:
+      title: Validation message
+      description: Messages describing a validation error.
+      type: object
+      properties:
+        message:
+          title: Message
+          description: The validation message.
+          type: string
+          example: '[Path ''/lastName''] Instance type (null) does not match any allowed
+            primitive type (allowed: [''string''])'
+          readOnly: true
+      required:
+      - message
+      additionalProperties: true
+    Visit:
+      title: Visit
+      description: A booking for a vet visit.
+      allOf:
+      - $ref: '#/components/schemas/VisitFields'
+      - type: object
+        properties:
+          id:
+            title: ID
+            description: The ID of the visit.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+            readOnly: true
+          petId:
+            title: Pet ID
+            description: The ID of the pet.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+        required:
+        - id
+        - petId
+    VisitFields:
+      title: Visit fields
+      description: Editable fields of a vet visit.
+      type: object
+      properties:
+        date:
+          title: Date
+          description: The date of the visit.
+          type: string
+          format: date
+          example: '2013-01-01'
+        description:
+          title: Description
+          description: The description for the visit.
+          type: string
+          minLength: 1
+          maxLength: 100
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: rabies shot
+      required:
+      - date
+      - description
+    PetFields:
+      title: Pet fields
+      description: Editable fields of a pet.
+      type: object
+      properties:
+        name:
+          title: Name
+          description: The name of the pet.
+          type: string
+          minLength: 1
+          maxLength: 20
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: Leo
+        birthDate:
+          title: Birth date
+          description: The date of birth of the pet.
+          type: string
+          format: date
+          example: '2010-09-07'
+          x-field-extra-annotation: '@org.springframework.samples.petclinic.rest.validation.PetAgeValidation'
+          x-min-relative-years: -50
+          x-max-relative-days: 0
+        type:
+          $ref: '#/components/schemas/PetType'
+      required:
+      - name
+      - birthDate
+      - type
+    PetType:
+      title: Pet type
+      description: A pet type.
+      allOf:
+      - $ref: '#/components/schemas/PetTypeFields'
+      - type: object
+        properties:
+          id:
+            title: ID
+            description: The ID of the pet type.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+        required:
+        - id
+    PetTypeFields:
+      title: PetType fields
+      description: Editable fields of a pet type.
+      type: object
+      properties:
+        name:
+          title: Name
+          description: The name of the pet type.
+          type: string
+          maxLength: 80
+          minLength: 1
+          pattern: ^[\p{L}][\p{L}\s\-']{0,79}$
+          example: cat
+      required:
+      - name
+    Pet:
+      title: Pet
+      description: A pet.
+      allOf:
+      - $ref: '#/components/schemas/PetFields'
+      - type: object
+        properties:
+          id:
+            title: ID
+            description: The ID of the pet.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+            readOnly: true
+          ownerId:
+            title: Owner ID
+            description: The ID of the pet's owner.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+            readOnly: true
+          visits:
+            title: Visits
+            description: Vet visit bookings for this pet.
+            type: array
+            items:
+              $ref: '#/components/schemas/Visit'
+            readOnly: true
+        required:
+        - id
+        - type
+        - visits
+    Owner:
+      title: Owner
+      description: A pet owner.
+      allOf:
+      - $ref: '#/components/schemas/OwnerFields'
+      - type: object
+        properties:
+          id:
+            title: ID
+            description: The ID of the pet owner.
+            type: integer
+            format: int32
+            minimum: 0
+            example: 1
+            readOnly: true
+          pets:
+            title: Pets
+            description: The pets owned by this individual including any booked vet
+              visits.
+            type: array
+            items:
+              $ref: '#/components/schemas/Pet'
+            readOnly: true
+        required:
+        - pets
+    OwnerFields:
+      title: Owner fields
+      description: Editable fields of a pet owner.
+      type: object
+      properties:
+        firstName:
+          title: First name
+          description: The first name of the pet owner.
+          type: string
+          minLength: 1
+          maxLength: 30
+          pattern: ^[\p{L}]+([ '-][\p{L}]+){0,2}$
+          example: George
+        lastName:
+          title: Last name
+          description: The last name of the pet owner.
+          type: string
+          minLength: 1
+          maxLength: 30
+          pattern: ^[\p{L}]+([ '-][\p{L}]+){0,2}\.?$
+          example: Franklin
+        address:
+          title: Address
+          description: The postal address of the pet owner.
+          type: string
+          minLength: 1
+          maxLength: 255
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: 110 W. Liberty St.
+        city:
+          title: City
+          description: The city of the pet owner.
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: '[\s\S]*\S[\s\S]*'
+          example: Madison
+        telephone:
+          title: Telephone number
+          description: The telephone number of the pet owner. For simplicity, this
+            demo application accepts exactly 10 digits, without separators or an international
+            prefix.
+          type: string
+          minLength: 10
+          maxLength: 10
+          pattern: ^[0-9]{10}$
+          example: '6085551023'
+      required:
+      - firstName
+      - lastName
+      - address
+      - city
+      - telephone
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic

@@ -1,0 +1,486 @@
+{
+  "as_of": "2026-11-28",
+  "pet": {
+    "name": "SQE fixture",
+    "birthDate": "2026-11-28",
+    "type": {
+      "id": 1,
+      "name": "cat"
+    }
+  },
+  "visit": {
+    "date": "2026-11-28",
+    "description": "SQE checkup"
+  },
+  "cases": [
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-0",
+      "value": "",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-1",
+      "value": "x",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-2",
+      "value": "xx",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-29",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-30",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "length-31",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "blank",
+      "value": " ",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "representative",
+      "value": "Checkup",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-0",
+      "value": "",
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-1",
+      "value": "x",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-2",
+      "value": "xx",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-254",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-255",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "length-256",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "blank",
+      "value": " ",
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "representative",
+      "value": "Checkup",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "1976-11-27",
+      "value": "1976-11-27",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "1976-11-28",
+      "value": "1976-11-28",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "1976-11-29",
+      "value": "1976-11-29",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "2026-11-27",
+      "value": "2026-11-27",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "2026-11-28",
+      "value": "2026-11-28",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "2026-11-29",
+      "value": "2026-11-29",
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "2026-11-27",
+      "value": "2026-11-27",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "2026-11-28",
+      "value": "2026-11-28",
+      "valid": true
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "2026-11-29",
+      "value": "2026-11-29",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "invalid-format",
+      "value": "invalid-date",
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "invalid-format",
+      "value": "invalid-date",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "existing",
+      "value": 1,
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "another-existing",
+      "value": 2,
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "missing-record",
+      "value": 99999,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "at-min",
+      "value": 0,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "below-min",
+      "value": -1,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "null-id",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-0",
+      "value": "",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-1",
+      "value": "a",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-2",
+      "value": "aa",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-79",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-80",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": true
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "length-81",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.id",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type.name",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "name",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "birthDate",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "pet",
+      "field": "type",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "date",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "null",
+      "value": null,
+      "valid": false
+    },
+    {
+      "operation": "visit",
+      "field": "description",
+      "label": "omitted",
+      "value": null,
+      "valid": false
+    }
+  ],
+  "paths": [
+    {
+      "path": "/owners/{ownerId}",
+      "method": "get",
+      "field": "ownerId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets",
+      "method": "post",
+      "field": "ownerId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}",
+      "method": "get",
+      "field": "ownerId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}",
+      "method": "get",
+      "field": "petId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}",
+      "method": "put",
+      "field": "ownerId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}",
+      "method": "put",
+      "field": "petId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}/visits",
+      "method": "post",
+      "field": "ownerId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    },
+    {
+      "path": "/owners/{ownerId}/pets/{petId}/visits",
+      "method": "post",
+      "field": "petId",
+      "values": [
+        -1,
+        0,
+        1,
+        99999,
+        "abc"
+      ]
+    }
+  ]
+}
