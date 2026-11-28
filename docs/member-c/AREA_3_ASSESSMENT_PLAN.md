@@ -1,6 +1,6 @@
 # Area 3 assessment and implementation plan
 
-Design only. Requirement IDs refer to the [assignment checklist](REQUIREMENTS_CHECKLIST.md). FR and BR IDs refer to [canonical requirements](../test-management/functional_requirements.md). E-IDs refer to the [evidence register](EVIDENCE_REGISTER.md). Risk scores and release targets remain in Member A's Appendix B and the [shared test plan](../test-management/TEST_PLAN.md#canonical-exit-criteria). Assessments use the secured local copy and synthetic records.
+Phases 3 and 4 assessments are recorded in the [browser results](PHASE_3_RESULTS.md) and [usability results](PHASE_4_RESULTS.md). This plan retains the approved design for reproducibility and future phases. Requirement IDs refer to the [assignment checklist](REQUIREMENTS_CHECKLIST.md). FR and BR IDs refer to [canonical requirements](../test-management/functional_requirements.md). E-IDs refer to the [evidence register](EVIDENCE_REGISTER.md). Risk scores and release targets remain in Member A's Appendix B and the [shared test plan](../test-management/TEST_PLAN.md#canonical-exit-criteria). Assessments use the secured local copy and synthetic records.
 
 ## Phase 3 browser implementation
 

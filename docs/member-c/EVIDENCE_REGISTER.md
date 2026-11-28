@@ -47,9 +47,9 @@ E-UC-02 records the completed design review. The remaining rows track evidence o
 | ID | Checkpoint | Requirements and cases | Expected artifact and generating command/method | Conditions or limitations | Owner |
 | --- | --- | --- | --- | --- | --- |
 | E-UC-02 | 2 | S04, S05, S07, C01, M05 · six use case designs | [A/B inventory](PHASE_2_TEST_BASIS.md), [ten C flows](UC5_UC6_SPECIFICATIONS.md) and [planned RTM links](../test-management/traceability_matrix.md) passed consolidated independent review and received student confirmation. | Team-wide browser compliance and execution remain pending. Execution is E-UC-03/04. | A/B/C |
-| E-UC-03 | 3 | S03, C02 · ten specified UC-5/UC-6 flows | Member C Playwright report, results, persisted readbacks and W1→W2 ID chain. Run targeted Chromium flows. | Execution pending. Independent readbacks for success and rejection, with actual failures retained. | C |
-| E-UC-04 | 3/9 | S09, M05, C02 · team flow inventory reconciled | Team report and execution manifest for at least 30 distinct flows. Use the agreed Playwright entry point. | Team results and browser-compliance checks remain pending. | A/B/C |
-| E-USAB-01 | 4 | C03, C04 · task flow IDs pending | Two task scripts and Playwright report covering confirmations, correction feedback and keyboard focus/submission. | One task per workflow. Shared cases count once at browser level. | C |
+| E-UC-03 | 3 | S03, C02 · ten UC-5/UC-6 flows | [Phase 3 results](PHASE_3_RESULTS.md) and original HTML/JSON, traces, snapshots and no-write attachments. | VERIFIED for all ten C cases. Earlier failures preserved. | C |
+| E-UC-04 | 3/9 | S09, M05, C02 · team flow inventory | [Phase 3 discovery](PHASE_3_RESULTS.md), [A/B source and results](PHASE_2_TEST_BASIS.md) and [canonical RTM](../test-management/traceability_matrix.md). | Partial. 32 executable use-case flows and one smoke. Team compliance and final execution manifest remain open. | A/B/C |
+| E-USAB-01 | 4 | C03, C04 · USAB-W1 and USAB-W2 | [Phase 4 results](PHASE_4_RESULTS.md) and original report, traces and focus/state attachments. | VERIFIED for automated usability. Student manual captures and review pending. | C |
 | E-A11Y-01 | 5 | C05 · six use cases mapped to [key screens](AREA_3_ASSESSMENT_PLAN.md#phase-5-accessibility) | Mapping, raw Lighthouse reports for three categories and full axe-core results. Verify each target within both runs. | Future execution needs authenticated routes, screen, browser, viewport and data. | C |
 | E-A11Y-02 | 5 | C05, F02 · mapped screens pending | Deduplicated finding register based on the original reports. | Record rule, element, severity, user impact, root cause, risk and fix. | C with B |
 | E-A11Y-03 | 5 | C06 · improvement case pending | Approved fix and both tools' original before/after reports with comparison. Rerun the selected screen. | Same relevant state, tool and browser configuration. Track any necessary variation. | C with A for shared changes |
@@ -87,3 +87,21 @@ The four original PNGs decoded successfully and were backed up with matching has
 Verified the Phase 1 report SHA-256 `7cc172b9efb1910495d33a61524b701d2b0088dc5f028c584c6c9c69fa7eebdf` and stored the identical backup at `D:\SQE-Project\Private-Evidence-Backup\phase-2-20261129\phase-1-original.docx`. Backups and manifests remain available for 60 + 147 + 190 + 100 = 497 historically verified files. The four student-captured PNG originals and both recovery stashes are preserved. [Cumulative Word validation](SCREENSHOT_REGISTER.md). E-UC-03/04 and later assessed tool outputs remain pending.
 
 The completed Phase 2 review adds design and approval provenance to E-UC-02. The exact approval and reviewed Word file are privately backed up under `D:\SQE-Project\Private-Evidence-Backup\phase-2-20261129`. The report received a subsequent status-only edit and layout and media verification. It supplies no new runtime evidence. [Figure register](SCREENSHOT_REGISTER.md#phase-2-cumulative-word-verification) · [AI-use record](AI_USE_RECORD.md#phase-1-publication-and-phase-2-design-review).
+
+## Phase 3 and Phase 4 private preservation
+
+Private originals are in `target/member-c-phase34-20261129-033131-148/`. Verified copies are in `D:\SQE-Project\Private-Evidence-Backup\phase34-20261129-033131-148\`. Each scope has a `sha256-manifest.json` with relative path, byte count and SHA-256.
+
+| Scope | Files verified | Manifest SHA-256 |
+| --- | ---: | --- |
+| Entry correction, exact prompt and Phase 2 Word | 10 | `a7d62d5520cac32ece0041b493f1d287c29df4894e8d798414cd576244f4dae1` |
+| Phase 3 initial and failed measured runs | 103 | `052e1a1331e6583bbe5c25a2e6825617e880664da64d230477c984364b8e1753` |
+| Phase 3 final run | 90 | `62c46b2622d67c3efd575772dd7d726f03b0ae8fe1b2ba04aecf41eafa0f1bed` |
+| Phase 4 preflight and measured run | 42 | `e5d4f137ed0b316f993560789bf8b28246dd12c3c3da3cebedb2a3b7f5f5ab80` |
+| Runtime startup and shutdown logs | 13 | `4bb9807ff7deea19342812771c68d6ce4904a481cbf188f93d41ffa304c03bfc` |
+
+All four historical evidence scopes, totaling 497 files, were hash-verified again. The original HTML/JSON, network traces, videos and attachments stay private. The two versioned result summaries provide reviewable outcomes without credentials. [Journal](PHASE_3_4_EXECUTION_JOURNAL.md) · [Deferred figures](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-deferred-figures).
+
+### Consolidated review preservation
+
+The student reported a passing independent review of the final twelve traces, execution archives, source and reports. The original private counts and manifests were retained. The exact approval and its independently reviewed Word source are copied to the private `closeout` subdirectory. The final report has a separate Codex status-text and layout verification record. [Review provenance](AI_USE_RECORD.md#consolidated-independent-review-and-personal-confirmation) · [Word versions](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-review-closeout).

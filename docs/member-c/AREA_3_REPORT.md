@@ -2,9 +2,9 @@
 
 **Muhammad Huzaima Malik · 24I-3014 · BSE-5A**
 
-SE3002 · Member C · Phase 2 specification review · 29 November 2026
+SE3002 · Member C · Phase 3 and Phase 4 results · 29 November 2026
 
-The secured Spring PetClinic REST and common Angular pairing supports Add Pet and Book Visit. After PR #15, two fresh-seed runs passed their 12 selected cases. PR #16 added browser-visible vet rejection checks and the final independent selection passed 12 cases in 33.712 s. Phase 1 is published. Phase 2 integrated PR #17 and specified ten Member C browser flows. Release remains **HOLD** under EC3. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression).
+The secured Spring PetClinic REST and common Angular pairing supports Add Pet and Book Visit. After PR #15, two fresh-seed runs passed their 12 selected cases. PR #16 added browser-visible vet rejection checks and the final independent selection passed 12 cases in 33.712 s. Phases 1 and 2 are published. Phase 2 integrated PR #17 and specified ten Member C browser flows. Phase 3 passed all ten flows, and Phase 4 passed both usability tasks. Release remains **HOLD** under EC3. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression) · [Phase 3](PHASE_3_RESULTS.md) · [Phase 4](PHASE_4_RESULTS.md).
 
 ## 1 System and scope
 
@@ -33,7 +33,7 @@ Figures A3-F01 to A3-F03 were captured during a separate student-operated manual
 
 ## 3 Use cases and Playwright automation
 
-UC-5 verifies Owner lookup before Add Pet and UC-6 verifies the selected Pet and prior history before booking. Each has five planned Chromium flows with visible assertions and independent readback. A/B cover Pet creation and editing and Visit booking and management. Appendix A summarizes the distinct C coverage and state checks.
+UC-5 verifies Owner lookup before Add Pet and UC-6 verifies the selected Pet and prior history before booking. Each has five implemented and executed Chromium flows with visible assertions and independent readback. A/B cover Pet creation and editing and Visit booking and management. Appendix A summarizes the distinct C coverage and state checks.
 The Phase 1.2 Member C probe saved Pet 15 and Visit 5 with HTTP 201 and verified the associations independently. Owner detail remained stale, so the probe verified the Pet on Owner Search and used the verified Pet's Visit form and its Previous Visits table. The historical teammate suite ended with 1 ordinary pass, 1 unexpected failure and 3 serial skips in 9.012 s (exit 1). Its Add Pet assertion saw a blank Owner after GET 200. [Phase 1.2 results](PHASE_1_2_RESULTS.md).
 
 In Phase 1.3 the read-only probe found George Franklin on Owner detail and in Add Pet before input. The same probe against the historical frontend left both fields blank after GET 200 and five-second waits. Both runs used fresh H2 seeds and the same backend revision, Node and Chromium. The normal workflow probe saved Pet 17 and Visit 8 through the visible forms. Both writes returned 201, direct GETs matched the saved fields, IDs and associations, and Owner detail displayed both records. [Readiness and readbacks](PHASE_1_3_RESULTS.md#secured-runtime-and-readiness).
@@ -65,9 +65,21 @@ The student captured A3-F04 on 29 November from the existing 28 November automat
 
 **Figure A3-F04.** Chromium execution results for the 12 selected cases following PR #16 integration.
 
+### Phase 3 Browser Results
+
+All ten Member C flows passed in 46.481 s (exit 0), with no skips or exclusions in the scoped selection. The Owner flows covered exact selection, filter clearing, no-match feedback, stale bookmark recovery and Add Pet readiness. The Visit flows verified the actual W1 Pet, same-name disambiguation, draft abandonment, stale Pet feedback and required-date validation. Direct Owner and scoped Pet reads confirmed association and unchanged state during all assessed read and draft actions. The earlier 6-pass, 4-fail run is retained. The four failures shared a test locator that could not match a visible history row. Correcting the locator preserved the date, description and independent readback assertions. [Phase 3 results](PHASE_3_RESULTS.md).
+
+**Figure A3-F05.** Chromium results for the ten UC-5 and UC-6 cases in the final Phase 3 selection. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
 ## 4 Automated usability testing
 
-Phase 4 plans one automated task per workflow. W1 corrects a rejected birth date and displays the new Pet. W2 verifies keyboard navigation and submission and displays the new Visit in the correct Pet's history. Assessed results are pending. [Assessment plan](AREA_3_ASSESSMENT_PLAN.md).
+Both automated tasks passed in 11.546 s (exit 0). W1 showed **Birth date cannot be in the future** when the user entered 30 November 2026. Save Pet stayed disabled after Enter, no write was issued and the Owner/Pet snapshot matched. Correcting to 30 October cleared the message. Save Pet returned 201 and Owner Information displayed Pet 20 under George Franklin. The independent direct Owner and scoped Pet records agreed.
+
+W2 began on the verified Pet 21 with empty history. Tab moved focus from Specialties to Date, Open calendar, Description, Back and Add Visit. Keyboard input supplied the date and description, and Enter returned 201. The proper Pet card displayed Visit 10, dated 29 November 2026. Direct reads confirmed the same Visit, Pet and Owner. Both scoped tasks met their acceptance criteria. Team browser limitations and EC3 HOLD remain. [Phase 4 results](PHASE_4_RESULTS.md).
+
+**Figure A3-F06.** Add Pet displays corrective feedback for a future birth date and keeps Save Pet disabled. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F07.** Owner Information shows the Visit booked by keyboard in the intended Pet card. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
 
 ## 5 Accessibility assessment and improvement
 
@@ -99,15 +111,15 @@ Windows x64, PowerShell 5.1, Git for Windows 2.51.2, Microsoft OpenJDK 21.0.12.1
 
 ## 11 AI use record
 
-OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review. [AI-use record](AI_USE_RECORD.md).
+OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review and published Phase 2. Codex implemented and exercised the Phase 3 and Phase 4 scripts and updated the records. ChatGPT's independent review of the supplied artifacts passed. The student confirmed personal review. Three figures await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
 
 ## Appendix A Member C use case specifications
 
-UC-5 **Find and verify the Owner and Pet for Add Pet** uses Owners and Owner Information. An Owner administrator identifies the intended household before creating a Pet. UC-6 **Verify the correct Pet and its history before booking** uses New Visit in W2. The same role checks Pet identity and history before a booking can be committed. Each assessed flow is planned in the canonical browser package. [Full specifications](UC5_UC6_SPECIFICATIONS.md).
+UC-5 **Find and verify the Owner and Pet for Add Pet** uses Owners and Owner Information. An Owner administrator identifies the intended household before creating a Pet. UC-6 **Verify the correct Pet and its history before booking** uses New Visit in W2. The same role checks Pet identity and history before a booking can be committed. All ten assessed flows ran in the canonical browser package. [Full specifications](UC5_UC6_SPECIFICATIONS.md).
 
 | Flow | Visible browser outcome | Independent postcondition |
 | --- | --- | --- |
-| UC-5 main | Franklin prefix returns George and Owner details show Leo. | Owner and scoped Pet IDs and fields agree. |
+| UC-5 main | Franklin prefix returns George, Owner details show Leo, and the Add Pet Owner field shows George in read-only mode. | Owner and scoped Pet IDs and fields agree. |
 | UC-5 A1 | Select Harold from two Davis results. Iggy is in Harold's details. | Distinct Owner and Pet associations are unchanged. |
 | UC-5 A2 | Clear the filter, restore the list, verify Jean's two Pets. | Full Owner ID set and Jean's scoped Pet records agree. |
 | UC-5 E1 | An unmatched prefix shows no matches and removes the prior list. | Direct search stays 404 and the original Owner and Pet are unchanged. |
@@ -118,7 +130,7 @@ UC-5 **Find and verify the Owner and Pet for Add Pet** uses Owners and Owner Inf
 | UC-6 E1 | A stale Pet link shows 404 feedback with no Pet details or history. | Missing Pet stays absent and the control Pet history is unchanged. |
 | UC-6 E2 | Clearing Date shows specific feedback and disables Add Visit. | Original Visit persists and the draft is absent. |
 
-UC-5 applies FR-1/4 and BR-2 (P5/P6). UC-6 applies FR-1/2/4/6/7/8 and BR-2/3 (P5/P6/P7). Case-level Phase 3 evidence is E-UC-03/04. Phase 2 has zero executions. [Assessment and runner design](AREA_3_ASSESSMENT_PLAN.md).
+UC-5 applies FR-1/4 and BR-2 (P5/P6). UC-6 applies FR-1/2/4/6/7/8 and BR-2/3 (P5/P6/P7). All ten cases passed their scoped Phase 3 oracles. E-UC-03 records the original C results and E-UC-04 records team discovery and remaining limitations. [Phase 3 results](PHASE_3_RESULTS.md).
 
 ## Appendix B Test management effort and progress
 
@@ -128,4 +140,4 @@ Member B reported 116 API passes, 3 skips and 7 expected failures with 93.33% AP
 
 ## Appendix C Interim test completion position
 
-Member A reports EC1 and EC2 met, EC3 unmet, EC4 met with deviation and EC5 met, with P1/P2 and P3/P4 linked to the release criteria. **HOLD** on EC3. Member C independently verified the local environment, normal W1/W2 and the selected PR #15 and PR #16 cases on fresh seeds. Remaining work includes complete team browser coverage, durable-storage interpretation, assessed usability/accessibility/security, performance and controlled recovery. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
+Member A reports EC1 and EC2 met, EC3 unmet, EC4 met with deviation and EC5 met, with P1/P2 and P3/P4 linked to the release criteria. **HOLD** on EC3. Member C independently verified the local environment, normal W1/W2, the selected PR #15 and PR #16 cases, and all Phase 3 and Phase 4 cases. Remaining work includes complete team browser coverage, durable-storage interpretation, accessibility, security, performance and controlled recovery. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
