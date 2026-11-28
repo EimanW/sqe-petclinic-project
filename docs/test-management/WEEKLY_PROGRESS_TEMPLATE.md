@@ -93,3 +93,16 @@ Cutoff 29 November 2026, Asia/Karachi. This checkpoint compares planned and actu
 | C Phase 2 effort | 5.33 h proposed PERT | Unknown | Student approval, actual and variance pending. |
 
 [Source and coverage inventory](../member-c/PHASE_2_TEST_BASIS.md) · [GQM](GQM_METRICS.md) · [Effort](../member-c/EFFORT_LOG.md) · [Handover](../member-c/HANDOVER.md).
+
+## Phase 3 and Phase 4 progress snapshot
+
+| Measure | Actual | Denominator or status |
+| --- | --- | --- |
+| C use-case execution and final intended flow oracles | 10 executed, 10 passed | 10 reviewed C flows. Earlier 6-pass, 4-fail run kept after a history-locator correction. |
+| Automated usability | 2 executed, 2 passed | 2 tasks. W1 correction and W2 keyboard focus and submission verified. |
+| Combined Chromium discovery | 35 | 32 executable use-case flows, one role smoke and two usability tasks. This is discovery. |
+| C executed FR and BR mappings | 7/10 FRs, 3/4 BRs | Includes both phases without double-counting shared IDs. Whole-team oracle coverage remains pending. |
+| Release | HOLD | EC3 remains unmet for #9/#10. Team UI evidence, completed CI integration and durability interpretation remain open. |
+| Effort and defect metrics | Pending inputs | Student attendance, production KLOC and issue-event history remain unconfirmed. |
+
+[Phase 3](../member-c/PHASE_3_RESULTS.md) · [Phase 4](../member-c/PHASE_4_RESULTS.md) · [RTM](traceability_matrix.md) · [GQM](GQM_METRICS.md).
