@@ -1,6 +1,6 @@
 # Member C browser use cases
 
-Phase 2 specification at backend `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8` and Angular `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe`. All ten flows are **planned and unexecuted**. E-UC-03 will hold Phase 3 browser results and independent state checks. These cases feed E-UC-04, the team execution manifest, in Phases 3 and 9. E-UC-02 holds the design and review. [Canonical requirements](../test-management/functional_requirements.md) · [Risk and release basis](../test-management/TEST_PLAN.md#canonical-exit-criteria) · [Team comparison](PHASE_2_TEST_BASIS.md) · [Runner and later assessments](AREA_3_ASSESSMENT_PLAN.md).
+Phase 2 specification at backend `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8` and Angular `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe`. Phase 3 implemented and independently evaluated these ten oracles on the published Phase 2 backend checkpoint. All ten passed in the final selection. E-UC-02 retains the design and review, E-UC-03 the scoped execution and E-UC-04 the team inventory with remaining compliance gaps. [Case results](PHASE_3_RESULTS.md) · [Canonical requirements](../test-management/functional_requirements.md) · [Risk and release basis](../test-management/TEST_PLAN.md#canonical-exit-criteria) · [Team comparison](PHASE_2_TEST_BASIS.md).
 
 ## UC-5 Find and verify the Owner and Pet for Add Pet
 
