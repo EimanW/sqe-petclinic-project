@@ -1,6 +1,6 @@
 # Weekly progress report template
 
-**Proposed · 2026-11-28.** Copy this template for each new reporting period, then replace pending fields with genuine observations. The initial reporting baseline below records the information available at checkpoint 0.3.
+**Phase 2 closeout revision · 2026-11-29.** Use this template for reporting periods. The initial snapshot records checkpoint 0.3, and the current snapshot records Phase 2. Team reporting dates remain pending.
 
 ## Reporting period and scope
 
@@ -33,7 +33,8 @@
 | --- | --- | --- | --- | --- |
 | Defect density | Pending | Pending | NOT MEASURED | |
 | Requirements mapped | Pending | Pending | NOT MEASURED | |
-| Requirements successfully executed | Pending | Pending | NOT MEASURED | |
+| Requirements with executed evidence | Pending | Pending | NOT MEASURED | |
+| Requirements whose intended oracle is met | Pending | Pending | NOT MEASURED | |
 | Defect reopen rate | Pending | Pending | NOT MEASURED | |
 
 | Area and comparable scope | Approved expected person-hours | Actual person-hours | Actual minus expected and explanation | Source |
@@ -68,3 +69,27 @@ Tests, coverage and triage evidence for C remain pending. The 72 source `@Test` 
 | 0.3 work awaits review and publication | Record dated review, separate commit/push approval and current hosted refs before publication. | C/student | Before 1.1 authorization |
 
 Next period's prospective plan is to close 0.3, obtain separate 1.1 authorization, then evaluate authorized Angular inputs and collect the owners' prospective estimates, scope decisions and evidence in parallel. Set date and effort targets when the team confirms the reporting period. [Manual actions](../member-c/MANUAL_ACTIONS.md) · [Implementation plan](../member-c/IMPLEMENTATION_PLAN.md).
+
+## Phase 2 progress snapshot
+
+Cutoff 29 November 2026, Asia/Karachi. This checkpoint compares planned and actual work. The team-wide weekly calendar is pending.
+
+| Planned | Actual and variance | Control action and owner |
+| --- | --- | --- |
+| Verify publication, preserve evidence and incorporate B | Phase 1 hosted and tracking tips matched. Exact PR #17 synchronization completed with clean entry and exit. | C preserves the five local synchronization commits and 13 published original contributions. |
+| Review A/B artifacts and reconcile shared basis | Ten FR/four BR, two teammate reports, 23 documented A/B flows plus role smoke, and two RTM formats reconciled. B's Word and integrated browser timings differ. | B identifies the authoritative 26.0/28.1 s artifact. A supplies E3 trace reachability if available. |
+| Prepare distinct C cases | Ten planned flows specify screen and independent-read oracles. Zero executed. | Consolidated review passed. C carries the selected-Owner Add Pet check into UC-5 main after separate Phase 3 authorization. |
+| Review gates and defects | A reports EC1/2/5 met, EC4 met with deviation, EC3 unmet. #8/#9/#10/#13 are open and #7 is closed in B's RCA. PR #17 checks green. | A/B retain release HOLD on #9/#10 and plan explicit all-level CI with C. |
+| Plan remaining assessments | Phase 3–8 screen, risk, evidence and operation mappings drafted. | C confirms registrations and storage guidance with student/instructor, then thresholds and capacity before Phases 7/8. |
+
+| Measure or effort | Numerator or estimate | Denominator or actual | Result and source |
+| --- | --- | --- | --- |
+| FR and BR implemented-case mappings | 10 FR and 4 BR IDs | 10 FR and 4 BR IDs | 100% mapped at at least one level per ID. Planned C mappings add no execution evidence. |
+| FR execution / intended oracle coverage | Pending reconciled original result sets | 10 canonical FR IDs per measure | Not measured at the whole-team baseline. |
+| C browser flow execution | 0 | 10 specified | 0% executed. B's 28/30 API pairs are separate. |
+| Defect density and reopen rate | Pending verified period/cohort | Pending production KLOC and closure history | Not measured. |
+| A area effort | 30.83 h retrospective PERT | Unknown | Variance pending. |
+| B area effort | 15.67 h manual PERT estimate, date unspecified | 5.0 h owner reported with AI assistance | Actual − manual estimate = −10.67 h, with different approaches disclosed. |
+| C Phase 2 effort | 5.33 h proposed PERT | Unknown | Student approval, actual and variance pending. |
+
+[Source and coverage inventory](../member-c/PHASE_2_TEST_BASIS.md) · [GQM](GQM_METRICS.md) · [Effort](../member-c/EFFORT_LOG.md) · [Handover](../member-c/HANDOVER.md).
