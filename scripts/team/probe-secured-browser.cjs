@@ -1,4 +1,4 @@
-// Phase 1.2 environment probe using the team lockfile. The assessed use cases have their own scope.
+// Environment probe using the team lockfile. The assessed use cases have their own scope.
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
 const { chromium, errors, request } = require('../../e2e/node_modules/playwright');
@@ -92,13 +92,48 @@ async function afterBrowserGet(page, path, action) {
   assert.equal(response.status(), 200, path);
 }
 
-async function becomesVisible(locator) {
+async function becomesVisible(locator, timeout = 1500) {
   try {
-    await locator.waitFor({ state: 'visible', timeout: 1500 });
+    await locator.waitFor({ state: 'visible', timeout });
     return true;
   } catch (error) {
     if (!(error instanceof errors.TimeoutError)) throw error;
     return false;
+  }
+}
+
+async function ownerReadiness(browser) {
+  const context = await browser.newContext({
+    baseURL: ui,
+    httpCredentials: { ...credentials('admin'), origin: ui },
+  });
+  const timeout = 5000;
+  const ownerName = 'George Franklin';
+  const ownerPath = `${api}/owners/1`;
+  try {
+    const page = await context.newPage();
+    await page.goto('/petclinic/owners');
+    await page.getByRole('button', { name: 'Find Owner' }).click();
+    await afterBrowserGet(page, ownerPath, () => page.getByRole('link', { name: ownerName, exact: true }).click());
+    const detail = page.locator('.ownerFullName');
+    const afterGet = (await detail.textContent()).trim();
+    const detailReady = await becomesVisible(detail.filter({ hasText: ownerName }), timeout);
+    record('owner detail readiness', { afterGet, visible: detailReady, timeout });
+
+    await afterBrowserGet(page, ownerPath, () => page.goto('/petclinic/owners/1/pets/add'));
+    const owner = page.getByLabel('Owner', { exact: true });
+    const initialValue = await owner.inputValue({ timeout });
+    let fieldReady = true;
+    try {
+      await page.waitForFunction((name) => document.querySelector('#owner_name')?.value === name, ownerName, { timeout });
+    } catch (error) {
+      if (!(error instanceof errors.TimeoutError)) throw error;
+      fieldReady = false;
+    }
+    record('add pet owner readiness', { initialValue, finalValue: await owner.inputValue(), ready: fieldReady, timeout });
+    assert.ok(detailReady && fieldReady, 'Owner detail or Add Pet owner field remained blank after the authenticated reads.');
+  } finally {
+    await context.close();
   }
 }
 
@@ -229,11 +264,12 @@ async function proxiedWorkflows(browser) {
 }
 
 async function main() {
-  assert.ok(['direct', 'proxy'].includes(mode), 'Supply direct or proxy.');
+  assert.ok(['direct', 'proxy', 'readiness'].includes(mode), 'Supply direct, proxy or readiness.');
   const browser = await chromium.launch({ timeout: 15000 });
   try {
     record('runtime', { mode, ui, backend, node: process.version, chromium: browser.version() });
     if (mode === 'direct') await directOrigin(browser);
+    else if (mode === 'readiness') await ownerReadiness(browser);
     else await proxiedWorkflows(browser);
   } finally {
     await browser.close();
