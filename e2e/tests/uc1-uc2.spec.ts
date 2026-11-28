@@ -1,4 +1,4 @@
-import { test, expect, Page, request } from '@playwright/test';
+import { test, expect, Page, Browser, request } from '@playwright/test';
 
 // Shared record: the pet created in UC-1 (W1) is the pet that gets visits in UC-2 (W2).
 const stamp = Date.now().toString().slice(-6);
@@ -68,6 +68,18 @@ async function fillVisit(page: Page, date: Date, desc: string) {
   if (desc) await page.locator('#description').fill(desc);
 }
 
+// Browser page logged in as VET_ADMIN (separate context so the admin login is not reused)
+async function vetPage(browser: Browser) {
+  const ctx = await browser.newContext({ baseURL: 'http://localhost:4200', httpCredentials: { username: 'vet', password: 'admin' } });
+  return { ctx, page: await ctx.newPage() };
+}
+// Browser-visible rejection: the page shows the error banner and does not leak the exception class
+async function expectVisibleRejection(page: Page) {
+  const alert = page.locator('.alert-danger');
+  await expect(alert).toBeVisible();
+  await expect(alert).not.toContainText('Exception');
+}
+
 test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
   test.use({ httpCredentials: { username: 'admin', password: 'admin' } });
 
@@ -131,8 +143,15 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
     expect(await petByName(name)).toBeUndefined();         // postcondition
   });
 
-  test('UC-1 E3: VET_ADMIN cannot add a pet (403, no leak, nothing stored)', async () => {
+  test('UC-1 E3: VET_ADMIN cannot add a pet (403, no leak, nothing stored)', async ({ browser }) => {
     const name = `PW-Vet-${stamp}`;
+    // browser: the vet opens the Add Pet screen and is shown a rejection, owner is not loaded
+    const { ctx, page } = await vetPage(browser);
+    await page.goto('/petclinic/owners/1/pets/add');
+    await expectVisibleRejection(page);
+    await expect(page.locator('#owner_name')).not.toHaveValue('George Franklin');
+    await ctx.close();
+    // API: a direct write is also rejected
     const vet = await api('vet');
     const res = await vet.post('/petclinic/api/owners/1/pets', {
       data: { name, birthDate: fmtIso(yearsAgo(1)), type: { id: 2, name: 'dog' } },
@@ -190,9 +209,17 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
     expect((await petByName(PET)).visits).toHaveLength(before);   // postcondition
   });
 
-  test('UC-2 E2: VET_ADMIN cannot book a visit (403, nothing stored)', async () => {
+  test('UC-2 E2: VET_ADMIN cannot book a visit (403, nothing stored)', async ({ browser }) => {
     const pet = await petByName(PET);
     const before = pet.visits.length;
+    // browser: the vet opens New Visit for the pet and is shown a rejection, pet is not loaded
+    const { ctx, page } = await vetPage(browser);
+    await page.goto(`/petclinic/pets/${pet.id}/visits/add`);
+    await expect(page.getByRole('heading', { name: 'New Visit' })).toBeVisible();
+    await expectVisibleRejection(page);
+    await expect(page.getByRole('cell', { name: PET })).toHaveCount(0);
+    await ctx.close();
+    // API: a direct write is also rejected
     const vet = await api('vet');
     const res = await vet.post(`/petclinic/api/owners/1/pets/${pet.id}/visits`, {
       data: { date: fmtIso(new Date()), description: `PW-Vet-visit-${stamp}` },
@@ -202,7 +229,7 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
     expect((await petByName(PET)).visits).toHaveLength(before);   // postcondition
   });
 
-  test('UC-2 E3: visit through another owner URL is rejected [known defect #9]', async () => {
+  test('UC-2 E3: visit through another owner URL is rejected [known defect #9]', async ({ page }) => {
     test.fail(true, 'Defect #9: addVisitToOwner ignores ownerId, so this currently returns 201');
     const pet = await petByName(PET);
     const before = pet.visits.length;
@@ -215,5 +242,10 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
     const after = (await petByName(PET)).visits;               // postcondition: visit history unchanged
     expect(after).toHaveLength(before);
     expect(after.map((v: any) => v.description)).not.toContain(`PW-WrongOwner-${stamp}`);
+    // browser: the UI has no screen that sends a mismatched owner id, so the visible check is the result:
+    // the owner's page must not list the rejected visit
+    await openGeorge(page);
+    await expect(page.getByText(PET, { exact: true })).toBeVisible();
+    await expect(page.getByText(`PW-WrongOwner-${stamp}`)).toHaveCount(0);
   });
 });
