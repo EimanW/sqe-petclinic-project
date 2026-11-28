@@ -35,7 +35,8 @@ async function openGeorge(page: Page) {
   await page.getByRole('button', { name: 'Find Owner' }).click();
   await page.getByRole('link', { name: 'George Franklin' }).click();
   await expect(page).toHaveURL(/\/owners\/1$/);
-  await page.waitForLoadState('networkidle');
+  // buttons on this page navigate using the loaded owner's id, so wait until the owner is rendered
+  await expect(page.locator('.ownerFullName')).toHaveText('George Franklin');
 }
 async function openAddPet(page: Page) {
   await openGeorge(page);
@@ -58,6 +59,8 @@ async function openAddVisit(page: Page, petName: string) {
   ).click();
   await expect(page.getByRole('heading', { name: 'New Visit' })).toBeVisible();
   await expect(page.getByRole('cell', { name: petName })).toBeVisible(); // wait for pet data to load
+  // the owner loads after the pet; Back navigates to /owners/<owner id>, so wait for it too
+  await expect(page.getByRole('cell', { name: 'George Franklin' })).toBeVisible();
 }
 async function fillVisit(page: Page, date: Date, desc: string) {
   await page.locator('#date').fill(fmtUi(date));
@@ -202,11 +205,15 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
   test('UC-2 E3: visit through another owner URL is rejected [known defect #9]', async () => {
     test.fail(true, 'Defect #9: addVisitToOwner ignores ownerId, so this currently returns 201');
     const pet = await petByName(PET);
+    const before = pet.visits.length;
     const admin = await api('admin');
     const res = await admin.post(`/petclinic/api/owners/2/pets/${pet.id}/visits`, {
       data: { date: fmtIso(new Date()), description: `PW-WrongOwner-${stamp}` },
     });
     await admin.dispose();
-    expect(res.status()).toBe(404);
+    expect.soft(res.status()).toBe(404);
+    const after = (await petByName(PET)).visits;               // postcondition: visit history unchanged
+    expect(after).toHaveLength(before);
+    expect(after.map((v: any) => v.description)).not.toContain(`PW-WrongOwner-${stamp}`);
   });
 });
