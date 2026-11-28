@@ -1,6 +1,6 @@
 # Area 3 manual screenshot register
 
-All four original PNGs were captured by the student and embedded once each in the 6-page Word report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`. The commands below retain the reproduction protocol for this checkpoint. The 29 November manual records and the 28 November automated run are distinct evidence.
+All four PNGs were captured by the student and embedded once each in the cumulative Word report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`. The commands below retain the Phase 1 reproduction protocol. The 29 November manual records and the 28 November automated run are distinct evidence.
 
 ## Start the manual reproduction
 
@@ -105,3 +105,9 @@ A3-F04 was captured by the student on 29 November from the existing independent 
 | `A3-F04-playwright-overview.png` | 225,596 | 1917 × 1137 | `bbb3d0c48f5f8f9772c5c65a8d467ac651896b29e4c6c5962ff73ca29ab9d074` |
 
 Codex decoded every original, verified the unchanged source directory inventory and hashes after generation, and checked a byte-identical private copy under `D:\SQE-Project\Private-Evidence-Backup\phase-1.3-closeout-20261129\Area3-Manual-Screenshots`. The four embedded Word media hashes match. All 6 rendered pages were visually inspected, including figure order, full-image fit and captions. Figure A3-F01 is in §2. Figures A3-F02 through A3-F04 are in §3.
+
+## Phase 2 cumulative Word verification
+
+Phase 2 required zero new screenshots. The cumulative report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx` renders to six pages, with SHA-256 `0bfbc455b78df4d8dbffe5163bd26361910925af091f0b208ee0da9bd1b195bc`. The Phase 1 original with SHA-256 `7cc172b9efb1910495d33a61524b701d2b0088dc5f028c584c6c9c69fa7eebdf` has a private byte-identical backup. All four source PNGs retain the hashes above before and after the update. Each corresponding Word media entry matches its entire original byte-for-byte, with full aspect ratio, no crop, unchanged captions and original order. All six pages were inspected in the LibreOffice render. A3-F01 is on page 2, A3-F02 on page 3, and A3-F03 and A3-F04 on page 4. Page 6 contains the two use cases and ten flow summaries. The Word and Markdown headings, captions and flow rows agree. The new portable links use the feature branch and depend on later publication of the linked Phase 2 records. [Markdown report](AREA_3_REPORT.md) · [Private backup record](EVIDENCE_REGISTER.md#phase-2-private-preservation).
+
+The independent ChatGPT review covered the six-page Word version at `0bfbc455b78df4d8dbffe5163bd26361910925af091f0b208ee0da9bd1b195bc`. Before closeout editing, that exact file was preserved at `D:\SQE-Project\Private-Evidence-Backup\phase-2-20261129\phase-2-reviewed.docx`. The current report differs only in the Phase 2 review-status sentence in §11. Its SHA-256 is `e3f22578f42210013533920cc671a60c567e79914e27f997a466ffcca6ebb030`. Subsequent Codex validation rendered and inspected all six pages, verified the original page and figure order, and confirmed all four embedded PNGs are byte-identical to the student originals and the reviewed Word media. The teammate Word reports retain their recorded hashes.

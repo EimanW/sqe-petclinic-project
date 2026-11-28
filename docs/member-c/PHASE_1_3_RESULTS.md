@@ -1,5 +1,7 @@
 # Phase 1.3 common environment results
 
+This record captures evidence and status at the Phase 1.3 checkpoint. The final Phase 1 series was later published at `9840ba6c29f04a01b18457ebc3f34b76db17d9ff`. Phase 2 integrated the approved PR #17 revision and reconciled the Area 2 evidence. [Commit log](COMMIT_LOG.md) · [Current team test basis](PHASE_2_TEST_BASIS.md).
+
 **Final review on 2026-11-28 (Asia/Karachi).** PR #16 passed all 12 selected cases in 33.712 s, exit 0. UC-2 E3 was excluded from the 13-case inventory. The new vet browser and stored-state assertions passed in UC-1 E3 and UC-2 E2. Defect #9 stays open and EC3 keeps release on **HOLD**.
 
 ## Git and retained evidence

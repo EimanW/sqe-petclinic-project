@@ -293,3 +293,7 @@ git ls-remote origin refs/heads/master refs/heads/feat/area3-24i-3014
 For frontend reference investigation when authorized, use `git ls-remote https://github.com/spring-petclinic/spring-petclinic-angular.git HEAD refs/heads/master 'refs/tags/*'`. Treat its output as reference evidence. Validate manifests, lockfile and workflow behavior before accepting a pin.
 
 At Phase 1 closeout, the historical and common sibling checkouts retained their pinned revisions and clean tracked state. No listeners were found on ports 4200, 9966 or 9323. The retained startup and seed protocol is above. [Manual session provenance](SCREENSHOT_REGISTER.md#verified-original-pngs).
+
+## Phase 2 compatibility review
+
+PR #17 was integrated at `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8`. The 19 incoming files add documents, a browser test spec and separate Python pytest/requests/PyYAML tooling and data. Application code, Maven, browser locks and config, CI and the proxy are unchanged. Microsoft OpenJDK 21.0.12.1 and the common Angular pin remain the default. CI uses Java 21 and Hamza reports local Java 25.0.3. Phase 2 performed source review. The next scoped runner requires the authenticated H2/proxy, fresh seed and locked Chromium. [Phase 3 commands](AREA_3_ASSESSMENT_PLAN.md#phase-3-browser-implementation).

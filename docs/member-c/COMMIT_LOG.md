@@ -15,21 +15,35 @@
 
 The published Phase 1.2 series preserves all 37 approved paths in four commits. GitHub and the tracking ref matched `c300c4c` at Phase 1.3 entry. See `git show c300c4c:docs/member-c/HANDOVER.md` for the historical scopes.
 
-The first Phase 1.3 synchronization `58b2c7c49a94fff2eb61b0cc96096f1dd59c1980` has parents `c300c4cb2f1a0f85d7619c8ec55576eea6019eb5` and `d9d5a20b3c5116267a8f2d0ef02ff88fd6382045`. The second, `5d8f3298aa408128b6959ab48cb1a1933dd38143`, has parents `58b2c7c49a94fff2eb61b0cc96096f1dd59c1980` and `0e9bc42ef683a8c4c82bce7854ab0246e7fb6eb1`. The branch is 10 commits ahead of feature tracking. Both merges preserve the nine existing Member C contributions and the teammate authorship. The final review left all Phase 1.3 changes unstaged. [Proposed chunks](HANDOVER.md#authorized-staging-list).
+The first Phase 1.3 synchronization `58b2c7c49a94fff2eb61b0cc96096f1dd59c1980` has parents `c300c4cb2f1a0f85d7619c8ec55576eea6019eb5` and `d9d5a20b3c5116267a8f2d0ef02ff88fd6382045`. The second, `5d8f3298aa408128b6959ab48cb1a1933dd38143`, has parents `58b2c7c49a94fff2eb61b0cc96096f1dd59c1980` and `0e9bc42ef683a8c4c82bce7854ab0246e7fb6eb1`. At that historical checkpoint, the branch was 10 commits ahead of feature tracking. Both merges preserve the nine existing Member C contributions and the teammate authorship. The final review left all Phase 1.3 changes unstaged. [Published Phase 1 handover](https://github.com/EimanW/sqe-petclinic-project/blob/9840ba6c29f04a01b18457ebc3f34b76db17d9ff/docs/member-c/HANDOVER.md#authorized-staging-list).
 
 Record actual commit and push metadata at the next authorized documentation checkpoint. A commit cannot contain its final SHA. Keep private prompt copies outside staging and preserve individual contribution history.
 
-The latest Phase 1.3 synchronization is `36ad46317225db739b085d6af8e7e4d98140327a`. Parents are `5d8f3298aa408128b6959ab48cb1a1933dd38143` and `6767f19cb04bbe04dcc06942c9c7b9209d7d0f02`. The feature is 13 commits ahead of its hosted/tracking tip. The index is empty. Both recovery stashes remain and the four proposals include the PR #16 derived evidence path. [Exact proposed paths](HANDOVER.md#authorized-staging-list).
+The latest Phase 1.3 synchronization is `36ad46317225db739b085d6af8e7e4d98140327a`. Parents are `5d8f3298aa408128b6959ab48cb1a1933dd38143` and `6767f19cb04bbe04dcc06942c9c7b9209d7d0f02`. At that historical checkpoint, the feature was 13 commits ahead of its hosted/tracking tip and the index was empty. Both recovery stashes remain and the four proposals include the PR #16 derived evidence path. [Published Phase 1 handover](https://github.com/EimanW/sqe-petclinic-project/blob/9840ba6c29f04a01b18457ebc3f34b76db17d9ff/docs/member-c/HANDOVER.md#authorized-staging-list).
 
 ## Phase 1 closeout contributions
 
-The pre-closeout tip was `36ad46317225db739b085d6af8e7e4d98140327a`, 13 commits ahead of the unchanged hosted feature `c300c4cb2f1a0f85d7619c8ec55576eea6019eb5`. Exactly four local contributions are authorized. Existing synchronization merges and teammate commits are excluded from the original-contribution count. The [handover](HANDOVER.md) records each local commit that already existed when that record was written.
+All four contributions are committed and published. The student manually pushed. At Phase 2 entry local HEAD, tracking and hosted `ls-remote` matched `9840ba6c29f04a01b18457ebc3f34b76db17d9ff`, zero ahead and behind. The student reported independent ChatGPT approval of the final six-page report separately from the technical review. [AI-use record](AI_USE_RECORD.md).
 
-| Order | Authorized subject | Local SHA or continuation |
-| ---: | --- | --- |
+| Order | Published subject | Verified commit |
+| --- | --- | --- |
 | 1 | `build(area3): pin the common Angular setup and proxy` | `68cdf908263e311b8a3eb1edf4974eb500dee7f3` |
 | 2 | `test(area3): compare secured browser readiness` | `71217791e98205bf4a8caa8ed5a0e51209b2782f` |
-| 3 | `docs(area3): record the verified environment and team test basis` | Pending local commit. |
-| 4 | `docs(area3): initialize the report and checkpoint handover` | Commit identifies itself as the checkpoint HEAD. Record its SHA at the next authorized checkpoint. |
+| 3 | `docs(area3): record the verified environment and team test basis` | `745637aaec7a4572ae166ed7e28e340c4478eca9` |
+| 4 | `docs(area3): initialize the report and checkpoint handover` | `9840ba6c29f04a01b18457ebc3f34b76db17d9ff` |
 
-The third and fourth SHAs are recorded from Git after creation. The final checkpoint SHA is carried forward using the handover convention. The student performs manual publication after reviewing the reports and commit evidence.
+## Phase 2 synchronization
+
+Commit `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8` integrates PR #17 at `0adb83254f73649d5359216683ef5ab38e4531e8`. First parent is `9840ba6c29f04a01b18457ebc3f34b76db17d9ff`. Second parent is the approved PR merge SHA. The recorded author and committer are Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`). All 13 original published contributions and all four prior synchronization merges remain ancestors. At closeout entry the local branch was four commits ahead of the published feature (the synchronization plus three incoming commits). The original contribution count was 13 and the index was empty. [Exact proposed paths](HANDOVER.md#proposed-contribution-commits).
+
+## Phase 2 approved local contributions
+
+The student confirmed personal review and authorized the three exact contributions on 29 November 2026 (Asia/Karachi) after the reported independent review passed. The series begins at `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8`.
+
+| Order | SHA | Parent | Approved subject | Paths |
+| --- | --- | --- | --- | ---: |
+| 1 | `6b395cc22cda4de5a38cf3296e45aee103975b29` | `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8` | `docs(area3): specify Owner lookup and pre-booking browser flows` | 3 |
+| 2 | `1d6f48da3ca5d467bce054f090a2980c60376e51` | `6b395cc22cda4de5a38cf3296e45aee103975b29` | `docs(test-management): map planned Area 3 coverage and update controls` | 5 |
+| 3 | The commit containing this closeout record | `1d6f48da3ca5d467bce054f090a2980c60376e51` | `docs(area3): update the cumulative report and Phase 2 handover` | 17 |
+
+Record the full SHA of the final closeout commit at the next authorized checkpoint. Check the local series with `git log --first-parent --reverse 6b99e9d..HEAD`. The three commits bring the original Member C contributions to 16, with seven commits ahead of the published Phase 1 ref and zero behind. Synchronization and incoming teammate commits are outside that contribution count. Publication is pending. [Handover and exact paths](HANDOVER.md#proposed-contribution-commits).

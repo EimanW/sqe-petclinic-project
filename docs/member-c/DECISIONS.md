@@ -174,4 +174,12 @@ Dated 2026-11-28 (Asia/Karachi). `ACCEPTED` records a student-authorized project
 
 The PR #16 regression and the final closeout preserved both recovery stashes, earlier backups and the separately scoped PR #16 evidence. The selected regression remains distinct from Member A’s expected failure. The canonical EC3 HOLD decision and assessed use-case boundaries remain in force. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression).
 
-The student supplied Hamza’s final Word report and completion note. GitHub confirmed [PR #17](https://github.com/EimanW/sqe-petclinic-project/pull/17) merged into `master` at `0adb83254f73649d5359216683ef5ab38e4531e8`, with successful quality-gate and SonarCloud checks. The feature branch does not yet include the merge. Phase 2 will reconcile the actual Area 2 sources and RTM. The checkpoint retains Member A’s canonical risks and exit criteria. Member B’s FR/BR, use cases, RTM and RCA are the inputs to Phase 2 source reconciliation.
+The student supplied Hamza’s final Word report and completion note. GitHub confirmed [PR #17](https://github.com/EimanW/sqe-petclinic-project/pull/17) merged into `master` at `0adb83254f73649d5359216683ef5ab38e4531e8`, with successful quality-gate and SonarCloud checks. Phase 2 incorporated the exact approved revision at `6b99e9dd17dc4ba4376a7e2b25e46004835c60f8` and reconciled sources and RTM. The checkpoint retains Member A’s canonical risks and exit criteria. Member B’s FR/BR, use cases, RTM and RCA are the inputs to Phase 2 source reconciliation.
+
+## D-18 — Complete each authorized numbered phase in one session
+
+The student authorized one implementation session per full numbered phase beginning with the exact reviewed PR #17 merge. Resolve routine choices within scope and bring all work to one consolidated review. Keep commit, push and next-phase approvals distinct. [Authority and identity](PROJECT_CONTRACT.md).
+
+## D-19 — Select Owner lookup and pre-booking verification
+
+UC-5 tests Owner selection behavior. UC-6 tests Pet identity and existing history before booking. Both address P5/P6/P7 and use independent stored-state checks. B's two-record identical request observation is a retry hazard. The assignment's exactly-once recovery oracle remains the required outcome. [Design selection](PHASE_2_TEST_BASIS.md#selected-coverage) · [Flow design](UC5_UC6_SPECIFICATIONS.md) · [Recovery](AREA_3_ASSESSMENT_PLAN.md#phase-8-controlled-write-failure-and-recovery).

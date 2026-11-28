@@ -74,3 +74,7 @@ GQM defect density, requirements coverage and reopen rate remain unmeasured for 
 Aggregate these rows weekly and compare approved estimates with actual effort at completion. [Weekly template](../test-management/WEEKLY_PROGRESS_TEMPLATE.md) · [Manual action MA-08](MANUAL_ACTIONS.md).
 
 Hamza supplied the manual-versus-AI-assisted comparison. PERT = (10 + 4 × 15 + 24) / 6 = 15.6667 person-hours, approximately 15.7. The reported 5.0 h is his own actual effort. The date and timing of estimate preparation were unspecified.
+
+## Phase 2 checkpoint
+
+On 29 November 2026, the authorized scope integrated the approved revision, reconciled team artifacts and produced the C specifications, planned traceability, reports and assessment design. The original 3/5/9 proposal, PERT 5.33 person-hours, remains a planning input. The student's attended hours, estimate approval and variance are pending. Codex time and Git timestamps supply no student effort. A's retrospective PERT is 30.83 h with unknown actual. B's date remains unspecified and the 15.67 h manual baseline compares with 5.0 h reported AI-assisted actual effort. [Weekly progress and controls](../test-management/WEEKLY_PROGRESS_TEMPLATE.md#phase-2-progress-snapshot).
