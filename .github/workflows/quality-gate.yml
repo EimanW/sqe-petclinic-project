@@ -27,11 +27,11 @@ jobs:
           java-version: '21'
           cache: maven
 
-      # Gate 1: all team tests pass AND JaCoCo 100% line + branch on the in-scope classes
+      # Gate 1: all team tests (incl. Area 3 recovery test) pass AND JaCoCo 100% line + branch on the in-scope classes
       - name: Team tests + JaCoCo coverage gate (100%)
         run: >
           ./mvnw -B clean verify
-          -Dtest='org.springframework.samples.petclinic.team.**'
+          -Dtest='org.springframework.samples.petclinic.team.**,org.springframework.samples.petclinic.teamrecovery.**'
           -Dsurefire.failIfNoSpecifiedTests=false
 
       # Gate 2: PIT mutation score must stay at or above mutationThreshold (set in pom.xml)
@@ -43,11 +43,12 @@ jobs:
       - name: Start backend (Spring Boot, port 9966)
         run: |
           java -jar target/spring-petclinic-rest-*.jar > backend.log 2>&1 &
+          # ready = the secured API answers (401 without a login); no credentials needed here
           for i in $(seq 1 60); do
-            curl -sf -u admin:admin http://localhost:9966/petclinic/api/pettypes > /dev/null && break
+            [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:9966/petclinic/api/pettypes)" = "401" ] && break
             sleep 2
           done
-          curl -sf -u admin:admin http://localhost:9966/petclinic/api/pettypes > /dev/null
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:9966/petclinic/api/pettypes)" = "401" ]
 
       - name: Checkout Angular UI (pinned upstream commit)
         uses: actions/checkout@v4
