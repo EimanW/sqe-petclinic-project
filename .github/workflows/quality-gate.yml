@@ -71,8 +71,9 @@ jobs:
           grep -q "REST_API_URL: '/petclinic/api/'" ui/src/environments/environment.ts
           cp e2e/ui-setup/proxy.conf.json ui/proxy.conf.json
           cd ui
-          npm ci
-          npx ng serve --proxy-config proxy.conf.json --port 4200 > ../ui.log 2>&1 &
+          # lockfile install, no lifecycle scripts; tools run from the locked local install (no npx)
+          npm ci --ignore-scripts
+          ./node_modules/.bin/ng serve --proxy-config proxy.conf.json --port 4200 > ../ui.log 2>&1 &
           for i in $(seq 1 90); do
             curl -sf http://localhost:4200/petclinic/ > /dev/null && break
             sleep 2
@@ -83,9 +84,9 @@ jobs:
       - name: Browser tests (Playwright, Chromium)
         working-directory: e2e
         run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          npx playwright test --trace off
+          npm ci --ignore-scripts
+          ./node_modules/.bin/playwright install --with-deps chromium
+          ./node_modules/.bin/playwright test --trace off
 
       # Gate 4: API and integration tests (pytest + Requests) must pass
       - name: Set up Python
@@ -96,7 +97,8 @@ jobs:
       - name: API and integration tests (pytest)
         working-directory: tests/team/api
         run: |
-          pip install -r requirements.txt
+          # exact versions with hashes, wheels only (no setup scripts run)
+          pip install --only-binary :all: --require-hashes -r requirements-ci.lock
           # boundary dates (birth date max 50 years, no future dates) are relative to today,
           # so the data is regenerated on the backend's date before every run (see tests/team/api/README.md)
           python generate_test_data.py
