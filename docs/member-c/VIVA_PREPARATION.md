@@ -29,3 +29,10 @@ Explain how canonical BR-2 combines role and association, why global Pet GET fro
 ## Phase 3 and Phase 4 demonstrations
 
 Explain how UC-5 selects Harold rather than Betty and verifies Iggy with the nested Pet endpoint. For UC-6 main, trace W1's 201 and Pet ID into the fresh New Visit context and identify the fixture history and no-write evidence. Explain the expected 404 controls, draft abandonment and the failed history locator that the retest corrected. Open USAB-W1's recorded rejection before correction and compare the empty write attachment with the eventual 201 and matching direct record. For USAB-W2, explain the legitimate Specialties focus baseline, Date/calendar/Description/Back/Add Visit order and Enter submission with the same-ID persisted Visit. Review the verified logs without a full-suite rerun. [Phase 3](PHASE_3_RESULTS.md) · [Phase 4](PHASE_4_RESULTS.md).
+
+## Phase 5 and Phase 6 evidence questions
+
+- Reopen `owners-filtered` and explain what establishes the `Frank` search state. Explain why UC-2 and UC-6 need different Visit audits and why shared routes can cover more than one use case.
+- Explain why Lighthouse can show 100 while full axe still reports the page-level heading rule. Show the single label target in the before/after source and explain why the verified demo leaves the actual MIS finding open. [Phase 5 results](PHASE_5_RESULTS.md).
+- Trace SEC-ROLE-02 and 03 from browser POST 201 through ZAP messages 70/76 to Pet 16 and Visit 7. Explain why the multi-role administrator can read Vets and why the dedicated vet is denied the Owners and New Visit data.
+- Explain what a drained passive queue verifies and what remains unknown about production HTTPS and exploitability. Show the initial NVD API failure, the successful public-feed retry and why two Swagger bundles produce three unique advisories. [Phase 6 results](PHASE_6_RESULTS.md).

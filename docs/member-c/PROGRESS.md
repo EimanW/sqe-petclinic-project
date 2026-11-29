@@ -32,4 +32,13 @@ The student supplied both teammate reports. GitHub confirmed [PR #17](https://gi
 | 2026-11-29 | 3 | Scoped execution passed | 10/10 C flows in 46.481 s. Discovery listed 33, with team compliance still open. First measured run retained with four test-locator failures. [Results](PHASE_3_RESULTS.md) |
 | 2026-11-29 | 4 | Scoped execution passed | 2/2 usability tasks in 11.546 s. Correction feedback and keyboard submission verified. [Results](PHASE_4_RESULTS.md) |
 
-The independent supplied-artifact review passed and the student confirmed personal review. Seven local contributions close the checkpoint, with manual publication pending. The three deferred figures and actual student effort remain pending. EC3 stays HOLD and Phase 5 remains unstarted. [Handover](HANDOVER.md).
+The independent supplied-artifact review passed and the student confirmed personal review. The seven Phase 3/4 closeout contributions were manually published at `aea2c1f990318285bf4fbf2cabd940a8580868b4`. A3-F05 through A3-F07 and student attended effort remain pending. [Published chain](COMMIT_LOG.md#local-phase-3-and-phase-4-commit-chain).
+
+## Phase 5 and Phase 6 checkpoint
+
+| Date | Phase | Verified execution | Open action |
+| --- | --- | --- | --- |
+| 2026-11-29 | 5 | Six authenticated states covering all six use cases. The owned label demonstration improved Lighthouse Accessibility 86 to 100 and cleared the critical axe label violation. | MIS findings and three manual review checks remain open. [Phase 5 results](PHASE_5_RESULTS.md) |
+| 2026-11-29 | 6 | Five role decisions passed. ZAP captured both writes and finished its queue. Maven and npm scans completed. | Review passive alerts and the three embedded DOMPurify advisories. [Phase 6 results](PHASE_6_RESULTS.md) |
+
+ChatGPT passed the independent supplied-artifact review, the student confirmed personal review, and Antigravity completed static closeout and the ten authorized local commits. Manual publication and deferred figures A3-F05 through A3-F13 remain pending. Release stays **HOLD** under EC3. Phases 7 and 8 remain unstarted. [Handover](HANDOVER.md) · [Commit log](COMMIT_LOG.md).

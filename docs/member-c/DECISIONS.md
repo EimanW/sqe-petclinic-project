@@ -192,3 +192,13 @@ UC-5 tests Owner selection behavior. UC-6 tests Pet identity and existing histor
 - Use preserved report or trace views for the three deferred figures. Authenticated raw artifacts stay private. EC3 keeps the HOLD recommendation for the existing association defects. [Results](PHASE_3_RESULTS.md) · [Usability](PHASE_4_RESULTS.md).
 
 The consolidated closeout uses the student's seven authorized commit groups across the same 29 paths. Only review-status text changed in the cumulative Word report. Preserve the independently reviewed Word version separately and maintain EC3 HOLD. [Commit chain](COMMIT_LOG.md#local-phase-3-and-phase-4-commit-chain) · [Word versions](SCREENSHOT_REGISTER.md#phase-3-and-phase-4-review-closeout).
+
+## Phase 5 and Phase 6 execution decisions
+
+- Keep the locked assessment dependencies under `e2e/assessment`. Use the team's normal installed Playwright and Member C fixture helpers without modifying prior suites or shared CI.
+- Validate actual Angular filter and Visit history state before capture. Use Lighthouse navigation callbacks and supplementary snapshots for the two interaction-dependent states. Demonstrate the verified read-only Type label issue in owned HTML to protect the external Angular pin. [Phase 5 results](PHASE_5_RESULTS.md).
+- Use separate role contexts with a loopback-only ZAP proxy for W1/W2. Preserve the role-test setup failures and distinguish multi-role admin behavior from vet-only denials.
+- Keep raw ZAP evidence private and share metadata with sensitive values and local build paths removed. On the NVD API failure use the official bulk feed and record the missing Sonatype coverage. [Phase 6 results](PHASE_6_RESULTS.md).
+- Retain EC3 HOLD and the historical data-integrity evidence for #9/#10. Preserve all original figure bytes and keep the reviewed technical implementation unchanged during closeout. [Phase 5/6 execution journal](PHASE_5_6_EXECUTION_JOURNAL.md).
+
+Following the passing independent supplied-artifact review and student personal review confirmation, static closeout updated only review-status and AI-use provenance, verified the nine-page Word report and four original PNGs, preserved `phase56-reviewed.docx` privately, and executed the exact ten authorized local contribution commits without rerunning tests or starting Phases 7 and 8. [Commit chain](COMMIT_LOG.md#local-phase-5-and-phase-6-commit-chain) · [Handover](HANDOVER.md).
