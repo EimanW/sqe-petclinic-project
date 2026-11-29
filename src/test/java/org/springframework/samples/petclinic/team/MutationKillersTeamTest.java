@@ -84,6 +84,8 @@ class MutationKillersTeamTest {
         VisitDto dto = new VisitDto();
         when(visitMapper.toVisit(any(VisitFieldsDto.class))).thenReturn(visit);
         when(visitMapper.toVisitDto(visit)).thenReturn(dto);
+        owner.addPet(pet);
+        when(clinicService.findOwnerById(1)).thenReturn(owner);
         assertThat(controller.addVisitToOwner(1, 14, new VisitFieldsDto()).getBody()).isSameAs(dto);
     }
 
@@ -138,8 +140,8 @@ class MutationKillersTeamTest {
         dto.setName("Tom");
         dto.setBirthDate(LocalDate.of(2023, 1, 1));
         dto.setType(typeDto);
+        owner.addPet(pet);
         when(clinicService.findOwnerById(1)).thenReturn(owner);
-        when(clinicService.findPetById(14)).thenReturn(pet);
         when(petMapper.toPetType(typeDto)).thenReturn(dog);   // exact argument, not any()
 
         controller.updateOwnersPet(1, 14, dto);
