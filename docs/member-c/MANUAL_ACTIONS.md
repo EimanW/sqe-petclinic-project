@@ -311,3 +311,118 @@ git status --short --branch
 git rev-list --left-right --count "HEAD...origin/$feature"
 "Verified feature SHA $local"
 ```
+
+## Phase 9A human and team actions
+
+| Owner | Required input or action | Actual status |
+| --- | --- | --- |
+| Student | Supply the BSE-5A registration row, repository uniqueness evidence, announcement date and registration date for the five-day check. | Pending. |
+| Student and A/B | Confirm estimates and record attended person-hours for comparable scope. | C and A actuals pending. A has a 30.83 h retrospective estimate. B has 5.0 h owner-reported AI-assisted actual against a 15.67 h manual estimate, with estimate date and comparable effort scope to confirm. |
+| Student and instructor | Confirm whether assignment storage must survive process restarts, and authorize the durable profile if required. | Pending. The H2 rollback test checks committed rows within a running database. The prior restart demonstration showed loss of H2 data. |
+| Student | Recover the remaining exact original AI prompts and reviews, arrange restricted instructor access and personally verify the Phase 9A report and results. | The Phase 9A prompt was backed up. Prior screenshot review is complete. Current final verification is pending. |
+| A and B | Complete the missing automated gate selections, full browser rejections and UC-3 E3. Supply original artifacts for the 26.0 s and 28.1 s reports and reconcile #8/#13 and stale #9 API skips. | Owner-controlled evidence and changes pending. |
+| A and C | Review the five-VU latency failure under the same frozen protocol and an agreed quiet run window. | Three runs met latency. Run 4 exceeded 750 ms. The threshold and raw failure remain in the review. |
+| Team | Coordinate final report scope and release wording, then rehearse each owned test and live rule/spec change for viva. Verify the eventual final PDF and ZIP with .git against the assignment. | Pending after Phase 9A independent and student review. |
+
+The student published the prior screenshot closeout at 8921fd2. The Phase 9A checkpoint stopped at independent and student review. The final closeout status appears below. [Results and CI proposal](PHASE_9_REGRESSION_RESULTS.md).
+
+## Final student and team actions
+
+| Owner | Exact remaining input or action | Acceptance evidence |
+| --- | --- | --- |
+| Muhammad and team | Obtain the actual BSE-5A Sheet row, repository identifier, section uniqueness confirmation and dated announcement and registration evidence. | Actual BSE-5A row and timestamps, verified within the brief's window. |
+| Muhammad | Record dated activity and attended person-hours for each phase, including screenshot capture and report/review time if attended. Confirm the prospective estimate baseline or flag it as unapproved. | Comparable planned and actual effort with student-confirmed dates. |
+| Eiman and Hamza | Provide comparable estimates and actual attended effort with matched scope, baseline date and deviations. | A's actuals and B's date/scope evidence. Keep B's existing 5.0 h retrospective statement attributed. |
+| Muhammad and instructor | Ask whether the brief requires a restart-surviving database and supply the actual answer. If required, obtain team authorization for a durable demonstration. | Dated interpretation and, when required, independent restart-survival evidence. |
+| Muhammad and each author | Supply remaining exact AI prompts, their provenance and dated account of actual personal checks or changes. | Original messages and human verification, with private instructor access where appropriate. |
+| Eiman | Review the CI proposal and coordinate authorized integration. After feature publication, coordinate the protected-master PR and check required status. For all-level CI supply PR/master runs with the required nonempty suites and blocking failure propagation. | Genuine runner evidence and accepted required status. |
+| Hamza | Supply the attributable post-fix runner files, reconcile browser-visible E2 assertions and timing claims, and disposition #8/#13. | [Member B action request](PHASE_9_FINAL_ASSESSMENT.md#issues-requiring-member-b-disposition). |
+| Muhammad | Independent review, personal review and installation of the verified 20-page pair are complete. Run the manual publication preflight and feature push. | Final local, tracking and hosted feature refs agree. |
+| A/B/C | Record formal acceptance of the scoped RELEASE and disposition residual risks. All three members have reported RELEASE. | Dated team decision and assigned risk ownership. |
+| A/B/C | Combine the group report and repository ZIP including `.git`. Verify public URL/access, required filename, evidence access, history and clean extraction with setup. | One official group PDF and one ZIP, plus clean-extraction results. |
+| Muhammad | Rehearse a selected test and prediction for a changed rule or OpenAPI constraint before the viva. | Student-led command, assertions, gate prediction and explanation. |
+
+## Final feature publication preflight
+
+Run from the repository root in PowerShell. Check `HEAD` and the four contribution records against the private closeout archive. If refs moved, inspect the new changes before proceeding.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $feature = 'feat/area3-24i-3014'
+    $featureRef = "refs/heads/$feature"
+    $published = '8921fd2a59147f28a85b5388fc3a5f4a95fec122'
+    $reviewedMaster = '7f289284ee71d81f9d1fb966f078f54b526c6e18'
+    $url = 'https://github.com/EimanW/sqe-petclinic-project.git'
+    $identity = 'Muhammad Huzaima Malik <i243014@isb.nu.edu.pk>'
+    if ((git branch --show-current) -cne $feature -or
+        (git remote get-url origin) -cne $url -or
+        (git remote get-url --push origin) -cne $url -or
+        (git config --get user.name) -cne 'Muhammad Huzaima Malik' -or
+        (git config --get user.email) -cne 'i243014@isb.nu.edu.pk' -or
+        (git var GIT_AUTHOR_IDENT) -cnotlike "$identity *" -or
+        (git var GIT_COMMITTER_IDENT) -cnotlike "$identity *" -or
+        @(git status --porcelain=v1 --untracked-files=all).Count -ne 0) {
+        throw 'Unexpected branch, URL, identity or worktree state.'
+    }
+    $head = git rev-parse HEAD
+    $previousPrompt = $env:GIT_TERMINAL_PROMPT
+    $previousInteractive = $env:GCM_INTERACTIVE
+    $selected = @{}
+    try {
+        $env:GIT_TERMINAL_PROMPT = '0'
+        $env:GCM_INTERACTIVE = 'never'
+        $reply = ("url=$url" + [char]10 + [char]10) | git credential fill 2>$null
+        if ($LASTEXITCODE -ne 0) { throw 'No stored Git HTTPS credential selected.' }
+        foreach ($line in $reply) {
+            if ($line -match '^([^=]+)=(.*)$') { $selected[$Matches[1]] = $Matches[2] }
+        }
+        if (!$selected['password']) { throw 'The selected HTTPS credential has no password.' }
+        try {
+            $account = Invoke-RestMethod -Uri 'https://api.github.com/user' -TimeoutSec 20 -ErrorAction Stop -Headers @{
+                Authorization = 'Bearer ' + $selected['password']
+                Accept = 'application/vnd.github+json'
+                'User-Agent' = 'SQE-Publication-Preflight'
+            }
+        } catch { throw 'GitHub account verification failed.' }
+        if ($account.login -cne 'huzaimamalik') { throw 'Unexpected GitHub account.' }
+        $hosted = @(git ls-remote --exit-code origin $featureRef refs/heads/master)
+        if ($LASTEXITCODE -ne 0 -or
+            $hosted -cnotcontains ($published + [char]9 + $featureRef) -or
+            $hosted -cnotcontains ($reviewedMaster + [char]9 + 'refs/heads/master')) {
+            throw 'Hosted refs differ from the reviewed refs.'
+        }
+        "Git-selected account verified as $($account.login)"
+    } finally {
+        $selected.Clear()
+        Remove-Variable reply,line,Matches,account -ErrorAction SilentlyContinue
+        $env:GIT_TERMINAL_PROMPT = $previousPrompt
+        $env:GCM_INTERACTIVE = $previousInteractive
+    }
+    git merge-base --is-ancestor $published HEAD
+    if ($LASTEXITCODE -ne 0 -or
+        (git rev-parse "refs/remotes/origin/$feature") -cne $published -or
+        (git rev-parse HEAD) -cne $head) { throw 'Unexpected publication ancestry or refs.' }
+    git log --reverse --first-parent --no-merges --format='%H %P %an <%ae> %cn <%ce> %s' "$published..$head"
+    "Verified local HEAD $head. Compare this SHA and the four contributions with the closeout archive."
+}
+```
+
+After the preflight and SHA comparison succeed, use the non-force feature push.
+
+```powershell
+git push origin refs/heads/feat/area3-24i-3014:refs/heads/feat/area3-24i-3014
+if ($LASTEXITCODE -ne 0) { throw 'Feature push failed.' }
+git fetch --no-tags origin refs/heads/feat/area3-24i-3014:refs/remotes/origin/feat/area3-24i-3014
+if ($LASTEXITCODE -ne 0) { throw 'Feature fetch failed.' }
+$local = git rev-parse HEAD
+$tracking = git rev-parse refs/remotes/origin/feat/area3-24i-3014
+$hosted = git ls-remote --exit-code origin refs/heads/feat/area3-24i-3014
+if ($LASTEXITCODE -ne 0 -or $tracking -cne $local -or
+    ($hosted -split '\s+')[0] -cne $local) { throw 'Local, tracking and hosted feature refs differ.' }
+git status --short --branch
+git rev-list --left-right --count HEAD...origin/feat/area3-24i-3014
+"Verified published feature $local"
+```
+
+Expect zero ahead and zero behind after the push. Member A coordinates the feature-to-master PR and protected-master integration.

@@ -149,3 +149,26 @@ The exact Phase 5/6 implementation prompt was privately preserved under `D:\SQE-
 | OpenAI Codex | Performed subsequent static verification against the live repository and approved artifacts, reconciled review status in Markdown, and executed the two authorized local documentation contributions under the student's configured Git identity. | Verified Git and authenticated account identity, archive and artifact hashes, caption coverage and documentation scope. The student retains manual publication. [Handover](HANDOVER.md#manual-screenshot-closeout-contributions). |
 
 The student's review confirmation supplied no additional test commands, corrections or attended hours.
+
+## Phase 9A integration and regression
+
+OpenAI Codex verified the configured Git identity and selected GitHub login, fetched the authorized tracking refs, preserved the prior report and evidence, inspected the incoming correction, made the authorized synchronization merge, and orchestrated and analyzed the local and hosted regression evidence. Codex updated the draft shared records and cumulative individual report and verified byte-for-byte screenshot retention. The student supplied the Phase 9A authorization and had already personally reviewed and published the prior closeout. The Phase 9A independent and student personal reviews remain pending.
+
+The exact Phase 9A prompt is preserved privately in D:/SQE-Project/Private-Evidence-Backup/phase9a-20261129/entry/authorization.txt, SHA-256 086f4fefb5ca2a162514cdd03a56373f9413b009dd89e2a50df2b7a41cea67a0. Earlier prompt and review recovery obligations remain in the [prompt index](#prompt-index-and-recovery). Machine elapsed times are execution evidence. Student attended hours await dated student input. [Journal](PHASE_9_EXECUTION_JOURNAL.md).
+
+## Phase 9 final follow-up
+
+Muhammad Huzaima Malik supplied the Phase 9 final authorization and reported that the laptop hung during the failed five-VU run. That observation is retained as reported evidence with an unresolved cause. Codex inspected existing metrics, SQL, scopes and retained results, orchestrated the only approved repeat, recalculated all nine results from raw points, independently checked persisted state, read issue status, reconciled team and individual documentation, and produced the Word candidate and review evidence. The candidate passed XML, namespace, original image byte and caption checks. Windows blocked PDF setup, which limited visual verification. Final individual and independent reviews were pending at that draft checkpoint. The student's attended time and personal checks cannot be inferred from automated evidence.
+
+The exact authorization text was recovered from the current session's user-message payload and privately retained in `D:/SQE-Project/Private-Evidence-Backup/phase9-final-20261129/private-entry/authorization-exact.txt`, SHA-256 `12befc3ec5bf2c54fd46bceee540832835c3bf76c91404f88f13744b80e5c0ac`. The provenance record includes the session filename and message ID. Remaining exact prompts in the earlier index must come from the original human or system records. No substitute is treated as an original.
+
+## Final independent review and closeout
+
+| Contributor | Actual contribution and verification |
+| --- | --- |
+| Muhammad Huzaima Malik | Supplied scope and authority, reported the historical host disturbance, captured the deferred screenshots from retained evidence, performed personal review and authorized exact report installation and four local documentation commits on 29 November 2026 (Asia/Karachi). Attended hours remain unrecorded. |
+| Codex | Performed the authorized Phase 9A integration and regression work and the single targeted repeat as recorded above. At final closeout verified the selected Git identity and hosted evidence, installed the exact approved reports, reconciled documentation, checked static evidence and prepared local contribution and publication records. |
+| Antigravity | Earlier phases involved recorded closeout, preservation, Word integration and rendering, staging and local contribution assistance. The earlier phase entries retain their actual scopes. |
+| ChatGPT | Independently reviewed both Phase 9 archives, verified the integrated regression and 17 screenshot inputs, reproduced five new performance measurements from evidence, corrected the opening release summary and historical release wording, formatted the nine-run table, reconciled B's subsequent reported results and rendered the final 20-page reports. |
+
+The prior Codex renderer failure remains an earlier event. The final installation reused the approved files byte-for-byte. Historical prompts remain in the stated private records and remaining exact prompts require their original sources. [Closeout journal](PHASE_9_EXECUTION_JOURNAL.md#final-administrative-closeout).

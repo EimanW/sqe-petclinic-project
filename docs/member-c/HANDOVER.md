@@ -1,6 +1,12 @@
 # Member C handover
 
-## Current checkpoint after manual screenshot integration
+## Phase 9A integration checkpoint
+
+The student published both screenshot closeout commits, 4455652326613828bcbb5c401cef30bf8900132b and 8921fd2a59147f28a85b5388fc3a5f4a95fec122. Git verified the starting feature tracking and hosted heads matched 8921fd2, with 46 original non-merge Member C contributions and an empty index and worktree. The one authorized synchronization merge, 4e4bd3c20cf53f6a09b453f5db0d87323e1e0cdf, incorporates verified master e245b0af24e321385e0cfde72005d9520edd0baf. Both historical stashes remain intact. The feature branch is ahead locally by three reachable commits and has an unstaged documentation review set.
+
+The earlier EC3 HOLD is retained in the historical reports. PR #18 corrects the two High ownership defects. The Phase 9A release recommendation remains **HOLD** because the fourth frozen Book Visit run failed the local five-VU latency limit. The integrated gate, regression, report and outstanding coordination evidence are in the [Phase 9A results](PHASE_9_REGRESSION_RESULTS.md), [execution journal](PHASE_9_EXECUTION_JOURNAL.md) and [draft completion report](../test-management/COMPLETION_REPORT.md). The next checkpoint is independent and student review of the consolidated archive and the measured release decision. Contribution staging and final team packaging require later authorization.
+
+## Historical screenshot integration checkpoint
 
 The student published all eleven Phase 7 and Phase 8 contributions at `e09c6ae5944f7bd03cae978eaaaf2f3549dd4528` on `feat/area3-24i-3014` (44 original published Member C contributions, zero ahead/behind `origin/feat/area3-24i-3014`). In a separate manual capture session using preserved Phase 3–8 artifacts without rerunning the application or test suites, Muhammad Huzaima Malik personally captured all thirteen deferred screenshots (`A3-F05` through `A3-F17`), and ChatGPT visually reviewed and approved each screenshot individually. Antigravity verified all 17 original PNGs in `D:\SQE-Project\Area3-Manual-Screenshots\`, preserved the pre-integration 10-page report (`36f579cd6f7a0cf2590d640d7dbf19b449c2fac73a12e3164daf0c1a851e9398`) and byte-identical PNG copies under `D:\SQE-Project\Private-Evidence-Backup\manual-screenshots-20261129\`, embedded all thirteen new PNGs byte-for-byte into `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx` (15 pages, SHA-256 `c05426c9bac90eb6a68d4635181e8a2a0004cec8f1b3862054422538ef526b37`), rendered and visually inspected every page, updated Member C documentation, and assembled `manual-screenshot-integration-review.zip` without staging, committing, pushing or altering technical results. [Screenshot register](SCREENSHOT_REGISTER.md#manual-screenshot-integration-a3-f05-through-a3-f17) · [AI-use record](AI_USE_RECORD.md#manual-screenshot-capture-and-report-integration).
 
@@ -29,7 +35,7 @@ The private `D:\SQE-Project\Private-Evidence-Backup\manual-screenshots-20261129\
 
 The approved Word file matches the reviewed archive byte-for-byte. Its cached page metadata reports 1, while the approved PDF contains 15 pages and supplies the verified pagination.
 
-## Phase 9 handover (unstarted)
+## Phase 9 handover recorded before Phase 9A
 
 Phase 9 remains **unstarted** and requires separate authorization before any implementation, integration, or packaging begins.
 
@@ -129,3 +135,18 @@ docs/member-c/VIVA_PREPARATION.md
 ## Historical Phase 2 publication instructions
 
 The student performs a non-force push of `feat/area3-24i-3014` after checking the origin push URL, final HEAD and three commits' identity, the HTTPS GitHub account, and the known hosted feature tip. Verify hosted, tracking and local refs after push. Record the outcome and obtain explicit Phase 3 authorization for a fresh session. [Manual actions](MANUAL_ACTIONS.md) · [Completed review scope](AI_USE_RECORD.md#phase-1-publication-and-phase-2-design-review).
+
+## Phase 9 final handover
+
+Member C's independent and personal reviews are complete. The exact approved 20-page Word/PDF pair is installed under `D:/SQE-Project/reports/`. The previous reports and 17 original PNGs remain preserved. Both installed hashes are recorded in the [evidence register](EVIDENCE_REGISTER.md#installed-final-individual-report-and-closeout).
+
+| Readiness area | Verified status | Remaining owner |
+| --- | --- | --- |
+| Individual assessment | Member C recommends RELEASE for assessed local W1/W2. EC1–EC5 met in scope. The nine-run results include one historical five-VU failure and an accepted repeat. | Muhammad explains the evidence and scope in viva and records actual attended effort. |
+| Team decision | A, B and C each reported RELEASE. #8/#13 are GitHub-closed with Medium product risks. | Team records formal acceptance and residual-risk ownership. |
+| Member A | The exact latest master passed its configured Java gate. Additional test levels remain absent. | Eiman coordinates the protected-master PR, required checks and final integration, and confirms scope and effort. |
+| Member B | PR #19 removes stale API skips and adds both ownership regressions. The updated Area 2 report records 121 passes, zero skips, seven xfails, 28/30 pairs, 10/10 executable UC-3/4 cases and 5.0 h actual. | Hamza supplies attributable post-fix raw reports, explains timing discrepancies, confirms browser-visible E2 assertions and dispositions #8/#13. UC-3 E3 is API-verified. |
+| Feature publication | The 46 published original Member C contributions and four final local contributions total 50. PR #19 overlaps both RTM formats. The closeout reconciles both members’ evidence in the two formats. The private package records the refs, integration check and exact contribution history. | Muhammad runs the secure preflight and non-force feature push. Eiman coordinates the subsequent PR. |
+| Final submission | Registration/uniqueness and dated five-day evidence, agreed storage interpretation, remaining original prompts and comparable actual effort remain open. | Team confirms those items, rehearses viva and checks the combined report and repository ZIP including `.git`, public access, filenames and clean extraction. |
+
+[Manual publication and team actions](MANUAL_ACTIONS.md#final-student-and-team-actions) · [Area 2 evidence](PHASE_9_REGRESSION_RESULTS.md#member-b-post-fix-regression-and-hosted-verification).

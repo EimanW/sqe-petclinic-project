@@ -215,3 +215,22 @@ The published Phase 5/6 ref `9e71585bf6163919b5fb89a6e5ffd59e3ae62828` is the fi
 | 11 | The commit containing this closeout record | `c9c1ec37d45b83171580f1a2a26b8b9041f781e4` | `docs(area3): prepare Phase 7 and 8 review handover` | 13 |
 
 Resolve the eleventh commit's SHA using `git log --first-parent -1 --format=%H feat/area3-24i-3014 -- docs/member-c/COMMIT_LOG.md`. At local closeout the branch contains 44 original Member C contributions and is eleven ahead and zero behind the verified published tip `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. [Manual publication checks](MANUAL_ACTIONS.md#phase-7-and-phase-8-review-deferred-figures-and-manual-publication-preflight).
+
+## Phase 9A verified starting publication and synchronization
+
+Muhammad Huzaima Malik published from e09c6ae5944f7bd03cae978eaaaf2f3549dd4528 to 8921fd2a59147f28a85b5388fc3a5f4a95fec122. The two original contributions are 4455652326613828bcbb5c401cef30bf8900132b and 8921fd2a59147f28a85b5388fc3a5f4a95fec122. Local, tracking and hosted feature tips matched at the Phase 9A entry. The two historical stashes were preserved.
+
+The only Phase 9A commit is 4e4bd3c20cf53f6a09b453f5db0d87323e1e0cdf, **Merge master PR #18 ownership fixes into Member C Area 3**. Its parents are 8921fd2a59147f28a85b5388fc3a5f4a95fec122 and e245b0af24e321385e0cfde72005d9520edd0baf. The verified author and committer are Muhammad Huzaima Malik, i243014@isb.nu.edu.pk. The merge is outside the 46 original contributions. No proposed documentation group has been staged or committed. [Execution journal](PHASE_9_EXECUTION_JOURNAL.md).
+
+## Authorized Phase 9 final contribution groups
+
+The student authorized the following four final contributions after independent and personal review. The published feature baseline contains 46 original Member C contributions. These four groups bring the local count to 50. Feature publication remains the student's manual step. The existing synchronization merge `4e4bd3c`, **Merge master PR #18 ownership fixes into Member C Area 3**, is an already-created local merge with parents `8921fd2` and `e245b0a`. It has six inherited paths and does not count as an original Member C contribution.
+
+| Contribution subject | Exact repository paths | Purpose |
+| --- | --- | --- |
+| `docs(area3): record integrated PR 18 regression evidence` | `docs/member-c/PHASE_9_REGRESSION_RESULTS.md`, `docs/member-c/ENVIRONMENT.md`, `docs/test-management/traceability_matrix.csv`, `docs/test-management/traceability_matrix.md` | Retain integrated runner scope, baseline and original observed requirement evidence. |
+| `docs(area3): assess Book Visit repeat and scoped release risk` | `docs/member-c/PHASE_9_FINAL_ASSESSMENT.md`, `docs/member-c/PHASE_9_EXECUTION_JOURNAL.md`, `docs/member-c/AREA_3_ASSESSMENT_PLAN.md` | Preserve the nine-run comparison, investigation, one-repeat limits, decision and action request. |
+| `docs(test-management): reconcile shared test management and completion` | `docs/test-management/TEST_PLAN.md`, `docs/test-management/GQM_METRICS.md`, `docs/test-management/WEEKLY_PROGRESS_TEMPLATE.md`, `docs/test-management/COMPLETION_REPORT.md`, `docs/member-c/REQUIREMENTS_CHECKLIST.md` | Reconcile gates, metrics, controls, risk, completeness and proposed CI. |
+| `docs(area3): finalize report evidence and handover` | `docs/member-c/AREA_3_REPORT.md`, `docs/member-c/AI_USE_RECORD.md`, `docs/member-c/COMMIT_LOG.md`, `docs/member-c/EVIDENCE_REGISTER.md`, `docs/member-c/HANDOVER.md`, `docs/member-c/MANUAL_ACTIONS.md`, `docs/member-c/SCREENSHOT_REGISTER.md`, `docs/member-c/VIVA_PREPARATION.md` | Consolidate individual report, disclosure, exact action checklist, evidence and viva. |
+
+Codex performed final closeout using the configured and effective identity Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`) and verified Git's selected HTTPS account `huzaimamalik`. The exact contribution SHAs, committed paths, blobs, merged-reference checks and publication baseline are in the private closeout archive at `D:/SQE-Project/Private-Evidence-Backup/phase9-final-20261129/phase9-final-closeout-review.zip`. Synchronization and inherited teammate commits are excluded from the contribution count. [Manual publication](MANUAL_ACTIONS.md#final-feature-publication-preflight).

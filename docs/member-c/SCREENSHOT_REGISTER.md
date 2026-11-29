@@ -1,6 +1,6 @@
 # Area 3 manual screenshot register
 
-All seventeen registered PNGs (`A3-F01` through `A3-F17`) were captured personally by the student and embedded byte-for-byte once each in the cumulative Word report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx` (15 pages, SHA-256 `c05426c9bac90eb6a68d4635181e8a2a0004cec8f1b3862054422538ef526b37`). The historical sections below retain the Phase 1–8 capture instructions and verification history; the [completed 17-figure integration record](#manual-screenshot-integration-a3-f05-through-a3-f17) documents the subsequent manual capture session and full 17-figure hash/placement verification. The manual capture sessions and the earlier automated executions are distinct evidence.
+All seventeen registered PNGs (`A3-F01` through `A3-F17`) were captured personally by the student and embedded byte-for-byte once each in the approved screenshot-integration Word report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx` (15 pages, SHA-256 `c05426c9bac90eb6a68d4635181e8a2a0004cec8f1b3862054422538ef526b37`). The historical sections below retain the Phase 1–8 capture instructions and verification history; the [completed 17-figure integration record](#manual-screenshot-integration-a3-f05-through-a3-f17) documents the subsequent manual capture session and full 17-figure hash/placement verification. The manual capture sessions and the earlier automated executions are distinct evidence.
 
 ## Start the manual reproduction
 
@@ -253,3 +253,22 @@ Antigravity verified all seventeen PNG files in `D:\SQE-Project\Area3-Manual-Scr
 | `A3-F17` | `A3-F17-recovery-state-checkpoints.png` | 53,199 | 1632 × 442 | `f5201be1ca179acdc1a08aa05a821d2f346e1c07f6da035acf7c1a551a5a56c6` | `word/media/image17.png` · p13 | E-REC-01 · §8 | Phase 8 `recovery-checkpoints.json` (BE `9e71585b`); read-only PowerShell table of 4 checkpoints and 2 transactions. |
 
 ChatGPT independently reviewed the supplied integration archive and confirmed all seventeen figure placements and captions across the fifteen PDF pages. Twelve of the thirteen new originals matched the decoded pixels of their chat uploads. The archived A3-F17 original is one pixel different in width from its chat upload for an unknown reason. Its visible evidence matched the approved image, and the Word embedding matched the archived PNG byte-for-byte. The review accepted the unused space on page 11 and the need to zoom some terminal figures. Muhammad Huzaima Malik separately confirmed personal review on 29 November 2026.
+
+## Phase 9A cumulative report
+
+The cumulative update adds three Phase 9A pages after the approved historical report. The 18-page render was visually inspected. All fifteen historical pages matched the previous PDF pixel-for-pixel at the same 132 dpi. The updated DOCX SHA-256 is `7acc09fc77227b54b1919c8138e9784b7d9468fe04566017e8601ca0711f7173`. Its PDF render SHA-256 is `32372e8200337a29bee156add569d4a69fee967cd225ed2740fd887d3fec5efd`. The new pages inherit the historical “Through Phase 8” footer. Their section headings identify Phase 9A.
+
+All 17 original screenshot SHA-256 values match the approved baseline and the corresponding Word media entries in the updated file. The document edit appended body content and retained all other package parts, drawing elements, captions, and namespace declarations. The review archive contains the complete 17-row hash verification. No supplemental manual figure is required for this checkpoint. The approved historical Word/PDF bytes are preserved in the private entry backup.
+
+## Phase 9 final cumulative candidate
+
+The one final namespace-preserving update kept the historical text and drawing XML, aside from attaching the first section boundary to the last historical paragraph. The original historical footer was retained and the Phase 9 pages reference a dedicated footer. The final candidate `i243014_HuzaimaMalik_sqe-project.docx` has SHA-256 `dea7b9f8a4dcf454cc14f1845a51e42a188f4daa316c91b04882715447cc2695`. All 17 original file and embedded Word media SHA-256 pairs and caption texts match the Phase 9A values. All filenames and original screenshot bytes remain intact. The pack includes the full 17-pair verification. Isolated PDF profile setup returned WinError 5 before the converter launched. There is no final rendered page count or visual comparison. The untouched Phase 9A Word and its 18-page PDF remain preserved. The candidate is retained in the final checkpoint and review archive.
+
+## Installed final report figure verification
+
+Both approved individual reports were rendered to 20 pages in ChatGPT's final review. The student confirmed personal review and authorized byte-for-byte installation. No deferred figure placeholders remain. All 17 student-captured PNGs in `D:/SQE-Project/Area3-Manual-Screenshots/` retain their registered filenames and hashes. Their bytes match the 17 corresponding `word/media/image*.png` entries in the installed DOCX. The original images and earlier report candidates remain preserved. The page references in the historical table above identify the earlier render.
+
+- Installed Word SHA-256 `ecdf01a6d9b729c545bf5170d9ea537165fd4a839ea410904c5293909b0f3533`.
+- Installed PDF SHA-256 `c8dd6d407aba68489ea6fb68b201b7e8aedbe5bb9975c714ae009d4ae40e9d3f`.
+
+[Report locations and review evidence](EVIDENCE_REGISTER.md#installed-final-individual-report-and-closeout).
