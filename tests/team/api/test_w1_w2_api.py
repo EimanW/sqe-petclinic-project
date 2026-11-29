@@ -166,8 +166,6 @@ def test_path_partitions(api, pet_id, entry, value):
     path = entry["path"].format(**ids)
     payload = DATA["visit"] if path.endswith("/visits") else DATA["pet"]
     before = snapshot(api)
-    if entry["field"] == "ownerId" and value != owner_id and path.endswith("/visits"):
-        pytest.skip("Known ownership defect #9 is tracked via source and team evidence")
     response = api(method, path, **({"json": payload} if method != "get" else {}))
     if value < 0:
         assert response.status_code in (400, 500)
@@ -186,3 +184,25 @@ def test_path_partitions(api, pet_id, entry, value):
         return
     assert snapshot(api) == before
     assert read_pet(api, pet_id) == before[pet_id]
+
+
+@pytest.mark.parametrize("method,suffix,payload_key", [
+    pytest.param("post", "/visits", "visit", id="issue-9"),
+    pytest.param("put", "", "pet", id="issue-10"),
+])
+def test_rejects_unrelated_owner_without_changes(api, pet_id, method, suffix, payload_key):
+    unrelated_owner = "/owners/2"
+    unrelated_before = api("get", unrelated_owner)
+    assert unrelated_before.status_code == 200
+    assert pet_id not in {pet["id"] for pet in unrelated_before.json()["pets"]}
+    owning_before = snapshot(api)
+    pet_before = read_pet(api, pet_id)
+    response = api(method, f"{unrelated_owner}/pets/{pet_id}{suffix}", json=DATA[payload_key])
+    owning_after = snapshot(api)
+    pet_after = read_pet(api, pet_id)
+    unrelated_after = api("get", unrelated_owner)
+    assert response.status_code == 404, response.text
+    assert owning_after == owning_before
+    assert pet_after == pet_before
+    assert unrelated_after.status_code == 200
+    assert unrelated_after.json() == unrelated_before.json()

@@ -13,7 +13,7 @@ Postconditions. Accepted edits persist on the same pet and preserve visit histor
 | A2 | Enter a future birth date, verify the error and unchanged pet, correct the date, save, and verify persistence. |
 | E1 | Keep the future birth date and verify disabled submission plus unchanged pet. |
 | E2 | A vet-only actor receives 403 and the original record stays unchanged. |
-| E3 | A mismatched owner association should be rejected with unchanged state. Defect #10 is documented by source review. |
+| E3 | A mismatched owner association returns 404 with unchanged state. Verified by the post-fix API regression for #10. |
 
 ## UC-4 Manage visit history
 
@@ -29,4 +29,4 @@ Postconditions. Successful visit operations update the displayed and stored hist
 | E1 | Leave the description empty and verify disabled submission and unchanged history. |
 | E2 | A vet-only actor receives 403 when booking and history stays unchanged. |
 
-All ten executable cases passed against the live Angular frontend in Chromium in 28.1 seconds. UC-3 E3 is documented by source review for #10.
+All ten executable Playwright cases passed again against the live Angular frontend after PR #18. UC-3 E3 is covered by the API regression for #10.
