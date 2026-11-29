@@ -96,6 +96,9 @@ jobs:
         working-directory: tests/team/api
         run: |
           pip install -r requirements.txt
+          # boundary dates (birth date max 50 years, no future dates) are relative to today,
+          # so the data is regenerated on the backend's date before every run (see tests/team/api/README.md)
+          python generate_test_data.py
           python -m pytest -rA
 
       # Gate 5: SonarQube Cloud quality gate must pass (waits for the result)
