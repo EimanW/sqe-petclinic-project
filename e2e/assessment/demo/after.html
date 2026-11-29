@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Member C demonstration of accessible naming for a read-only Pet Type field.">
+  <link rel="icon" href="data:,">
+  <title>Edit Pet | Member C accessibility demonstration</title>
+  <style>
+    body { margin: 2rem auto; max-width: 38rem; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+    label { display: block; font-weight: 600; }
+    input { font: inherit; padding: .25rem .5rem; }
+    input:focus-visible { outline: 3px solid #1955a6; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Edit Pet</h1>
+    <p>Member C accessibility demonstration. The existing type is read only.</p>
+    <label for="type1">Type</label>
+    <input id="type1" type="text" value="cat" readonly>
+  </main>
+</body>
+</html>
