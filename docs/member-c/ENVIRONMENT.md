@@ -315,3 +315,11 @@ The assessed loopback backend used Microsoft OpenJDK 21.0.12.1, Maven Wrapper 3.
 ## Phase 8 isolated recovery runtime
 
 Surefire 3.6.1 selected the one Member C test on the same pinned Java/Maven stack. H2 2.5.252 provided a dedicated in-memory database with h2, spring-data-jpa and member-c-recovery active. The real secured server bound to random loopback port 60563. Maven Central filled the missing Surefire dependencies after the initial offline rejection. The final run closed the application and pool. [Recovery runbook](../../tests/team/recovery/README.md) · [Results](PHASE_8_RESULTS.md).
+
+## Phase 9A integrated runtime
+
+The integrated feature revision is 4e4bd3c20cf53f6a09b453f5db0d87323e1e0cdf and common Angular remains 9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe. Reused Java 21.0.12.1, Maven Wrapper 3.3.4, Maven 3.10.0, the Phase 1.3 Maven cache, Node 24.22.3/npm 11.19.1, Angular 22.3.0/TypeScript 6.0.3, Playwright 1.65.1 and its existing Chromium 1255. Python 3.14.0 ran pytest 9.1.1, requests 2.32.5 and PyYAML 6.0.3. The installed k6 OSS 2.2.0 binary and the existing performance protocol were reused. Workload, browser, roles and API used dedicated loopback secured H2 fixtures. Recovery used a separate archived source tree, Maven output path and random loopback port. See the [journal](PHASE_9_EXECUTION_JOURNAL.md) for actual exit codes, conditions and retry evidence.
+
+## Closeout revision scope
+
+Member B reported backend `e245b0a` for the Area 2 rerun. Hosted master `7f289284ee71d81f9d1fb966f078f54b526c6e18` adds PR #19's API tests and documentation, with production, dependencies, Angular, Playwright and workflow configuration unchanged. The integrated assessment and repeat remain attributable to `4e4bd3c` and the pinned Angular checkout. [Runner provenance](PHASE_9_REGRESSION_RESULTS.md#member-b-post-fix-regression-and-hosted-verification).
