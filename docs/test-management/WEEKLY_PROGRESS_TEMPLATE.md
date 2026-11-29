@@ -116,6 +116,16 @@ Cutoff 29 November 2026, Asia/Karachi. This checkpoint compares planned and actu
 | Role matrix | Five of five observed decisions in one scenario | Retain both production-role authority distinctions and the two initial fixture-assumption failures. |
 | Passive workflows | Two of two 201 writes through scoped ZAP. Queue drained | Protect originals and review deployed transport, CORS and headers. |
 | Dependencies | Maven 75 report entries, three unique advisories. npm 569 dependencies, zero returned advisories | Triage bundled Swagger UI/DOMPurify and retain scanner/source limits. |
-| Release and team metrics | HOLD under EC3, #9 and #10 | A/B limitations and proposed effort/coverage inputs remain open. Phase 5/6 independent and student reviews passed; nine manual figures and publication remain pending. |
+| Release and team metrics | HOLD under EC3, #9 and #10 | A/B limitations and proposed effort/coverage inputs remain open. Phase 5/6 independent and student reviews passed. The student published all ten contributions. Nine earlier manual figures remain pending. |
 
 [Phase 5](../member-c/PHASE_5_RESULTS.md) · [Phase 6](../member-c/PHASE_6_RESULTS.md) · [RTM](traceability_matrix.md) · [GQM](GQM_METRICS.md).
+
+## Phase 7 and Phase 8 progress snapshot
+
+| Measure | Actual | Control action or status |
+| --- | --- | --- |
+| Book Visit performance | Four of four comparable runs met their p95/failure limits. 1 VU p95 94.191–97.269 ms and 5 VU p95 112.806–113.833 ms. | Preserve all four runs, frozen protocol and 687/687 stored-state reconciliations. Keep assessment limits separate from canonical exit criteria pending team adoption. |
+| Controlled Add Pet recovery | One test passed. Intended rows 0, 0, 0 and 1. HTTP 500 then HTTP 201. | Preserve the two development failures and committed-state snapshots. Team CI inclusion and instructor durability interpretation remain open. |
+| Release and evidence | EC3 HOLD. C10–C12 scoped verification complete. | Preserve defects #9/#10 and A/B evidence limitations. Phase 7/8 independent ChatGPT review and student personal review passed, with eleven local commits completed under static closeout. Manual publication, 13 deferred figures (A3-F05–F17), registration and attended effort remain pending. |
+
+[Performance](../member-c/PHASE_7_RESULTS.md) · [Recovery](../member-c/PHASE_8_RESULTS.md) · [GQM](GQM_METRICS.md).
