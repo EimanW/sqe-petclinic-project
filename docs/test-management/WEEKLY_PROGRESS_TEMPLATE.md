@@ -1,6 +1,6 @@
 # Weekly progress report template
 
-**Phase 2 closeout revision · 2026-11-29.** Use this template for reporting periods. The initial snapshot records checkpoint 0.3, and the current snapshot records Phase 2. Team reporting dates remain pending.
+**Phase 2 closeout revision · 2026-11-29.** Use this template for reporting periods. The initial snapshot records checkpoint 0.3, and the subsequent snapshots record checkpoint actuals. Team reporting dates remain pending.
 
 ## Reporting period and scope
 
@@ -129,3 +129,28 @@ Cutoff 29 November 2026, Asia/Karachi. This checkpoint compares planned and actu
 | Release and evidence | EC3 HOLD. C10–C12 scoped verification complete. | Preserve defects #9/#10 and A/B evidence limitations. Phase 7/8 independent ChatGPT review and student personal review passed, with eleven local commits completed under static closeout. Manual publication, 13 deferred figures (A3-F05–F17), registration and attended effort remain pending. |
 
 [Performance](../member-c/PHASE_7_RESULTS.md) · [Recovery](../member-c/PHASE_8_RESULTS.md) · [GQM](GQM_METRICS.md).
+
+## Phase 9A progress snapshot
+
+Evidence cutoff 29 November 2026, Asia/Karachi. Team weekly calendar and owner effort confirmations remain pending.
+
+| Planned checkpoint | Actual and variance | Control action |
+| --- | --- | --- |
+| Verify published state and integrate PR #18 | 46 original published C contributions at 8921fd2. One synchronized merge 4e4bd3c with six incoming paths and no conflicts. Both stashes preserved. | C retains entry backup, merge provenance and the unstaged review set. |
+| Retest #9/#10 and integrated workflows | 35/35 ordinary browser passes, including 12 A, 10 B, 10 C, two usability and one role smoke. Both targeted ownership cases returned 404 with unchanged independent snapshots. Matching controls persisted correctly. | B supplies missing UC-3 E3 browser coverage and corrects three stale API skips. B should reconcile #8 and #13 with the actual correction before treating them as cleared. |
+| Rerun B's API suite | Full selection reached the five-minute bound. Fresh targeted retest selected 41 with 33 passes, three skips, five xfails and 85 deselections. Documented pairs 25/30 in this selection. | B labels the two historical browser timings by actual original run artifact and supplies a complete API retest. |
+| Repeat performance and recovery | Three of four latency limits met at 0% unexpected failures, with 591/591 persisted Visits. One isolated recovery test passed with intended counts 0, 0, 0 and 1. | A/C investigate the five-VU failure against the unchanged 750 ms test limit and a quiet run window. Storage durability interpretation remains pending. |
+| Verify hosted gate and current release | PR #18 and master each selected 76 Java cases and passed configured JaCoCo, PIT and Sonar. Eight of eight post-introduction master merges have green hosted runs. EC3 ownership defects cleared. | **HOLD** on P10 latency. A coordinates the proposed additions for CI, including recovery, Member B API, browser and usability. |
+| Prepare independent review | Updated shared basis, draft completion report, cumulative report and manifest. | Student and reviewers verify Phase 9A package, exact AI-use evidence, and personal and academic obligations before final coordination. |
+
+Scoped execution evidence maps to 10/10 FRs and 4/4 BRs. Whole-team intended-oracle coverage, defect density and formal weekly reopen rate remain unmeasured. C and A actual effort remain unavailable. The documented B owner-reported actual is 5.0 h against a 15.67 h manual estimate with an unspecified estimate date, so retain the differing bases.
+
+[Phase 9A regression](../member-c/PHASE_9_REGRESSION_RESULTS.md) · [GQM actuals](GQM_METRICS.md) · [Draft completion report](COMPLETION_REPORT.md).
+
+## Phase 9 final progress snapshot
+
+Cutoff 29 November 2026 PKT. Planned local comparison and recovery evidence were retained and the authorized deviation repeated only the affected five-VU measurement. It passed with p95 210.119 ms against 750 ms, 0/275 unexpected and 275/275 reconciled. Original Phase 9A missed one latency threshold and that deviation remains. Actual control actions were evidence preservation, nine-run raw recalculation, a fresh seeded local repeat with sampled host conditions, authenticated read-only defect reconciliation, and scoped decision/report updates. Careful load isolation and unmodified thresholds are the applied preventive controls. Multi-level CI gating, improved rejection and browser oracles, and richer timing instrumentation if the tail recurs are proposed controls with assigned owners. Group packaging, owner sign-off and a comparable planned-vs-attended effort variance remain pending. Machine time is reported only as runtime. [Metrics](GQM_METRICS.md#phase-9-final-measurement-audit) · [Completion](COMPLETION_REPORT.md).
+
+## Member C closeout snapshot
+
+On 29 November 2026, both independent and student personal reviews were complete and the approved 20-page Word/PDF pair was installed. Member B reported 121 API passes, zero skips, seven xfails, 28/30 pairs and 10/10 executable UC-3/4 Playwright cases. PR #19 incorporates both ownership regressions and removes the stale skips. The exact-master artifact covers the configured Java gate. Post-fix API and browser runner evidence remains with B. B reported 5.0 hours. A and C actuals remain unconfirmed. All three members reported RELEASE, with group approval and packaging pending. [Handover](../member-c/HANDOVER.md#phase-9-final-handover).

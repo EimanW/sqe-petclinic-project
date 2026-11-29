@@ -20,3 +20,23 @@ Report six authenticated accessibility states mapped across all six use cases, o
 ## Phase 7 and Phase 8 measures
 
 Report p95 in milliseconds, completed requests per elapsed measurement second and the semantic unexpected-failure rate against each frozen workload limit. The numerator was zero and the per-run denominators were 58, 58, 286 and 285. Report the four measured executions and their independent state reconciliation separately from unique functional coverage. Recovery is one executed case with four checkpoint counts 0, 0, 0 and 1. Mapping that case to several requirements does not add unrelated functional cases or establish whole-team intended-oracle coverage. The canonical populations remain ten FRs and four BRs. No new production KLOC, defect numerator or issue-event cohort was measured. [Performance results](../member-c/PHASE_7_RESULTS.md) · [Recovery results](../member-c/PHASE_8_RESULTS.md).
+
+## Phase 9A measurements
+
+| Measure | Actual numerator and denominator | Interpretation |
+| --- | --- | --- |
+| Implemented mappings | 10/10 FR and 4/4 BR, 100% each | All fourteen canonical rows retain executable links. A mapped case can still be missing at a required level. |
+| Requirements with scoped execution evidence | 10/10 FR and 4/4 BR, 100% each | Each ID is joined to at least one current hosted or integrated result in the RTM. An executed xfail represents evidence of execution. Exclusions, stale skips and source-only cases do not. |
+| Requirements whose intended oracle is met at all required levels | NOT MEASURED | The exact complete per-ID oracle set remains unapproved and the Area 2 and CI limitations are unresolved. The scoped counts supply no whole-team intended-oracle claim. |
+| Defect density | NOT MEASURED | An approved production LOC baseline, defect numerator and observation period remain unavailable. |
+| Defect reopen rate | NOT MEASURED for the weekly measure | At the Phase 9A issue-event cutoff, four canonical issues had observed closure events and none of those timelines contained a later reopen. No weekly cohort or cutoff was agreed. |
+| Focused API operation coverage | 25/30, 83.33% | One fresh integrated selection of 41, with 33 ordinary passes, five xfails and three skips. The earlier 28/30 result belongs to a different selection. |
+| Book Visit local assessment | 3/4 latency thresholds met, 4/4 failure thresholds met, 591/591 stored Visit reconciliations | One five-VU outcome was 1,721.080 ms against 750 ms. Performance iterations add no canonical requirement IDs. |
+
+[RTM](traceability_matrix.md) · [Phase 9A results](../member-c/PHASE_9_REGRESSION_RESULTS.md).
+
+## Phase 9 final measurement audit
+
+The same 10 FR and four BR identifiers have at least one implemented mapping and at least one scoped current execution result, 100% in both populations. Whole-team intended-oracle coverage is **NOT MEASURED**. It needs an approved complete per-ID case/oracle list, an attributable evidence join and resolution of missing levels and stale cases. Defect density remains **NOT MEASURED**. It needs the agreed period, first-verification dates for confirmed unique in-scope defects, an agreed W1/W2 production path/revision manifest and counted nonblank noncomment KLOC from a pinned tool. Weekly reopen rate remains **NOT MEASURED**. It needs an agreed exact period cutoff, a complete validated in-scope first-closure cohort and subsequent reopen events within the same period. The empty open-issue list is current status evidence with no weekly reopen-rate denominator. A's present 30.83 h estimate and B's 15.67 h estimate and reported 5.0 h actual have different bases. C's draft 84.00 h estimate has no verified student actual. No comparable variance can be computed. The performance repeat contributes one measured workload and its state oracle without extending the canonical ID population. [Final results](../member-c/PHASE_9_FINAL_ASSESSMENT.md).
+
+Member B's latest owner-reported result is 28/30 documented operation/status pairs (93.33%), with 121 passes, zero skips and seven xfails. The source and report were reviewed. No exact-run pytest and Playwright reports were found in the inspected evidence. The independent 25/30 focused run remains a separate historical measurement. B's reported actual effort is 5.0 hours, with comparable scope and date still to confirm. A and C actual hours are unspecified. [Regression provenance](../member-c/PHASE_9_REGRESSION_RESULTS.md#member-b-post-fix-regression-and-hosted-verification).
