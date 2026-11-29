@@ -21,8 +21,8 @@ Run generation on the backend's local date to align relative date boundaries. Us
 
 API coverage is the number of distinct documented path-template, method and status tuples recorded by the suite divided by the number declared in the five-operation contract. The summary identifies unobserved codes. An observed error counts as a response even if its test is an expected failure. Fixture and read-back requests also contribute observations.
 
-The executable path partitions cover numeric IDs and use the freshly created pet ID for the valid nested partition. Malformed-ID and wrong-owner write defects (#9, #10 and #13) are tracked using source review and Area 1 evidence. The suite has strict expected failures for the #8 type-reference error contract and for malformed date binding.
+The executable path partitions cover numeric IDs and use the freshly created pet ID for the valid nested partition. The post-fix regressions for #9 and #10 verify 404 and unchanged Pet and Owner records. Issue #13 remains tracked through source review and Area 1 evidence. The suite has strict expected failures for the #8 type-reference error contract and for malformed date binding.
 
 ## Verified run
 
-The live secured run finished with 116 passed, 3 skipped, and 7 expected failures. API coverage was 93.33% (28 of 30 documented operation/status pairs). Both GET operations lacked an observed 400. Four expected failures covered the integrity response (#8); three covered invalid date binding. The three skipped cases concern the known visit ownership gap. Issues #9, #10 and #13 use source review and Area 1 evidence.
+Before PR #18, the live secured run recorded 116 passed, 3 skipped, and 7 expected failures. After PR #18, the updated suite recorded 121 passed, 7 expected failures, and no skips against backend e245b0a. API coverage was 93.33% (28 of 30 operation/status pairs). Both GET operations lacked an observed 400. Four expected failures covered the integrity response (#8) and three covered invalid date binding.

@@ -10,7 +10,7 @@ The audit compares the five selected operations with the generated OwnersApi and
 | Pet type | The generated DTO validates both nested name and ID. The service resolves the entity by ID, so the canonical stored name comes from the type table. |
 | Visit date | Required ISO date. No past/future limit is specified or enforced. |
 | Error contract | Bean validation maps to 400. The integrity handler maps to 404 and exposes the exception class (#8). Generic advice maps to 500 and exposes the class, as documented for malformed IDs in #13. |
-| Associations | Nested GET uses the owner collection. Source review establishes missing association checks on visit creation and pet update (#9 and #10). The intended 404 contract remains visible. |
+| Associations | Nested GET uses the owner collection. Visit creation and pet update previously lacked consistent association checks (#9 and #10). PR #18 enforces the documented owner-scoped 404, and the API regressions verify unchanged records. |
 | Retry | H2 and the create service provide no duplicate protection. Record two independent returned IDs and read back the owner record. |
 
 The demo contract changes two schema limits for regeneration. Its expectations describe the revised contract. The running backend still uses the original limits.
