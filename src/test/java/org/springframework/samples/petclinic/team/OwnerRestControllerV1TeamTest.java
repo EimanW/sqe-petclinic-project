@@ -2,7 +2,6 @@ package org.springframework.samples.petclinic.team;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 import java.time.LocalDate;
@@ -95,15 +94,17 @@ class OwnerRestControllerV1TeamTest {
     }
 
     // ------- updateOwnersPet: nested if (owner != null) { if (pet != null) } -------
-    // MCC for (O = owner found, P = pet found):
+    // P now means "pet found AMONG THIS OWNER'S pets" (fix for #10, IDOR).
+    // MCC for (O = owner found, P = owner has the pet):
     //   U1 O=T P=T -> 204   U2 O=T P=F -> 404   U3 O=F P=(not evaluated) -> 404
-    // MC/DC: O shown by U1 vs U3, P shown by U1 vs U2.
+    //   U4 regression for #10: pet exists but belongs to another owner -> 404 (P=F)
+    // MC/DC: O shown by U1 vs U3, P shown by U1 vs U2 (and U1 vs U4).
 
     @Test
     @DisplayName("updateOwnersPet U1 (O=T, P=T): 204 and pet updated")
     void updatePet_ownerAndPetFound_204() {
+        owner.addPet(pet);
         when(clinicService.findOwnerById(1)).thenReturn(owner);
-        when(clinicService.findPetById(14)).thenReturn(pet);
         PetFieldsDto dto = new PetFieldsDto();
         dto.setName("Tommy");
         dto.setBirthDate(LocalDate.of(2023, 5, 1));
@@ -119,12 +120,30 @@ class OwnerRestControllerV1TeamTest {
     @Test
     @DisplayName("updateOwnersPet U2 (O=T, P=F): 404 and nothing saved")
     void updatePet_petMissing_404() {
+        owner.addPet(pet);
         when(clinicService.findOwnerById(1)).thenReturn(owner);
-        when(clinicService.findPetById(99)).thenReturn(null);
 
         ResponseEntity<Void> res = controller.updateOwnersPet(1, 99, new PetFieldsDto());
 
         assertThat(res.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        verify(clinicService, never()).savePet(any());
+    }
+
+    @Test
+    @DisplayName("updateOwnersPet U4 (#10 regression): pet of another owner -> 404, pet unchanged, nothing saved")
+    void updatePet_petOfOtherOwner_404() {
+        Owner other = new Owner();
+        other.setId(2);
+        other.addPet(pet);                                   // pet 14 belongs to owner 2
+        when(clinicService.findOwnerById(1)).thenReturn(owner);
+        when(clinicService.findPetById(14)).thenReturn(pet);  // pet exists in the database
+        PetFieldsDto dto = new PetFieldsDto();
+        dto.setName("Hijacked");
+
+        ResponseEntity<Void> res = controller.updateOwnersPet(1, 14, dto);
+
+        assertThat(res.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        assertThat(pet.getName()).isEqualTo("Tom");
         verify(clinicService, never()).savePet(any());
     }
 
@@ -136,7 +155,6 @@ class OwnerRestControllerV1TeamTest {
         ResponseEntity<Void> res = controller.updateOwnersPet(99, 14, new PetFieldsDto());
 
         assertThat(res.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
-        verify(clinicService, never()).findPetById(anyInt());
         verify(clinicService, never()).savePet(any());
     }
 
@@ -169,10 +187,14 @@ class OwnerRestControllerV1TeamTest {
     }
 
     // ---------------- W2: addVisitToOwner ----------------
+    // Same nested shape as updateOwnersPet after the #9 fix:
+    //   V1 O=T P=T -> 201   V2 O=T P=F -> 404   V3 O=F -> 404   V4 #9 regression: pet of another owner -> 404
 
     @Test
-    @DisplayName("addVisitToOwner: 201, visit linked to the given pet id, Location header set")
+    @DisplayName("addVisitToOwner V1: 201, visit linked to the owner's pet, Location header set")
     void addVisit_201() {
+        owner.addPet(pet);
+        when(clinicService.findOwnerById(1)).thenReturn(owner);
         Visit visit = new Visit();
         visit.setId(7);
         when(visitMapper.toVisit(any(VisitFieldsDto.class))).thenReturn(visit);
@@ -183,7 +205,39 @@ class OwnerRestControllerV1TeamTest {
         assertThat(res.getStatusCode()).isEqualTo(HttpStatus.CREATED);
         assertThat(res.getHeaders().getLocation()).hasToString("/api/visits/7");
         verify(clinicService).saveVisit(visit);
-        assertThat(visit.getPet().getId()).isEqualTo(14);
+        assertThat(visit.getPet()).isSameAs(pet);
+    }
+
+    @Test
+    @DisplayName("addVisitToOwner V2: owner has no such pet -> 404, nothing saved")
+    void addVisit_petMissing_404() {
+        owner.addPet(pet);
+        when(clinicService.findOwnerById(1)).thenReturn(owner);
+
+        assertThat(controller.addVisitToOwner(1, 99, new VisitFieldsDto()).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        verify(clinicService, never()).saveVisit(any());
+    }
+
+    @Test
+    @DisplayName("addVisitToOwner V3: unknown owner -> 404, nothing saved")
+    void addVisit_ownerMissing_404() {
+        when(clinicService.findOwnerById(99)).thenReturn(null);
+
+        assertThat(controller.addVisitToOwner(99, 14, new VisitFieldsDto()).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        verify(clinicService, never()).saveVisit(any());
+    }
+
+    @Test
+    @DisplayName("addVisitToOwner V4 (#9 regression): pet of another owner -> 404, nothing saved")
+    void addVisit_petOfOtherOwner_404() {
+        Owner other = new Owner();
+        other.setId(2);
+        other.addPet(pet);                                   // pet 14 belongs to owner 2
+        when(clinicService.findOwnerById(1)).thenReturn(owner);
+        when(clinicService.findPetById(14)).thenReturn(pet);
+
+        assertThat(controller.addVisitToOwner(1, 14, new VisitFieldsDto()).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        verify(clinicService, never()).saveVisit(any());
     }
 
     // ---------------- Owner CRUD (rest of the class) ----------------
