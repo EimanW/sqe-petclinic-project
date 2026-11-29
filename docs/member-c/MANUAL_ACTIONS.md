@@ -1,6 +1,6 @@
 # Member C manual actions
 
-Phases 1 through 4 are published. The Phase 3/4 sequence ends at `aea2c1f990318285bf4fbf2cabd940a8580868b4`. Phases 5 and 6 passed independent supplied-artifact review and student personal review, with ten local contribution commits completed under static closeout. Manual publication of the ten commits, nine deferred figures (A3-F05 through A3-F13) and attended effort remain with the student.
+Phases 0 through 8 are complete, reviewed and published (`e09c6ae5944f7bd03cae978eaaaf2f3549dd4528`, 44 original published Member C contributions). All thirteen deferred screenshots (`A3-F05` through `A3-F17`) have now been personally captured by Muhammad Huzaima Malik, individually visually reviewed by ChatGPT, and integrated into the 15-page cumulative Word report (`c05426c9...`). ChatGPT passed the independent review of the supplied integration archive and the student confirmed personal review. Remaining student/team actions include manual publication of the two documentation closeout commits, attended effort (`MA-08`), instructor durability interpretation and BSE-5A registration proof (`MA-09`), remaining verbatim prompt recovery and final layout review (`MA-10`), and Phase 9 team consolidation/viva/packaging (`MA-11`).
 
 | ID and checkpoint | Purpose and prerequisite | Instructions and expected result | Evidence to return | Impact and status |
 | --- | --- | --- | --- | --- |
@@ -224,15 +224,17 @@ git rev-list --left-right --count "HEAD...origin/$feature"
 
 ## Phase 7 and Phase 8 review, deferred figures and manual publication preflight
 
-MA-02 Phase 5/6 publication was verified at `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. ChatGPT passed the independent supplied-artifact review (`phase78-independent-review.zip`, 176 manifest-matched entries), Muhammad Huzaima Malik confirmed personal review, and Antigravity completed static closeout and the eleven authorized local contribution commits (`COMMIT_LOG.md#authorized-phase-7-and-phase-8-contributions`). Follow the figure commands for `A3-F05` through `A3-F17` in the [figure register](SCREENSHOT_REGISTER.md#phase-7-and-phase-8-deferred-figures) during the consolidated student capture session. MA-08 still needs actual attended effort. MA-09 still needs instructor storage interpretation and BSE-5A registration/date evidence. MA-10 still needs remaining verbatim prompt recovery, personal final-layout verification (Phase 9) and restricted instructor evidence arrangements. Phase 9 remains unstarted.
+MA-02 Phase 5/6 publication was verified at `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`, and Phase 7/8 publication was subsequently verified at `e09c6ae5944f7bd03cae978eaaaf2f3549dd4528`. ChatGPT passed the independent supplied-artifact review (`phase78-independent-review.zip`, 176 manifest-matched entries), Muhammad Huzaima Malik confirmed personal review, and Antigravity completed static closeout and the eleven local contribution commits (`COMMIT_LOG.md#authorized-phase-7-and-phase-8-contributions`). Subsequently, Muhammad Huzaima Malik personally captured all 13 deferred screenshots (`A3-F05` through `A3-F17`), ChatGPT visually approved each screenshot individually, and Antigravity integrated them into the 15-page cumulative Word report (`SCREENSHOT_REGISTER.md#manual-screenshot-integration-a3-f05-through-a3-f17`). MA-08 still needs actual attended effort. MA-09 still needs instructor storage interpretation and BSE-5A registration/date evidence. MA-10 still needs remaining verbatim prompt recovery, personal final-layout verification (Phase 9) and restricted instructor evidence arrangements. Phase 9 remains unstarted.
 
-Run this in PowerShell immediately before the student-controlled manual push of the eleven Phase 7/8 local commits. The Git helper response stays in memory and only the authenticated login is printed. Stop if any prerequisite fails.
+## Manual screenshot closeout publication
+
+Run this in PowerShell immediately before publishing the two local documentation commits. Compare the printed commit metadata and paths with the verified closeout archive and the [contribution references](HANDOVER.md#manual-screenshot-closeout-contributions). The credential helper response stays in memory, and only the authenticated login is printed. Stop if a check fails.
 
 ```powershell
 Set-Location -LiteralPath 'D:\SQE-Project\sqe-petclinic-project'
 $feature = 'feat/area3-24i-3014'
 $url = 'https://github.com/EimanW/sqe-petclinic-project.git'
-$published = '9e71585bf6163919b5fb89a6e5ffd59e3ae62828'
+$published = 'e09c6ae5944f7bd03cae978eaaaf2f3549dd4528'
 $identity = 'Muhammad Huzaima Malik <i243014@isb.nu.edu.pk>'
 if ((git branch --show-current) -cne $feature -or
     (git remote get-url origin) -cne $url -or
@@ -245,12 +247,12 @@ if ((git branch --show-current) -cne $feature -or
     throw 'Unexpected branch, origin, identity or worktree state.'
 }
 if ((git rev-parse "refs/remotes/origin/$feature") -cne $published -or
-    (git rev-list --left-right --count "HEAD...origin/$feature") -cne "11`t0") {
+    (git rev-list --left-right --count "HEAD...origin/$feature") -cne "2`t0") {
     throw 'The local branch or tracking baseline differs from the closed-out checkpoint.'
 }
 $head = git rev-parse HEAD
-git log --reverse --format='%H %an <%ae> %cn <%ce> %s' "$published..$head"
-# Verify all eleven commits match the closeout chain in COMMIT_LOG.md before pushing.
+git log --reverse --format='%H %P %an <%ae> %cn <%ce> %s' --name-only "$published..$head"
+# Verify both commits against the closeout archive before pushing.
 
 & {
     $stored = @{}
