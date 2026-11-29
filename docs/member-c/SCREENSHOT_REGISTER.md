@@ -184,3 +184,44 @@ The prior seven-page file was backed up byte-for-byte at SHA-256 `efca562f277b7d
 ## Phase 5 and Phase 6 review closeout
 
 Following the passing independent supplied-artifact review and student personal review confirmation, static closeout updated only the §11 review-status and AI-use provenance sentence in `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`, preserving all results, tables, formatting, four embedded PNGs and nine deferred placeholders (`A3-F05` through `A3-F13`). The resulting nine-page Word report has SHA-256 `b3abc4a157cc4bc52e45a08384a778abf12000784cbc6d5af082c1acf9491a88` and is also backed up privately as `phase56-closeout.docx`. LibreOffice PDF export and Windows page rasterization confirmed 9 pages total: pages 1–7 and 9 matched the reviewed renders byte-for-byte, page 8 reflects only the updated §11 provenance text, A3-F01–F04 remain on pages 2–4 with unchanged embedded media SHA-256 hashes, A3-F05–F07 remain pending on page 5, A3-F08–F10 remain pending on page 6 and A3-F11–F13 remain pending on page 7. No manual figures were captured in this closeout.
+
+## Phase 7 and Phase 8 deferred figures
+
+A3-F05 through A3-F13 remain pending. A3-F14 through A3-F17 are **PENDING STUDENT MANUAL CAPTURE AND INSERTION.** Use the preserved evidence below. All four new figures use backend revision `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. Capture from PowerShell or a plain-text viewer. No browser navigation or live services are needed. Close the viewer on completion. Keep filesystem usernames, unrelated windows and any authentication material outside the capture. Save new figures under `D:/SQE-Project/Area3-Manual-Screenshots/`.
+
+| Figure and placement | Exact source and visible content | Filename and caption |
+| --- | --- | --- |
+| A3-F14 · §7 · E-PERF-01–05 | `phase-7/performance-comparison.csv`, a derived comparison from the four original `p7-91db27e8f5ad-01` through `-04` k6 OSS 2.2.0 runs. Show the 1/1/5/5 VUs, measured seconds, p95 ms, req/s, failure percentage and thresholds. | `A3-F14-performance-comparison.png` · Four-run performance comparison against the frozen p95 and failure limits. |
+| A3-F15 · §7 · E-PERF-04 | `phase-7/p7-91db27e8f5ad-03/k6.stdout.log`, original k6 OSS 2.2.0 output. Show the threshold block, p95 112.81 ms, failure 0.00%, five VUs, 286 completions and zero interruptions. | `A3-F15-k6-five-vu-output.png` · Original five-VU k6 output shows the completed workload, p95, threshold outcomes and zero interruptions. |
+| A3-F16 · §8 · E-REC-01 | `phase-8/r8-20261129-03/maven.stdout.log`, original Maven 3.10.0 / Surefire 3.6.1 output. Show one test, zero failures/errors/skips, 31.80 s and BUILD SUCCESS. | `A3-F16-recovery-runner.png` · Original Surefire output shows the one executed recovery test and its result. |
+| A3-F17 · §8 · E-REC-01 | `phase-8/recovery-checkpoints.json`, verified view of four original H2 2.5.252 JDBC snapshots from `r8-20261129-03` and their transaction observations. Show 0/0/0/1 intended rows, rollback for ID 14 and commit for ID 15, with zero orphan counts. | `A3-F17-recovery-state-checkpoints.png` · Four committed-state checkpoints show the rollback, restored baseline and exactly one intended Pet after replay. |
+
+```powershell
+$root = 'D:/SQE-Project/Private-Evidence-Backup/phase78-20261129-120824'
+
+# A3-F14. Widen the terminal until all columns are visible.
+Import-Csv (Join-Path $root 'phase-7/performance-comparison.csv') | Select-Object @{n='Run';e={$_.run.Substring($_.run.Length-2)}}, @{n='VUs';e={$_.targetVus}}, @{n='Seconds';e={'{0:F3}' -f [double]$_.measuredSeconds}}, @{n='Requests';e={$_.completedRequests}}, @{n='p95 ms';e={'{0:F3}' -f [double]$_.p95Ms}}, @{n='Req/s';e={'{0:F3}' -f [double]$_.completedPerSecond}}, @{n='Fail %';e={$_.unexpectedPercent}}, @{n='Limits passed';e={$_.latencyThresholdPassed -eq 'True' -and $_.failureThresholdPassed -eq 'True'}} | Format-Table -AutoSize
+
+# A3-F15. Original threshold verdicts and final workload lines.
+$k6 = Join-Path $root 'phase-7/p7-91db27e8f5ad-03/k6.stdout.log'
+Get-Content -Encoding UTF8 $k6 | Select-String 'THRESHOLDS' -Context 0,7
+Get-Content -Encoding UTF8 $k6 -Tail 5
+
+# A3-F16. Filter the original Maven output without editing the log.
+Get-Content (Join-Path $root 'phase-8/r8-20261129-03/maven.stdout.log') | Select-String 'Tests run:|BUILD SUCCESS|Total time:' | ForEach-Object Line
+
+# A3-F17. Select the fields from the recorded state comparison.
+$rec = Get-Content -Encoding UTF8 (Join-Path $root 'phase-8/recovery-checkpoints.json') -Raw | ConvertFrom-Json
+$rec.checkpoints | Format-Table snapshot,intended,owners,pets,visits,orphanPets,orphanVisits -AutoSize
+$rec.transactions | Format-Table insertedId,rowsVisibleBeforeCompletion,faultEnabled,completion -AutoSize
+```
+
+For a separate reproduction, use the [performance runbook](../../tests/team/performance/README.md) or [recovery runbook](../../tests/team/recovery/README.md) with a new private run directory. Label any image from that session as a reproduction. Its runner manages its own checkpoint service cleanup.
+
+## Phase 7 and Phase 8 cumulative Word verification
+
+The same Word path holds the ten-page report (SHA-256 `b1a3f730cc9ae831824c872d6c8e26eb02b94f92a541903f37cc3a145548d13a`). The prior nine-page bytes are preserved as `phase56-reviewed.docx` in the new private checkpoint. All ten pages were exported with LibreOffice and visually reviewed after Windows page rasterization. Earlier original A3-F01–F04 files and their embedded PNGs matched byte-for-byte before and after the edit. Only the document body and footer XML changed. A3-F05–F13 remain on pages 5–7 and A3-F14–F17 remain deferred on page 8. [Cumulative Markdown](AREA_3_REPORT.md).
+
+## Phase 7 and Phase 8 review closeout
+
+Following the passing independent supplied-artifact review (`phase78-independent-review.zip`, 176 manifest-matched entries) and student personal review confirmation, static closeout updated only the §11 review-status and AI-use provenance sentence in `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`, preserving all results, tables, formatting, four embedded PNGs, 17 figure captions and 13 deferred placeholders (`A3-F05` through `A3-F17`). The reviewed ten-page report (`b1a3f730cc9ae831824c872d6c8e26eb02b94f92a541903f37cc3a145548d13a`) is preserved privately at `D:\SQE-Project\Private-Evidence-Backup\phase78-20261129-120824\report\phase78-reviewed.docx`. The updated ten-page closeout Word report has SHA-256 `36f579cd6f7a0cf2590d640d7dbf19b449c2fac73a12e3164daf0c1a851e9398` and is backed up privately as `phase78-closeout.docx`. All four original PNGs and embedded Word media SHA-256 hashes remain unchanged. No manual figures were captured in this closeout.

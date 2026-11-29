@@ -2,7 +2,7 @@
 
 **Muhammad Huzaima Malik · 24I-3014 · BSE-5A**
 
-SE3002 · Member C · Results through Phase 6 · 29 November 2026
+SE3002 · Member C · Results through Phase 8 · 29 November 2026
 
 The secured Spring PetClinic REST and common Angular pairing supports Add Pet and Book Visit. After PR #15, two fresh-seed runs passed their 12 selected cases. PR #16 added browser-visible vet rejection checks and the final independent selection passed 12 cases in 33.712 s. Phases 1 and 2 are published. Phase 2 integrated PR #17 and specified ten Member C browser flows. Phase 3 passed all ten flows, and Phase 4 passed both usability tasks. Release remains **HOLD** under EC3. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression) · [Phase 3](PHASE_3_RESULTS.md) · [Phase 4](PHASE_4_RESULTS.md).
 
@@ -132,11 +132,37 @@ OWASP Dependency-Check 13.0.0 assessed 75 report entries with test scope skipped
 
 ## 7 Performance and load testing
 
-Phase 7 proposes Book Visit as the measured operation and four matched k6 runs. Approve p95 and unexpected-failure thresholds before execution.
+Phase 7 measured Owner-scoped W2 Book Visit POST against the Pet created in W1. One simulated user represents interactive booking, with a p95 budget of 500 ms. Five concurrent simulated users have a 750 ms budget to allow for modest write contention. Unexpected failures must stay strictly below 1% in both workloads. The student approved these limits before measurement. The four runs used the same secured H2 build and a one-second think time per user. [Frozen protocol](../../tests/team/performance/PROTOCOL.md).
+
+| Run | VUs | Seconds | Requests | Successes | Failures | Failure % | p95 ms | Req/s | Thresholds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| R1 | 1 | 62.000 | 58 | 58 | 0 | 0.00% | 97.269 | 0.935 | Pass |
+| R2 | 1 | 62.000 | 58 | 58 | 0 | 0.00% | 94.191 | 0.935 | Pass |
+| R3 | 5 | 62.003 | 286 | 286 | 0 | 0.00% | 112.806 | 4.613 | Pass |
+| R4 | 5 | 62.000 | 285 | 285 | 0 | 0.00% | 113.833 | 4.597 | Pass |
+
+All four runs began with the same synthetic data, Owner 1, W1 Pet 14 and three warm-up Visits. Results reconcile 687 of 687 successful responses to unique stored Visits with the expected associations. Earlier and unrelated records were preserved. Throughput rose about 4.92 times at five VUs, with p95 remaining below both limits and zero unexpected failures. C10 and C11 pass for this paced local H2 workload. Production-scale capacity and the source of the latency change remain unmeasured. P10 and P6 remain on the risk register. [Phase 7 results and evidence](PHASE_7_RESULTS.md).
+
+**Figure A3-F14.** Four-run performance comparison against the frozen p95 and failure limits. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F15.** Original five-VU k6 output shows the completed workload, p95, threshold outcomes and zero interruptions. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
 
 ## 8 Failure and recovery testing
 
-Phase 1.2 confirmed an H2 marker returned HTTP 201, could be independently read, and returned 404 on the fresh JVM with the original seed restored. Phase 8 plans a controlled Add Pet failure and one retry, with four state snapshots and exactly one intended final record. B observed that two accepted identical POSTs create two records. The instructor's storage durability interpretation and the assessed recovery remain pending.
+Phase 8 exercised Add Pet through the secured HTTP operation on isolated H2. The test-only fault let the real repository insert Pet 14 inside the service transaction and then threw a temporary resource exception before commit. The API returned HTTP 500 and the transaction callback reported rollback. Independent autocommit JDBC snapshots established the committed state before replay.
+
+| Checkpoint | Intended rows | Persisted observation |
+| --- | ---: | --- |
+| Initial | 0 | Owner 1 retained seeded Pet Leo. Ten Owners, 13 Pets and four Visits. |
+| After fault | 0 | HTTP 500, one injected fault and rollback. The baseline matched. |
+| Restored | 0 | The real repository read Leo again and the baseline matched. |
+| After one retry | 1 | HTTP 201 and scoped GET 200 for Pet 15. Exactly one intended Pet under Owner 1. |
+
+C12 passed. The retry stored the required name, birth date, type and Owner association. All existing rows were preserved, with zero duplicates and orphans. Member B observed that two accepted identical Pet POSTs produce two records. Controlled replay requires independent proof of no first commit. The database state persists within the isolated H2 lifetime. Phase 1.2 showed the marker returned 404 after JVM restart and the seed was restored. Instructor durability interpretation and team CI selection remain open. [Phase 8 results and evidence](PHASE_8_RESULTS.md).
+
+**Figure A3-F16.** Original Surefire output shows the one executed recovery test and its result. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F17.** Four committed-state checkpoints show the rollback, restored baseline and exactly one intended Pet after replay. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
 
 ## 9 Defects and findings
 
@@ -152,11 +178,15 @@ Windows x64, PowerShell 5.1, Git for Windows 2.51.2, Microsoft OpenJDK 21.0.12.1
 
 Phases 5 and 6 added isolated Lighthouse 13.6.0, axe-core 4.14.1 and Puppeteer Core 25.19.0, standalone ZAP 2.17.0 and Dependency-Check Maven 13.0.0. [Assessment runbook](../../e2e/assessment/README.md).
 
+Phase 7 used Grafana k6 OSS 2.2.0 and Python 3.14.0 with psutil 7.2.2. Phase 8 used Maven Surefire 3.6.1, Spring Boot 4.2.0 and H2 2.5.252. [Performance runbook](../../tests/team/performance/README.md) · [Recovery runbook](../../tests/team/recovery/README.md).
+
 ## 11 AI use record
 
 OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review and published Phase 2. Codex implemented and exercised the Phase 3 and Phase 4 scripts and updated the records. ChatGPT's independent review of the supplied artifacts passed. The student confirmed personal review. Three figures await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
 
 Antigravity resumed the historical Phase 3/4 closeout, installed the reviewed report and executed the seven authorized local contributions. The student published those commits. OpenAI Codex executed Phases 5 and 6, including tool setup, test scripts and run diagnosis, the owned demonstration, security and dependency interpretation, evidence preservation and cumulative documentation. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and ten authorized local commits. Figures A3-F05 through A3-F13 await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
+
+For Phases 7 and 8, OpenAI Codex implemented and ran the paced workload, verified state and measurements, implemented the isolated fault and recovery test, and assembled the private evidence, management records and cumulative reports. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and eleven authorized local commits. Figures A3-F14 through A3-F17 also await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
 
 ## Appendix A Member C use case specifications
 
@@ -185,4 +215,4 @@ Member B reported 116 API passes, 3 skips and 7 expected failures with 93.33% AP
 
 ## Appendix C Interim test completion position
 
-Member A reports EC1 and EC2 met (P1/P2), EC3 unmet (P3/P4), EC4 met with deviation and EC5 met. **HOLD** under EC3 for #9 and #10. Member C verified the environment, normal W1/W2, selected PR #15/#16 cases and scoped Phases 3 through 6. Open findings, team browser and CI coverage, storage durability, performance and recovery remain pending. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
+Member A reports EC1 and EC2 met (P1/P2), EC3 unmet (P3/P4), EC4 met with deviation and EC5 met. **HOLD** under EC3 for #9 and #10. Member C verified the environment, normal W1/W2, selected PR #15/#16 cases and scoped Phases 3 through 8. Local performance limits and controlled recovery passed. Open findings, team browser and CI coverage and storage durability interpretation remain pending. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
