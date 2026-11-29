@@ -41,4 +41,13 @@ The independent supplied-artifact review passed and the student confirmed person
 | 2026-11-29 | 5 | Six authenticated states covering all six use cases. The owned label demonstration improved Lighthouse Accessibility 86 to 100 and cleared the critical axe label violation. | MIS findings and three manual review checks remain open. [Phase 5 results](PHASE_5_RESULTS.md) |
 | 2026-11-29 | 6 | Five role decisions passed. ZAP captured both writes and finished its queue. Maven and npm scans completed. | Review passive alerts and the three embedded DOMPurify advisories. [Phase 6 results](PHASE_6_RESULTS.md) |
 
-ChatGPT passed the independent supplied-artifact review, the student confirmed personal review, and Antigravity completed static closeout and the ten authorized local commits. Manual publication and deferred figures A3-F05 through A3-F13 remain pending. Release stays **HOLD** under EC3. Phases 7 and 8 remain unstarted. [Handover](HANDOVER.md) · [Commit log](COMMIT_LOG.md).
+ChatGPT passed the independent supplied-artifact review, the student confirmed personal review, and Antigravity completed static closeout and the ten authorized local commits. The student manually published the ten Phase 5/6 contributions at `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. Local, tracking and hosted feature refs matched at Phase 7/8 entry. Figures A3-F05 through A3-F13 remain pending. Release stays **HOLD** under EC3. [Handover](HANDOVER.md) · [Commit log](COMMIT_LOG.md).
+
+## Phase 7 and Phase 8 checkpoint
+
+| Date | Phase | Verified execution | Open action |
+| --- | --- | --- | --- |
+| 2026-11-29 | 7 | All four local performance runs met the prior limits. 687/687 persisted Visits reconciled. | Formal team adoption of scoped thresholds remains pending. [Phase 7 results](PHASE_7_RESULTS.md) |
+| 2026-11-29 | 8 | One isolated JUnit case passed. Real insert rollback, restored baseline and one successful retry verified. | Instructor durability interpretation and team CI insertion remain pending. [Phase 8 results](PHASE_8_RESULTS.md) |
+
+ChatGPT passed the independent supplied-artifact review (`phase78-independent-review.zip`, 176 manifest-matched entries), the student confirmed personal review, and Antigravity completed static closeout and the eleven authorized local contribution commits using the student's Git identity without modifying reviewed technical sources or rerunning suites. Manual publication, 13 deferred figures (`A3-F05` through `A3-F17`), BSE-5A registration evidence and student attended effort remain pending. Release stays **HOLD** under EC3 for defects #9 and #10. Phase 9 remains unstarted and requires new authorization. [Handover](HANDOVER.md) · [Commit log](COMMIT_LOG.md).

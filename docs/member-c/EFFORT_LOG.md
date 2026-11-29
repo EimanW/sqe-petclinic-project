@@ -88,3 +88,7 @@ The student confirmed personal review during the consolidated closeout on 29 Nov
 ## Phase 5 and Phase 6 checkpoint
 
 Assessments ran on 29 November 2026. The final Playwright role run took 10.872 s and the successful Maven bulk-feed audit took 4 min 24 s. These are tool-reported machine durations. The student confirmed personal review and authorized the ten-commit local closeout on 29 November 2026; the approval supplied no attended-hour figures. Student attended hours, approved estimates and actual-versus-estimate variance remain pending. Static closeout and Git commit execution are not student attended effort. [Execution journal](PHASE_5_6_EXECUTION_JOURNAL.md).
+
+## Phase 7 and Phase 8 recorded work
+
+Codex ran the four measured local performance executions and the isolated recovery assessment. The elapsed machine timings are preserved with each execution. The student confirmed personal review and authorized the eleven-commit local closeout on 29 November 2026; the confirmation supplied no attended-hour figures. Static closeout and Git commit execution are not student attended effort. Attended student effort and any estimate variance remain unverified. Record attended capture and Phase 9 work when the student supplies actuals. [Execution journal](PHASE_7_8_EXECUTION_JOURNAL.md).

@@ -168,6 +168,50 @@ The published Phase 3/4 ref `aea2c1f990318285bf4fbf2cabd940a8580868b4` is the fi
 | 7 | `cc4297be0ee6cda84a1c8b4515181e120bcd89ca` | `d1b3abec2cd34b2b0c791472066701e874dc9e86` | `docs(area3): record passive security and dependency findings` | 1 |
 | 8 | `1fe882827f8757fad4a4194fe34b1631ec526080` | `cc4297be0ee6cda84a1c8b4515181e120bcd89ca` | `docs(test-management): map accessibility and role assessment evidence` | 5 |
 | 9 | `35a1e93114561d06861609f64ef1fb0ac35de806` | `1fe882827f8757fad4a4194fe34b1631ec526080` | `docs(area3): update assessment acceptance and cumulative evidence` | 5 |
-| 10 | The commit containing this closeout record | `35a1e93114561d06861609f64ef1fb0ac35de806` | `docs(area3): finalize Phase 5 and Phase 6 review handover` | 14 |
+| 10 | `9e71585bf6163919b5fb89a6e5ffd59e3ae62828` | `35a1e93114561d06861609f64ef1fb0ac35de806` | `docs(area3): finalize Phase 5 and Phase 6 review handover` | 14 |
 
 Resolve the tenth commit's SHA using `git log --first-parent -1 --format=%H feat/area3-24i-3014 -- docs/member-c/COMMIT_LOG.md`. At local closeout the branch contains 33 original Member C contributions and is ten ahead and zero behind the verified published tip `aea2c1f990318285bf4fbf2cabd940a8580868b4`. [Manual publication checks](MANUAL_ACTIONS.md#phase-5-and-phase-6-review-figures-and-manual-publication-preflight).
+
+## Published Phase 5 and Phase 6 baseline
+
+The student manually published the ten contributions from aea2c1f990318285bf4fbf2cabd940a8580868b4 to 9e71585bf6163919b5fb89a6e5ffd59e3ae62828. At Phase 7/8 entry the local, tracking and hosted refs matched, with zero ahead/behind and 33 original Member C contributions. This publication record accompanies current work. The prior local series and separate historical Antigravity attribution are recorded above.
+
+## Authorized Phase 7 and Phase 8 contributions
+
+On 29 November 2026 (Asia/Karachi), ChatGPT passed the independent supplied-artifact review (`phase78-independent-review.zip`, 176 manifest-matched entries), Muhammad Huzaima Malik confirmed personal review, and Antigravity was authorized to perform final documentation reconciliation, targeted static validation and these exact eleven local contributions across the 34 reviewed paths. The published base is `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. Manual publication is pending.
+
+| Order and authorized subject | Exact staging paths | Purpose |
+| --- | --- | --- |
+| 1 · `docs(area3): freeze Book Visit workload and run protocol` | `tests/team/performance/PROTOCOL.md`, `tests/team/performance/README.md` | Scope, predeclared targets and setup. |
+| 2 · `test(area3): implement paced k6 Book Visit workload` | `tests/team/performance/book-visit.js` | Timed operation, semantic failure classification and request tags. |
+| 3 · `test(area3): automate performance reset and state reconciliation` | `tests/team/performance/run_book_visit.py`, `tests/team/performance/verify_run.py` | Secured seed and W1 setup, process ownership, raw metrics and independent readback. |
+| 4 · `docs(area3): record four measured Book Visit outcomes` | `docs/member-c/PHASE_7_RESULTS.md` | Measured metrics, state reconciliation and comparability. |
+| 5 · `test(area3): isolate the recovery profile and repository fault` | `src/test/resources/application-member-c-recovery.properties`, `src/test/java/org/springframework/samples/petclinic/teamrecovery/MemberCRecoveryFaultConfiguration.java` | Dedicated datasource and real-write fault at the service boundary. |
+| 6 · `test(area3): verify Add Pet rollback and one replay` | `src/test/java/org/springframework/samples/petclinic/teamrecovery/MemberCAddPetRecoveryTest.java` | Actual HTTP operation, four independent snapshots and exactly-one committed row. |
+| 7 · `docs(area3): record Add Pet recovery execution evidence` | `docs/member-c/PHASE_8_RESULTS.md` | Runner outcomes, failure and restore evidence and scope limits. |
+| 8 · `docs(area3): document isolated recovery reproduction` | `tests/team/recovery/README.md` | Pinned tool selection, command and persisted output instructions. |
+| 9 · `docs(test-management): trace local performance and recovery evidence` | `docs/test-management/traceability_matrix.csv`, `docs/test-management/traceability_matrix.md`, `docs/test-management/TEST_PLAN.md`, `docs/test-management/GQM_METRICS.md`, `docs/test-management/WEEKLY_PROGRESS_TEMPLATE.md` | Canonical mappings and actual scoped outcomes with historical evidence retained. |
+| 10 · `docs(area3): update assessment acceptance and reporting` | `docs/member-c/AREA_3_REPORT.md`, `docs/member-c/AREA_3_ASSESSMENT_PLAN.md`, `docs/member-c/REQUIREMENTS_CHECKLIST.md`, `docs/member-c/EVIDENCE_REGISTER.md`, `docs/member-c/SCREENSHOT_REGISTER.md` | Cumulative assessment, evidence mapping and deferred capture instructions. |
+| 11 · `docs(area3): prepare Phase 7 and 8 review handover` | `docs/member-c/README.md`, `docs/member-c/HANDOVER.md`, `docs/member-c/PROJECT_CONTRACT.md`, `docs/member-c/IMPLEMENTATION_PLAN.md`, `docs/member-c/PROGRESS.md`, `docs/member-c/COMMIT_LOG.md`, `docs/member-c/DECISIONS.md`, `docs/member-c/EFFORT_LOG.md`, `docs/member-c/ENVIRONMENT.md`, `docs/member-c/AI_USE_RECORD.md`, `docs/member-c/MANUAL_ACTIONS.md`, `docs/member-c/VIVA_PREPARATION.md`, `docs/member-c/PHASE_7_8_EXECUTION_JOURNAL.md` | Publication, provenance, confirmation boundaries and portable continuation. |
+
+Private Word files, original screenshots, prompts, credentials, tool caches and raw performance/recovery originals remain outside Git.
+
+## Local Phase 7 and Phase 8 commit chain
+
+The published Phase 5/6 ref `9e71585bf6163919b5fb89a6e5ffd59e3ae62828` is the first parent of this eleven-commit series. Configured and effective author and committer for every contribution are Muhammad Huzaima Malik (`i243014@isb.nu.edu.pk`). The selected HTTPS credential authenticated as `huzaimamalik` via GitHub's user API during closeout. Antigravity performed static closeout and executed the eleven authorized local commits using the student's identity without modifying reviewed technical sources or rerunning application suites.
+
+| Order | Local commit | Parent | Subject | Paths |
+| --- | --- | --- | --- | ---: |
+| 1 | `0bffb4eb3461541d97a6c74131d309384188d590` | `9e71585bf6163919b5fb89a6e5ffd59e3ae62828` | `docs(area3): freeze Book Visit workload and run protocol` | 2 |
+| 2 | `f9ee26df1299fb19642f1d18615ff4a13853fae2` | `0bffb4eb3461541d97a6c74131d309384188d590` | `test(area3): implement paced k6 Book Visit workload` | 1 |
+| 3 | `aa37b56391eda56fa49c8b71c5a9a390b4dc9402` | `f9ee26df1299fb19642f1d18615ff4a13853fae2` | `test(area3): automate performance reset and state reconciliation` | 2 |
+| 4 | `1f74f1991871c028068b771daa22a80edd770593` | `aa37b56391eda56fa49c8b71c5a9a390b4dc9402` | `docs(area3): record four measured Book Visit outcomes` | 1 |
+| 5 | `c77af951221acb1e8b6c0d7562ed532c0a96a7cb` | `1f74f1991871c028068b771daa22a80edd770593` | `test(area3): isolate the recovery profile and repository fault` | 2 |
+| 6 | `7a45c7c91e49b2e244f684c94f57c334d52edbc4` | `c77af951221acb1e8b6c0d7562ed532c0a96a7cb` | `test(area3): verify Add Pet rollback and one replay` | 1 |
+| 7 | `4326128e613bdd8541c94456c526069cecfbcd25` | `7a45c7c91e49b2e244f684c94f57c334d52edbc4` | `docs(area3): record Add Pet recovery execution evidence` | 1 |
+| 8 | `b86127cf31dcf74d12c85b6023d65a23a3bfe4d8` | `4326128e613bdd8541c94456c526069cecfbcd25` | `docs(area3): document isolated recovery reproduction` | 1 |
+| 9 | `1e1376fa65d8e6fa20408a8293f65859946fb183` | `b86127cf31dcf74d12c85b6023d65a23a3bfe4d8` | `docs(test-management): trace local performance and recovery evidence` | 5 |
+| 10 | `c9c1ec37d45b83171580f1a2a26b8b9041f781e4` | `1e1376fa65d8e6fa20408a8293f65859946fb183` | `docs(area3): update assessment acceptance and reporting` | 5 |
+| 11 | The commit containing this closeout record | `c9c1ec37d45b83171580f1a2a26b8b9041f781e4` | `docs(area3): prepare Phase 7 and 8 review handover` | 13 |
+
+Resolve the eleventh commit's SHA using `git log --first-parent -1 --format=%H feat/area3-24i-3014 -- docs/member-c/COMMIT_LOG.md`. At local closeout the branch contains 44 original Member C contributions and is eleven ahead and zero behind the verified published tip `9e71585bf6163919b5fb89a6e5ffd59e3ae62828`. [Manual publication checks](MANUAL_ACTIONS.md#phase-7-and-phase-8-review-deferred-figures-and-manual-publication-preflight).
