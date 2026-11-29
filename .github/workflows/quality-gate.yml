@@ -83,6 +83,9 @@ jobs:
       # Gate 3: all Playwright browser tests (use cases, role checks, usability) must pass
       - name: Browser tests (Playwright, Chromium)
         working-directory: e2e
+        env:
+          # seeded local test account; kept out of the code (Area 3 fixtures read it from the environment)
+          PETCLINIC_LOCAL_ADMIN_PASSWORD: ${{ secrets.PETCLINIC_LOCAL_ADMIN_PASSWORD }}
         run: |
           npm ci --ignore-scripts
           ./node_modules/.bin/playwright install --with-deps chromium
