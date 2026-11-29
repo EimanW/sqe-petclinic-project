@@ -69,7 +69,7 @@ The student captured A3-F04 on 29 November from the existing 28 November automat
 
 All ten Member C flows passed in 46.481 s (exit 0), with no skips or exclusions in the scoped selection. The Owner flows covered exact selection, filter clearing, no-match feedback, stale bookmark recovery and Add Pet readiness. The Visit flows verified the actual W1 Pet, same-name disambiguation, draft abandonment, stale Pet feedback and required-date validation. Direct Owner and scoped Pet reads confirmed association and unchanged state during all assessed read and draft actions. The earlier 6-pass, 4-fail run is retained. The four failures shared a test locator that could not match a visible history row. Correcting the locator preserved the date, description and independent readback assertions. [Phase 3 results](PHASE_3_RESULTS.md).
 
-**Figure A3-F05.** Chromium results for the ten UC-5 and UC-6 cases in the final Phase 3 selection. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F05.** Chromium results for the ten UC-5 and UC-6 cases in the final Phase 3 selection.
 
 ## 4 Automated usability testing
 
@@ -77,9 +77,9 @@ Both automated tasks passed in 11.546 s (exit 0). W1 showed **Birth date cannot 
 
 W2 began on the verified Pet 21 with empty history. Tab moved focus from Specialties to Date, Open calendar, Description, Back and Add Visit. Keyboard input supplied the date and description, and Enter returned 201. The proper Pet card displayed Visit 10, dated 29 November 2026. Direct reads confirmed the same Visit, Pet and Owner. Both scoped tasks met their acceptance criteria. Team browser limitations and EC3 HOLD remain. [Phase 4 results](PHASE_4_RESULTS.md).
 
-**Figure A3-F06.** Add Pet displays corrective feedback for a future birth date and keeps Save Pet disabled. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F06.** Add Pet displays corrective feedback for a future birth date and keeps Save Pet disabled.
 
-**Figure A3-F07.** Owner Information shows the Visit booked by keyboard in the intended Pet card. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F07.** Owner Information shows the Visit booked by keyboard in the intended Pet card.
 
 ## 5 Accessibility assessment and improvement
 
@@ -98,11 +98,13 @@ The two interactive snapshots scored 95/100/80 for Owner Information and 96/100/
 
 Both tools found the Edit Pet label issue. An owned demonstration changed only the Type label's association from `for="typeId"` to `for="type1"`. In a matched rerun, Lighthouse Accessibility improved from 86 to 100, Best Practices and SEO stayed at 100, and axe's critical label finding went from one affected node to zero. The PetClinic finding remains open. C05 and C06 are verified for the assessed states and owned fix. [Phase 5 measured results and findings](PHASE_5_RESULTS.md).
 
-**Figure A3-F08.** Lighthouse records the filtered Owners screen and its three category scores. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+Figures A3-F08 through A3-F10 were captured manually from the preserved Lighthouse HTML reports and a read-only PowerShell extraction of the original Edit Pet axe-core JSON. Figure A3-F10 shows the Type label correction in the owned HTML demonstration, not an upstream PetClinic application fix.
 
-**Figure A3-F09.** The full axe-core result identifies the unlabeled read-only Pet Type on Edit Pet. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F08.** Lighthouse records the filtered Owners screen and its three category scores.
 
-**Figure A3-F10.** Matched Lighthouse reports show the Type label correction in the owned HTML demonstration. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F09.** The full axe-core result identifies the unlabeled read-only Pet Type on Edit Pet.
+
+**Figure A3-F10.** Matched Lighthouse reports show the Type label correction in the owned HTML demonstration.
 
 ## 6 Security assessment
 
@@ -124,11 +126,13 @@ ZAP 2.17.0 in Safe mode recorded both W1/W2 writes as 201 and processed its pass
 
 OWASP Dependency-Check 13.0.0 assessed 75 report entries with test scope skipped. The first NVD API attempt failed for missing/invalid credentials. The public bulk feed retry passed and reported three advisories in bundled DOMPurify 3.4.16 under Swagger UI 5.34.0, with application reachability unverified. The reported versions are corrected in DOMPurify 3.4.17. Sonatype OSS Index was unavailable. The pinned Angular lockfile audit with npm 11.19.1 returned zero advisories across 569 dependencies within the registry response. C07, C08 and C09 are supported within the recorded scope. [Phase 6 evidence, advisory dates and findings](PHASE_6_RESULTS.md).
 
-**Figure A3-F11.** Playwright records the five observed decisions across the two seeded roles. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+Figures A3-F11 through A3-F13 were captured manually from the filtered SEC-ROLE steps of the original Playwright report, the sanitized ZAP evidence view, and the original Dependency-Check HTML report displaying the affected Swagger UI bundle, DOMPurify 3.4.16 and all three advisory identifiers.
 
-**Figure A3-F12.** Sanitized ZAP evidence links both HTTP 201 workflow messages to the drained passive queue. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F11.** Playwright records the five observed decisions across the two seeded roles.
 
-**Figure A3-F13.** Dependency-Check identifies the embedded DOMPurify version and its three unique advisories. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F12.** Sanitized ZAP evidence links both HTTP 201 workflow messages to the drained passive queue.
+
+**Figure A3-F13.** Dependency-Check identifies the embedded DOMPurify version and its three unique advisories.
 
 ## 7 Performance and load testing
 
@@ -143,9 +147,11 @@ Phase 7 measured Owner-scoped W2 Book Visit POST against the Pet created in W1. 
 
 All four runs began with the same synthetic data, Owner 1, W1 Pet 14 and three warm-up Visits. Results reconcile 687 of 687 successful responses to unique stored Visits with the expected associations. Earlier and unrelated records were preserved. Throughput rose about 4.92 times at five VUs, with p95 remaining below both limits and zero unexpected failures. C10 and C11 pass for this paced local H2 workload. Production-scale capacity and the source of the latency change remain unmeasured. P10 and P6 remain on the risk register. [Phase 7 results and evidence](PHASE_7_RESULTS.md).
 
-**Figure A3-F14.** Four-run performance comparison against the frozen p95 and failure limits. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+Figures A3-F14 and A3-F15 are read-only PowerShell displays of the original preserved CSV comparison and five-VU k6 execution output.
 
-**Figure A3-F15.** Original five-VU k6 output shows the completed workload, p95, threshold outcomes and zero interruptions. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F14.** Four-run performance comparison against the frozen p95 and failure limits.
+
+**Figure A3-F15.** Original five-VU k6 output shows the completed workload, p95, threshold outcomes and zero interruptions.
 
 ## 8 Failure and recovery testing
 
@@ -160,9 +166,11 @@ Phase 8 exercised Add Pet through the secured HTTP operation on isolated H2. The
 
 C12 passed. The retry stored the required name, birth date, type and Owner association. All existing rows were preserved, with zero duplicates and orphans. Member B observed that two accepted identical Pet POSTs produce two records. Controlled replay requires independent proof of no first commit. The database state persists within the isolated H2 lifetime. Phase 1.2 showed the marker returned 404 after JVM restart and the seed was restored. Instructor durability interpretation and team CI selection remain open. [Phase 8 results and evidence](PHASE_8_RESULTS.md).
 
-**Figure A3-F16.** Original Surefire output shows the one executed recovery test and its result. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+Figures A3-F16 and A3-F17 are read-only PowerShell displays of the original Maven execution output and the verified recovery state comparison.
 
-**Figure A3-F17.** Four committed-state checkpoints show the rollback, restored baseline and exactly one intended Pet after replay. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+**Figure A3-F16.** Original Surefire output shows the one executed recovery test and its result.
+
+**Figure A3-F17.** Four committed-state checkpoints show the rollback, restored baseline and exactly one intended Pet after replay.
 
 ## 9 Defects and findings
 
@@ -182,11 +190,13 @@ Phase 7 used Grafana k6 OSS 2.2.0 and Python 3.14.0 with psutil 7.2.2. Phase 8 u
 
 ## 11 AI use record
 
-OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review and published Phase 2. Codex implemented and exercised the Phase 3 and Phase 4 scripts and updated the records. ChatGPT's independent review of the supplied artifacts passed. The student confirmed personal review. Three figures await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
+OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review and published Phase 2. Codex implemented and exercised the Phase 3 and Phase 4 scripts and updated the records. ChatGPT's independent review of the supplied artifacts passed, and the student confirmed personal review. [AI-use record](AI_USE_RECORD.md).
 
-Antigravity resumed the historical Phase 3/4 closeout, installed the reviewed report and executed the seven authorized local contributions. The student published those commits. OpenAI Codex executed Phases 5 and 6, including tool setup, test scripts and run diagnosis, the owned demonstration, security and dependency interpretation, evidence preservation and cumulative documentation. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and ten authorized local commits. Figures A3-F05 through A3-F13 await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
+Antigravity resumed the historical Phase 3/4 closeout, installed the reviewed report and executed the seven authorized local contributions. The student published those commits. OpenAI Codex executed Phases 5 and 6, including tool setup, test scripts and run diagnosis, the owned demonstration, security and dependency interpretation, evidence preservation and cumulative documentation. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and ten authorized local commits before student publication. [AI-use record](AI_USE_RECORD.md).
 
-For Phases 7 and 8, OpenAI Codex implemented and ran the paced workload, verified state and measurements, implemented the isolated fault and recovery test, and assembled the private evidence, management records and cumulative reports. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and eleven authorized local commits. Figures A3-F14 through A3-F17 also await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
+For Phases 7 and 8, OpenAI Codex implemented and ran the paced workload, verified state and measurements, implemented the isolated fault and recovery test, and assembled the private evidence, management records and cumulative reports. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and eleven authorized local commits, which the student published at `e09c6ae5944f7bd03cae978eaaaf2f3549dd4528`. [AI-use record](AI_USE_RECORD.md).
+
+In a subsequent manual capture session using the preserved Phase 3–8 artifacts, Muhammad Huzaima Malik personally captured all thirteen deferred screenshots (`A3-F05` through `A3-F17`) without rerunning the application or test suites. ChatGPT visually reviewed and approved each screenshot individually. Antigravity verified all seventeen original PNG files and hashes, embedded the thirteen original PNGs byte-for-byte into the cumulative Word report, rendered and inspected every page, reconciled Member C records and prepared the private review archive without modifying technical results or creating Git commits. [AI-use record](AI_USE_RECORD.md).
 
 ## Appendix A Member C use case specifications
 
@@ -216,3 +226,7 @@ Member B reported 116 API passes, 3 skips and 7 expected failures with 93.33% AP
 ## Appendix C Interim test completion position
 
 Member A reports EC1 and EC2 met (P1/P2), EC3 unmet (P3/P4), EC4 met with deviation and EC5 met. **HOLD** under EC3 for #9 and #10. Member C verified the environment, normal W1/W2, selected PR #15/#16 cases and scoped Phases 3 through 8. Local performance limits and controlled recovery passed. Open findings, team browser and CI coverage and storage durability interpretation remain pending. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
+
+## Manual screenshot integration review closeout
+
+ChatGPT passed its independent review of the supplied integration archive, including the Word and PDF reports and all nine documentation files. Muhammad Huzaima Malik separately confirmed personal review on 29 November 2026. All seventeen figures and captions are present, with zero deferred placeholders. The approved report retains the assessment results and the EC3 **HOLD** recommendation. [Screenshot verification and review qualifications](SCREENSHOT_REGISTER.md#manual-screenshot-integration-a3-f05-through-a3-f17).
