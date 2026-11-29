@@ -229,8 +229,7 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
     expect((await petByName(PET)).visits).toHaveLength(before);   // postcondition
   });
 
-  test('UC-2 E3: visit through another owner URL is rejected [known defect #9]', async ({ page }) => {
-    test.fail(true, 'Defect #9: addVisitToOwner ignores ownerId, so this currently returns 201');
+  test('UC-2 E3: visit through another owner URL is rejected (regression for #9)', async ({ page }) => {
     const pet = await petByName(PET);
     const before = pet.visits.length;
     const admin = await api('admin');
@@ -238,7 +237,7 @@ test.describe.serial('UC-1 Add pet (W1) and UC-2 Book visit (W2)', () => {
       data: { date: fmtIso(new Date()), description: `PW-WrongOwner-${stamp}` },
     });
     await admin.dispose();
-    expect.soft(res.status()).toBe(404);
+    expect(res.status()).toBe(404);
     const after = (await petByName(PET)).visits;               // postcondition: visit history unchanged
     expect(after).toHaveLength(before);
     expect(after.map((v: any) => v.description)).not.toContain(`PW-WrongOwner-${stamp}`);
