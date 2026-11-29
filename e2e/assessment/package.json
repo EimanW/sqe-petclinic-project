@@ -1,0 +1,11 @@
+{
+  "name": "petclinic-member-c-assessment",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "24.x"},
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "lighthouse": "13.6.0",
+    "puppeteer-core": "25.19.0"
+  }
+}
