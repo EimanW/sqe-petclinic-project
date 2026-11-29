@@ -1,5 +1,6 @@
 # Team quality gate for W1/W2 (SE3002 SQE final project).
 # Runs on every pull request to master and on every push to master.
+# Levels: unit + JaCoCo, mutation (PIT), browser (Playwright), API (pytest), SonarQube.
 # Any failing step fails the job, and branch protection blocks the merge.
 # No continue-on-error and no "|| true" anywhere, on purpose.
 name: quality-gate
@@ -37,7 +38,67 @@ jobs:
       - name: Mutation testing gate (PIT)
         run: ./mvnw -B org.pitest:pitest-maven:mutationCoverage
 
-      # Gate 3: SonarQube Cloud quality gate must pass (waits for the result)
+      # ---------- Gates 3-5 run against the real application ----------
+      # Fresh in-memory H2 database on every run = clean, repeatable test data.
+      - name: Start backend (Spring Boot, port 9966)
+        run: |
+          java -jar target/spring-petclinic-rest-*.jar > backend.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -u admin:admin http://localhost:9966/petclinic/api/pettypes > /dev/null && break
+            sleep 2
+          done
+          curl -sf -u admin:admin http://localhost:9966/petclinic/api/pettypes > /dev/null
+
+      - name: Checkout Angular UI (pinned upstream commit)
+        uses: actions/checkout@v4
+        with:
+          repository: spring-petclinic/spring-petclinic-angular
+          ref: 9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe
+          path: ui
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Same local setup as e2e/README.md: relative API URL + dev-server proxy to the backend
+      - name: Start Angular UI (port 4200, proxied to backend)
+        env:
+          NG_CLI_ANALYTICS: 'false'
+        run: |
+          sed -i "s#http://localhost:9966/petclinic/api/#/petclinic/api/#" ui/src/environments/environment.ts ui/src/environments/environment.prod.ts
+          grep -q "REST_API_URL: '/petclinic/api/'" ui/src/environments/environment.ts
+          cp e2e/ui-setup/proxy.conf.json ui/proxy.conf.json
+          cd ui
+          npm ci
+          npx ng serve --proxy-config proxy.conf.json --port 4200 > ../ui.log 2>&1 &
+          for i in $(seq 1 90); do
+            curl -sf http://localhost:4200/petclinic/ > /dev/null && break
+            sleep 2
+          done
+          curl -sf http://localhost:4200/petclinic/ > /dev/null
+
+      # Gate 3: all Playwright browser tests (use cases, role checks, usability) must pass
+      - name: Browser tests (Playwright, Chromium)
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test --trace off
+
+      # Gate 4: API and integration tests (pytest + Requests) must pass
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: API and integration tests (pytest)
+        working-directory: tests/team/api
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -rA
+
+      # Gate 5: SonarQube Cloud quality gate must pass (waits for the result)
       - name: SonarQube Cloud analysis + quality gate
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -58,3 +119,6 @@ jobs:
             target/site/jacoco-team/
             target/pit-reports/
             target/surefire-reports/
+            e2e/playwright-report/
+            backend.log
+            ui.log
