@@ -1,6 +1,6 @@
 # Area 3 assessment and implementation plan
 
-Phases 3 and 4 assessments are recorded in the [browser results](PHASE_3_RESULTS.md) and [usability results](PHASE_4_RESULTS.md). This plan retains the approved design for reproducibility and future phases. Requirement IDs refer to the [assignment checklist](REQUIREMENTS_CHECKLIST.md). FR and BR IDs refer to [canonical requirements](../test-management/functional_requirements.md). E-IDs refer to the [evidence register](EVIDENCE_REGISTER.md). Risk scores and release targets remain in Member A's Appendix B and the [shared test plan](../test-management/TEST_PLAN.md#canonical-exit-criteria). Assessments use the secured local copy and synthetic records.
+Phases 3 and 4 assessments are recorded in the [browser results](PHASE_3_RESULTS.md) and [usability results](PHASE_4_RESULTS.md). Phase 6 outcomes are in [Phase 6 results](PHASE_6_RESULTS.md). This plan retains the approved design for reproducibility and future phases. Requirement IDs refer to the [assignment checklist](REQUIREMENTS_CHECKLIST.md). FR and BR IDs refer to [canonical requirements](../test-management/functional_requirements.md). E-IDs refer to the [evidence register](EVIDENCE_REGISTER.md). Risk scores and release targets remain in Member A's Appendix B and the [shared test plan](../test-management/TEST_PLAN.md#canonical-exit-criteria). Assessments use the secured local copy and synthetic records.
 
 ## Phase 3 browser implementation
 
@@ -59,7 +59,7 @@ C05/C06/F02. Run authenticated Lighthouse Accessibility, Best Practices and SEO 
 | UC-5 | W1 Owners and Owner Information, `/petclinic/owners` and `/petclinic/owners/{id}` | Filtered results and chosen Owner. Compare with the UC-4 detail mapping when the state is equivalent, P5/P6. |
 | UC-6 | W2 New Visit, `/petclinic/pets/{id}/visits/add` | Loaded previous history and form, P6/P7. Distinguish this from UC-2's empty-history state. |
 
-E-A11Y-01/02 capture full original tool reports and state mapping. Choose one actual baseline finding after audits, agree the fix with the owner, apply it in the MIS or an original scoped HTML demonstration allowed by the brief, and rerun **both** tools under matched conditions for E-A11Y-03. Compare measured issue, change and any regressions. Approved tools, authentication mechanism and fix scope are Phase 5 prerequisites. Scores and findings remain pending.
+E-A11Y-01/02 capture full original tool reports and state mapping. Choose one actual baseline finding after audits, agree the fix with the owner, apply it in the MIS or an original scoped HTML demonstration allowed by the brief, and rerun **both** tools under matched conditions for E-A11Y-03. Compare measured issue, change and any regressions. Approved tools, authentication mechanism and fix scope are Phase 5 prerequisites. The measured checkpoint used an owned HTML demonstration for the Edit Pet Type label. [Phase 5 results](PHASE_5_RESULTS.md).
 
 ## Phase 6 defensive security
 

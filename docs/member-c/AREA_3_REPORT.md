@@ -2,7 +2,7 @@
 
 **Muhammad Huzaima Malik · 24I-3014 · BSE-5A**
 
-SE3002 · Member C · Phase 3 and Phase 4 results · 29 November 2026
+SE3002 · Member C · Results through Phase 6 · 29 November 2026
 
 The secured Spring PetClinic REST and common Angular pairing supports Add Pet and Book Visit. After PR #15, two fresh-seed runs passed their 12 selected cases. PR #16 added browser-visible vet rejection checks and the final independent selection passed 12 cases in 33.712 s. Phases 1 and 2 are published. Phase 2 integrated PR #17 and specified ten Member C browser flows. Phase 3 passed all ten flows, and Phase 4 passed both usability tasks. Release remains **HOLD** under EC3. [PR #16 targeted regression](PHASE_1_3_RESULTS.md#pr-16-targeted-regression) · [Phase 3](PHASE_3_RESULTS.md) · [Phase 4](PHASE_4_RESULTS.md).
 
@@ -83,11 +83,52 @@ W2 began on the verified Pet 21 with empty history. Tab moved focus from Special
 
 ## 5 Accessibility assessment and improvement
 
-Pending. Key-screen Lighthouse and axe-core scans, remediation and matched before/after evidence are due in Phase 5.
+Authenticated Lighthouse 13.6.0 and full axe-core 4.14.1 scans covered six distinct rendered states across UC-1 through UC-6. The secured backend was `aea2c1f` and Angular was `9b5c39c`. Browser checks corroborated the final route, successful protected reads, filter and fixture-specific data. Lighthouse navigation scores are out of 100. Axe columns give violations, passes, incomplete and inapplicable checks.
+
+| Rendered state | Use cases | A / BP / SEO | Full axe counts |
+| --- | --- | --- | --- |
+| Add Pet with Owner and loaded Types | UC-1 | 100 / 100 / 91 | 1 / 34 / 1 / 55 |
+| New Visit for Pet 14 with empty history | UC-2 | 96 / 100 / 91 | 2 / 37 / 0 / 52 |
+| Edit Pet with persisted fields | UC-3 | 94 / 100 / 91 | 2 / 34 / 1 / 55 |
+| Owner Information with Pet 15 and Visits 5/6 | UC-4, UC-5 | 96 / 100 / 91 | 2 / 33 / 1 / 56 |
+| Owners search filtered to George Franklin | UC-5 | 96 / 100 / 91 | 2 / 36 / 0 / 53 |
+| New Visit for Pet 15 with Visits 5/6 | UC-4, UC-6 | 100 / 100 / 91 | 1 / 37 / 0 / 52 |
+
+The two interactive snapshots scored 95/100/80 for Owner Information and 96/100/80 for filtered Owners. Four unique findings were recorded. The visible read-only Type field lacked a label, empty-history text and the Owner result link had insufficient contrast, and workflow screens lacked a level-one heading. Missing meta descriptions were an SEO finding. Best Practices scored 100 throughout. Three incomplete contrast checks require manual review.
+
+Both tools found the Edit Pet label issue. An owned demonstration changed only the Type label's association from `for="typeId"` to `for="type1"`. In a matched rerun, Lighthouse Accessibility improved from 86 to 100, Best Practices and SEO stayed at 100, and axe's critical label finding went from one affected node to zero. The PetClinic finding remains open. C05 and C06 are verified for the assessed states and owned fix. [Phase 5 measured results and findings](PHASE_5_RESULTS.md).
+
+**Figure A3-F08.** Lighthouse records the filtered Owners screen and its three category scores. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F09.** The full axe-core result identifies the unlabeled read-only Pet Type on Edit Pet. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F10.** Matched Lighthouse reports show the Type label correction in the owned HTML demonstration. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
 
 ## 6 Security assessment
 
-The environment smoke verified anonymous Owner GET 401, admin Owner GET 200, vet directory GET 200 and vet Owner GET 403 directly and through the same-origin proxy. Chromium verified vet Owner Search returned 403 with zero matching Owner links. These checks support P1 and FR-9. The assessed access matrix, passive scan and dependency evidence remain pending.
+The earlier environment smoke verified anonymous Owner GET 401, admin Owner GET 200, vet directory GET 200 and vet Owner GET 403 directly and through the same-origin proxy. Chromium verified vet Owner Search returned 403 with zero matching Owner links.
+
+The secured local assessment used synthetic data and separate Owner administrator and vet-only Chromium contexts. The final Playwright run passed five role decisions in 10.872 s. Independent reads corroborated the W1/W2 stored records and unchanged state around the denied operations.
+
+| Role and action | Expected | Observed |
+| --- | --- | --- |
+| Owner administrator reads Owners and Owner 1 | Allow, 200/200 | 200/200, George Franklin and Leo visible |
+| Owner administrator adds Pet | Allow, 201 | 201, Pet 16 visible under Owner 1 and independently read |
+| Owner administrator books Visit for Pet 16 | Allow, 201 | 201, Visit 7 visible and independently read |
+| Vet-only opens Owners Search | Deny, 403 | 403, no protected results or internal exception text |
+| Vet-only opens saved New Visit for Pet 16 | Deny, 403 | 403, generic rejection and no protected data |
+
+The Basic challenge and seeded authority separation were corroborated by the Spring security configuration. Server-enforced Owner permissions and sanitized denials were corroborated by controller guards and browser/backend results. The Owner administrator account also has Vet permissions. The denial wording was generic on New Visit and resembled an empty search on Owners.
+
+ZAP 2.17.0 in Safe mode recorded both W1/W2 writes as 201 and processed its passive queue to zero before export. Its 26 alert records included Basic credentials in loopback HTTP, missing development response headers and a wildcard allow-origin on both writes. The scoped run supports transport and deployment hardening review. It verified local behavior and does not establish production HTTPS, headers or exploitability.
+
+OWASP Dependency-Check 13.0.0 assessed 75 report entries with test scope skipped. The first NVD API attempt failed for missing/invalid credentials. The public bulk feed retry passed and reported three advisories in bundled DOMPurify 3.4.16 under Swagger UI 5.34.0, with application reachability unverified. The reported versions are corrected in DOMPurify 3.4.17. Sonatype OSS Index was unavailable. The pinned Angular lockfile audit with npm 11.19.1 returned zero advisories across 569 dependencies within the registry response. C07, C08 and C09 are supported within the recorded scope. [Phase 6 evidence, advisory dates and findings](PHASE_6_RESULTS.md).
+
+**Figure A3-F11.** Playwright records the five observed decisions across the two seeded roles. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F12.** Sanitized ZAP evidence links both HTTP 201 workflow messages to the drained passive queue. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
+
+**Figure A3-F13.** Dependency-Check identifies the embedded DOMPurify version and its three unique advisories. PENDING STUDENT MANUAL CAPTURE AND INSERTION.
 
 ## 7 Performance and load testing
 
@@ -109,9 +150,13 @@ Phase 1.2 confirmed an H2 marker returned HTTP 201, could be independently read,
 
 Windows x64, PowerShell 5.1, Git for Windows 2.51.2, Microsoft OpenJDK 21.0.12.1, Maven Wrapper 3.3.4/Maven 3.10.0, Spring Boot 4.2.0, Node 24.22.3/npm 11.19.1, Angular 22.3.0, TypeScript 6.0.3, Playwright 1.65.1 and Chromium 159.0.8154.6 build 1255. Pin validation and digests appear with the [Phase 1.3 results](PHASE_1_3_RESULTS.md#frontend-and-toolchain).
 
+Phases 5 and 6 added isolated Lighthouse 13.6.0, axe-core 4.14.1 and Puppeteer Core 25.19.0, standalone ZAP 2.17.0 and Dependency-Check Maven 13.0.0. [Assessment runbook](../../e2e/assessment/README.md).
+
 ## 11 AI use record
 
 OpenAI Codex assisted with revision verification, private evidence backups, controlled regression execution, trace review and report updates. Member A authored the readiness and rejection changes. The student performed the merges and stash restores. On 29 November 2026, the student confirmed personal review of Phase 1.3 and captured the four original figures. The student reported independent ChatGPT source and evidence review, then a separate approval of the six-page Word layout and four embedded PNG hashes. The student published Phase 1. Codex reviewed sources and updated the Phase 2 design, mappings and reports. Phase 2 independent review passed. The student confirmed personal review and published Phase 2. Codex implemented and exercised the Phase 3 and Phase 4 scripts and updated the records. ChatGPT's independent review of the supplied artifacts passed. The student confirmed personal review. Three figures await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
+
+Antigravity resumed the historical Phase 3/4 closeout, installed the reviewed report and executed the seven authorized local contributions. The student published those commits. OpenAI Codex executed Phases 5 and 6, including tool setup, test scripts and run diagnosis, the owned demonstration, security and dependency interpretation, evidence preservation and cumulative documentation. ChatGPT passed the supplied-artifact independent review, the student confirmed personal review, and Antigravity performed the static closeout and ten authorized local commits. Figures A3-F05 through A3-F13 await student capture and insertion. [AI-use record](AI_USE_RECORD.md).
 
 ## Appendix A Member C use case specifications
 
@@ -140,4 +185,4 @@ Member B reported 116 API passes, 3 skips and 7 expected failures with 93.33% AP
 
 ## Appendix C Interim test completion position
 
-Member A reports EC1 and EC2 met, EC3 unmet, EC4 met with deviation and EC5 met, with P1/P2 and P3/P4 linked to the release criteria. **HOLD** on EC3. Member C independently verified the local environment, normal W1/W2, the selected PR #15 and PR #16 cases, and all Phase 3 and Phase 4 cases. Remaining work includes complete team browser coverage, durable-storage interpretation, accessibility, security, performance and controlled recovery. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).
+Member A reports EC1 and EC2 met (P1/P2), EC3 unmet (P3/P4), EC4 met with deviation and EC5 met. **HOLD** under EC3 for #9 and #10. Member C verified the environment, normal W1/W2, selected PR #15/#16 cases and scoped Phases 3 through 6. Open findings, team browser and CI coverage, storage durability, performance and recovery remain pending. [Canonical targets and actuals](../test-management/TEST_PLAN.md#canonical-exit-criteria).

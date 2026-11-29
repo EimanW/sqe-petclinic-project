@@ -142,3 +142,45 @@ The updated report at `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.d
 ## Phase 3 and Phase 4 review closeout
 
 The independent review covered the seven-page Word report at SHA-256 `9b3a07a598bbac5e8531e05fa0ac87d83251bfcd2a720215f7672b9214a2760b`. A byte-identical copy is in the external private `phase34-20261129-033131-148\closeout` backup. The current local Word report has SHA-256 `efca562f277b7d25c71c40b08e4494b752641aa4c66487797498a8e10ae97aa0`. Codex edited only the review-status text in §11, in step with the cumulative Markdown, and separately verified the seven-page render. Six page rasters match the previous inspected report exactly. The revised text on page 6 was visually checked. All four original PNGs and embedded PNG bytes retain their historical hashes. A3-F05 through A3-F07 are still deferred, with the same placeholders and reopening commands. [Review provenance](AI_USE_RECORD.md#consolidated-independent-review-and-personal-confirmation).
+
+## Phase 5 and Phase 6 deferred figures
+
+All six figures below are **PENDING STUDENT MANUAL CAPTURE AND INSERTION**. A3-F05 through A3-F07 retain their existing instructions. Reopen the preserved reports without a new application run. The common source revisions are backend `aea2c1f990318285bf4fbf2cabd940a8580868b4` and Angular `9b5c39c0ec4f04b2ceee40611ccf4a39af46e4fe`. The demo sources are under `e2e/assessment/demo/`.
+
+```powershell
+$run = (Resolve-Path 'target/member-c-phase56-20261129').Path
+# If the local originals are unavailable, set $run to D:\SQE-Project\Private-Evidence-Backup\phase56-20261129.
+$node = (Resolve-Path 'target/member-c-phase13/node24-verified/node-v24.22.3-win-x64/node.exe').Path
+$edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+# F08
+Start-Process "$run/phase-5/baseline-01/owners-filtered.lighthouse-navigation.html"
+# F09
+& $edge ([uri]::new("$run/phase-5/baseline-01/edit-pet.axe.json").AbsoluteUri)
+# F10, open these in separate windows and place them side by side
+Start-Process "$run/phase-5/demo-01/demo-before.lighthouse-navigation.html"
+Start-Process "$run/phase-5/demo-01/demo-after.lighthouse-navigation.html"
+# F11, open http://127.0.0.1:9323/ after this starts
+& $node 'e2e/node_modules/@playwright/test/cli.js' show-report "$run/phase-6/roles-03-html" --host 127.0.0.1 --port 9323
+# F12 and F13, in separate tabs after the Playwright viewer is stopped
+Start-Process "$run/phase-6/zap-review-02/zap-workflow-review.html"
+Start-Process "$run/phase-6/maven-feed-reports/dependency-check-report.html"
+```
+
+| Figure, placement and obligation | Tool, execution, fixture and visible content | Filename and caption |
+| --- | --- | --- |
+| A3-F08 · §5, first new placeholder · E-A11Y-01 | Lighthouse 13.6.0, `baseline-01/owners-filtered`. Open the navigation summary. Capture all three scores (96/100/91) and the final Owners route. Expand the color-contrast audit if it can show the single George Franklin result without hiding the scores. The validated `Frank` filter returned Owner 1. | `A3-F08-filtered-owners-lighthouse.png` · Lighthouse records the filtered Owners screen and its three category scores. |
+| A3-F09 · §5, second new placeholder · E-A11Y-02 | axe-core 4.14.1, `baseline-01/edit-pet.axe.json`, Pet 14, cat, Owner 1. Find the `label` violation, expand its result if the browser folds JSON, and capture the `critical` impact, `#type1` target and name failure. | `A3-F09-edit-pet-axe-label.png` · The full axe-core result identifies the unlabeled read-only Pet Type on Edit Pet. |
+| A3-F10 · §5, third new placeholder · E-A11Y-03 | Lighthouse 13.6.0, `demo-01`, owned before/after pages with the same read-only cat field. Show the paired Accessibility scores 86 and 100 and the corresponding label audit states where both fit legibly. The source and original axe results supply the exact node comparison. | `A3-F10-label-before-after.png` · Matched Lighthouse reports show the Type label correction in the owned HTML demonstration. |
+| A3-F11 · §6, first new placeholder · E-SEC-01 | Playwright 1.65.1, Chromium 159.0.8154.6, `roles-03`. Open the single SEC-W1-W2 case and its Steps. Capture SEC-ROLE-01 through 05 and their successful completion. Pet 16 and Visit 7 are the matching synthetic records. | `A3-F11-role-decisions.png` · Playwright records the five observed decisions across the two seeded roles. |
+| A3-F12 · §6, second new placeholder · E-SEC-02 | ZAP 2.17.0, `zap-review-02` derived view of the `roles-03` proxy history. Show messages 70 and 76 with 201, the zero passive queue and alert header. The table contains sanitized metadata for Owner 1 and Pet 16. | `A3-F12-passive-zap-workflows.png` · Sanitized ZAP evidence links both HTTP 201 workflow messages to the drained passive queue. |
+| A3-F13 · §6, third new placeholder · E-SEC-03 | Dependency-Check Maven 13.0.0, `maven-feed-reports`. Search the original HTML for `DOMPurify` or `CVE-2026-116804`, expand one Swagger UI bundle and show 3.4.16 with the three advisory IDs. The duplicate bundle reports the same advisories. No application fixture is needed. | `A3-F13-maven-dompurify-advisories.png` · Dependency-Check identifies the embedded DOMPurify version and its three unique advisories. |
+
+Save new PNGs to `D:\SQE-Project\Area3-Manual-Screenshots\`. Check the selected content before saving. Keep tabs, address bar, usernames in private paths, raw proxy traffic, URLs with tokens and credentials outside the capture. Use the sanitized HTML for ZAP. Close all report tabs and stop the Playwright viewer with Ctrl+C. If required evidence is unavailable, leave its exact placeholder pending. [Phase 5 results](PHASE_5_RESULTS.md) · [Phase 6 results](PHASE_6_RESULTS.md)
+
+## Phase 5 and Phase 6 cumulative Word verification
+
+The prior seven-page file was backed up byte-for-byte at SHA-256 `efca562f277b7d25c71c40b08e4494b752641aa4c66487797498a8e10ae97aa0`. The independently reviewed nine-page Word report had SHA-256 `fce2bbb1f7d045fed80071f9e0600efdcf20cfebd26f7ca0311d9d602dd56a20` and is preserved privately at `D:\SQE-Project\Private-Evidence-Backup\phase56-20261129\report\phase56-reviewed.docx`.
+
+## Phase 5 and Phase 6 review closeout
+
+Following the passing independent supplied-artifact review and student personal review confirmation, static closeout updated only the §11 review-status and AI-use provenance sentence in `D:\SQE-Project\reports\i243014_HuzaimaMalik_sqe-project.docx`, preserving all results, tables, formatting, four embedded PNGs and nine deferred placeholders (`A3-F05` through `A3-F13`). The resulting nine-page Word report has SHA-256 `b3abc4a157cc4bc52e45a08384a778abf12000784cbc6d5af082c1acf9491a88` and is also backed up privately as `phase56-closeout.docx`. LibreOffice PDF export and Windows page rasterization confirmed 9 pages total: pages 1–7 and 9 matched the reviewed renders byte-for-byte, page 8 reflects only the updated §11 provenance text, A3-F01–F04 remain on pages 2–4 with unchanged embedded media SHA-256 hashes, A3-F05–F07 remain pending on page 5, A3-F08–F10 remain pending on page 6 and A3-F11–F13 remain pending on page 7. No manual figures were captured in this closeout.
