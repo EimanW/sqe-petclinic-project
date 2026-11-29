@@ -106,3 +106,16 @@ Cutoff 29 November 2026, Asia/Karachi. This checkpoint compares planned and actu
 | Effort and defect metrics | Pending inputs | Student attendance, production KLOC and issue-event history remain unconfirmed. |
 
 [Phase 3](../member-c/PHASE_3_RESULTS.md) · [Phase 4](../member-c/PHASE_4_RESULTS.md) · [RTM](traceability_matrix.md) · [GQM](GQM_METRICS.md).
+
+## Phase 5 and Phase 6 progress snapshot
+
+| Measure | Actual | Control action or status |
+| --- | --- | --- |
+| Accessibility key-screen coverage | Six of six use cases, six distinct rendered states | Keep separate empty and populated history scans and the filtered state. Review three incomplete automated contrast checks. |
+| Matched remediation | One owned label correction. Lighthouse 86 to 100 and axe critical label violation with one node to zero | Keep the MIS issue open for shared change approval. |
+| Role matrix | Five of five observed decisions in one scenario | Retain both production-role authority distinctions and the two initial fixture-assumption failures. |
+| Passive workflows | Two of two 201 writes through scoped ZAP. Queue drained | Protect originals and review deployed transport, CORS and headers. |
+| Dependencies | Maven 75 report entries, three unique advisories. npm 569 dependencies, zero returned advisories | Triage bundled Swagger UI/DOMPurify and retain scanner/source limits. |
+| Release and team metrics | HOLD under EC3, #9 and #10 | A/B limitations and proposed effort/coverage inputs remain open. Phase 5/6 independent and student reviews passed; nine manual figures and publication remain pending. |
+
+[Phase 5](../member-c/PHASE_5_RESULTS.md) · [Phase 6](../member-c/PHASE_6_RESULTS.md) · [RTM](traceability_matrix.md) · [GQM](GQM_METRICS.md).
